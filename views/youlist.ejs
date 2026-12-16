@@ -55,15 +55,18 @@
     <section class="yl-sec" id="pagos">
         <h2>Cómo pagar</h2>
         <div class="yl-pay">
-            <div class="yl-pay-card">
-                <img src="/img/pagos/bre-b.png" alt="Bre-B" height="64">
-                <h3>Llave Bre-B</h3>
-                <% if (pay.breb) { %><p class="yl-key"><%= pay.breb %></p><% } else { %><p>Te la enviamos por WhatsApp.</p><% } %>
-            </div>
-            <div class="yl-pay-card">
-                <img src="/img/pagos/nequi.svg" alt="Nequi" height="40" class="yl-nequi">
-                <h3>Nequi</h3>
-                <% if (pay.nequi) { %><p class="yl-key"><%= pay.nequi %></p><% } else { %><p>Te enviamos el número por WhatsApp.</p><% } %>
+            <div class="yl-pay-card" id="pesos">
+                <div class="yl-cop">Pesos colombianos</div>
+                <div class="yl-pay-row">
+                    <img src="/img/pagos/bre-b.png" alt="Bre-B" height="56">
+                    <h3>Llave Bre-B</h3>
+                    <% if (pay.breb) { %><p class="yl-key"><%= pay.breb %></p><% } else { %><p>Te la enviamos por WhatsApp.</p><% } %>
+                </div>
+                <div class="yl-pay-row">
+                    <img src="/img/pagos/nequi.svg" alt="Nequi" height="36" class="yl-nequi">
+                    <h3>Nequi</h3>
+                    <% if (pay.nequi) { %><p class="yl-key"><%= pay.nequi %></p><% } else { %><p>Te enviamos el número por WhatsApp.</p><% } %>
+                </div>
             </div>
             <div class="yl-pay-card" id="cuenta">
                 <div class="yl-usdicon">USD</div>
