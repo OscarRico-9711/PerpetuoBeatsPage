@@ -55,8 +55,8 @@ app.get('/', (req, res) => {
 
 // YouList: página de la app de descargas (precios, preguntas y descarga)
 const YOULIST = {
-  download: 'https://github.com/OscarRico-9711/youlist/releases/download/v1.2.1/YouList-Setup-1.2.1.exe',   // instalador de la versión vigente (GitHub Releases); vacío = «Disponible muy pronto». Al publicar otra versión: cambiar este enlace y el SHA256
-  sha256: '2c3e7bb697d84dee64c4f47370e345c805adcbd231c748be33bd1bf52d50201d'      // huella del instalador, para que quien lo descargue pueda verificarlo
+  download: 'https://github.com/OscarRico-9711/youlist/releases/download/v1.2.3/YouList-Setup-1.2.3.exe',   // instalador de la versión vigente (GitHub Releases); vacío = «Disponible muy pronto». Al publicar otra versión: cambiar este enlace y el SHA256
+  sha256: 'a3ede3fa1cbbdc2b22207a22b166814792ce826db8ff867e0feebe2a342c6a80'      // huella del instalador, para que quien lo descargue pueda verificarlo
 };
 const WHATSAPP = '573219145165';
 const PAY = { breb: '1233492048', nequi: '3219145165' };   // se muestran en la página; si quedan vacíos, la página dice que se envían por WhatsApp
