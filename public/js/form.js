@@ -1,112 +1,46 @@
-const form = document.getElementById("form");
+// Formulario de contacto: valida los campos y abre WhatsApp con el mensaje armado.
+(function () {
+    var form = document.getElementById('form');
+    if (!form) return;
 
-const inputs = document.querySelectorAll("#form input,#form textarea"); //ACCEDER A TODOS LOS INPUTS QUE AHY DENTRO DE FORM
+    var WHATSAPP = '573219145165';
+    var reglas = {
+        name: /^[a-zA-ZÀ-ÿ\s]{3,40}$/,   // letras y espacios, con acentos
+        phone: /^\d{7,14}$/,              // 7 a 14 números
+        message: /^[\s\S]{1,500}$/        // lo que sea, hasta 500
+    };
 
-
-const expresiones = {
-    message: /^[\s\S]{1,100}$/, // Letras, números, simbolos, espacios todo
-    name: /^[a-zA-ZÀ-ÿ\s]{3,40}$/, // Letras y espacios, pueden llevar acentos.
-    phone: /^\d{7,14}$/, // 7 a 14 números.
-    password: /^.{4,12}$/, // 4 a 12 dígitos.
-    correo: /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/,
-};
-
-const ValidFields = {
-
-    name: false,
-    phone: false,
-    message: false
-
-}
-
-const validateForm = (e) => {
-    // Verificar si el campo tiene algún valor antes de aplicar la validación
-    if (e.target.value.trim() === "") {
-
-        return;
+    function marcar(campo, ok) {
+        var input = document.getElementById(campo);
+        var error = document.getElementById(campo + '-error');
+        input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        error.hidden = ok;
+        return ok;
     }
 
-    switch (e.target.name) {
-        case "name":
-            fieldvalidation(expresiones.name, e.target, 'name', 'add a correct value');            
-            break;
-
-        case "phone":
-            fieldvalidation(expresiones.phone, e.target, 'phone', 'add a correct number');
-
-            break;
-        case "message":
-
-            if (expresiones.message.test(e.target.value)) {
-                document.getElementById("message").classList.remove("input-text-error");
-
-            } else {
-                document.getElementById("message").classList.add("input-text-error");
-
-            }
-            break;
-    }
-};
-
-
-const fieldvalidation = (expresion, input, campo, place) => {
-
-    if (expresion.test(input.value)) {
-        document.getElementById(`${campo}`).classList.remove("input-text-error");
-        document.getElementById(`${campo}`).placeholder = `${campo}`;
-        document.querySelector("#contenedor-campos h3").classList.remove("title-error");
-        ValidFields[campo] = true;
-    } else {
-        document.getElementById(`${campo}`).classList.add("input-text-error");
-        document.getElementById(`${campo}`).placeholder = `${place}`;
-        document.querySelector("#contenedor-campos h3").classList.add("title-error");
-        ValidFields[campo] = false;
+    function validar(campo) {
+        var input = document.getElementById(campo);
+        var valor = input.value.trim();
+        return marcar(campo, reglas[campo].test(valor));
     }
 
-}
+    Object.keys(reglas).forEach(function (campo) {
+        var input = document.getElementById(campo);
+        // Se valida al salir del campo; si ya tenía error, se corrige mientras escribe.
+        input.addEventListener('blur', function () { if (input.value.trim() !== '') validar(campo); });
+        input.addEventListener('input', function () { if (input.getAttribute('aria-invalid') === 'true') validar(campo); });
+    });
 
-inputs.forEach((input) => {
-    input.addEventListener("keyup", validateForm);
-    input.addEventListener("blur", validateForm);
-});
-
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-
-
-    // Validar todos los campos manualmente con las expresiones correctas
-    fieldvalidation(expresiones.name, document.getElementById('name'), 'name', 'add a correct value');
-    fieldvalidation(expresiones.phone, document.getElementById('phone'), 'phone', 'add a correct number');
-    fieldvalidation(expresiones.message, document.getElementById('message'), 'message', 'add a message');
-
-
-    if (ValidFields.name && ValidFields.phone && ValidFields.message) {
-        console.log("Formulario enviado");
-        
-        //Recoger datos del formulario
-        const name = document.getElementById('name').value;
-        const phone = document.getElementById('phone').value;
-        const message = document.getElementById('message').value;
-
-        // Formatear el mensaje para WhatsApp
-        const formattedMessage = `Hola, soy ${name}, mi número es ${phone}. ${message}`;
-
-        // Codificar el mensaje para que se envíe correctamente en la URL
-        const encodedMessage = encodeURIComponent(formattedMessage);
-
-        // Número de teléfono (formato internacional)
-        const phoneNumber = "573219145165"; // Cambia este número por el que necesites
-
-        // Crear la URL de WhatsApp con el número y el mensaje
-        const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
-
-        // Abrir WhatsApp Web en una nueva pestaña
-        window.open(whatsappUrl, '_blank');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var resultados = Object.keys(reglas).map(function (c) { return validar(c); });
+        if (resultados.indexOf(false) !== -1) {
+            var primero = form.querySelector('[aria-invalid="true"]');
+            if (primero) primero.focus();
+            return;
+        }
+        var texto = 'Hola, soy ' + form.name.value.trim() + ', mi número es ' + form.phone.value.trim() + '. ' + form.message.value.trim();
+        window.open('https://api.whatsapp.com/send?phone=' + WHATSAPP + '&text=' + encodeURIComponent(texto), '_blank', 'noopener');
         form.reset();
-    }
-
-
-});
-
-
+    });
+})();

@@ -1,25 +1,17 @@
-<body class="body">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <nav class=" header options">
-        <a href="/" <%- (typeof active !== 'undefined' && active === 'home') ? 'class="active" aria-current="page"' : '' %>>HOME</a>
-        <a href="/#beats">BEATS</a>
-
-        <a href="/" aria-label="Perpetuo Beats">
-            <svg class="logoImg" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100"
-                viewBox="0,0,256,256">
-                <g fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"
-                    stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none"
-                    font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal">
-                    <g transform="scale(3.55556,3.55556)">
-                        <path
-                            d="M56,48c2.209,0 4,1.791 4,4c0,2.209 -1.791,4 -4,4c-1.202,0 -38.798,0 -40,0c-2.209,0 -4,-1.791 -4,-4c0,-2.209 1.791,-4 4,-4c1.202,0 38.798,0 40,0zM56,32c2.209,0 4,1.791 4,4c0,2.209 -1.791,4 -4,4c-1.202,0 -38.798,0 -40,0c-2.209,0 -4,-1.791 -4,-4c0,-2.209 1.791,-4 4,-4c1.202,0 38.798,0 40,0zM56,16c2.209,0 4,1.791 4,4c0,2.209 -1.791,4 -4,4c-1.202,0 -38.798,0 -40,0c-2.209,0 -4,-1.791 -4,-4c0,-2.209 1.791,-4 4,-4c1.202,0 38.798,0 40,0z">
-                        </path>
-                    </g>
-                </g>
-            </svg>
+<header class="site-header">
+    <nav class="nav" aria-label="Principal">
+        <a class="brand" href="/" aria-label="Perpetuo Beats, ir al inicio">
+            <img src="/img/logoTexto.png" alt="" width="32" height="32">
+            <span>PERPETUO BEATS</span>
         </a>
 
-        <a href="/spotify/57AW2Xl73JztY2BsJAUg9o" <%- (typeof active !== 'undefined' && active === 'spotify') ? 'class="active" aria-current="page"' : '' %>>SPOTIFY</a>
-
-        <a href="/youlist" <%- (typeof active !== 'undefined' && active === 'youlist') ? 'class="active" aria-current="page"' : '' %>>YOULIST</a>
+        <ul class="nav-links">
+            <li><a href="/" <%- (typeof active !== 'undefined' && active === 'home') ? 'aria-current="page"' : '' %>>Inicio</a></li>
+            <li><a href="/#beats">Beats</a></li>
+            <li><a href="/spotify/57AW2Xl73JztY2BsJAUg9o" <%- (typeof active !== 'undefined' && active === 'spotify') ? 'aria-current="page"' : '' %>>Spotify</a></li>
+            <li><a href="/youlist" <%- (typeof active !== 'undefined' && active === 'youlist') ? 'aria-current="page"' : '' %>>YouList</a></li>
+        </ul>
     </nav>
+</header>

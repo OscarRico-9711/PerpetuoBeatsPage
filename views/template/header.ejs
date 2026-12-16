@@ -1,35 +1,28 @@
 <!DOCTYPE html>
-<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>">
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'es' %>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="<%= typeof desc !== 'undefined' ? desc : 'Perpetuo Beats: beats de hip hop, música y herramientas para productores.' %>">
+    <% const _desc = typeof desc !== 'undefined' ? desc : 'Perpetuo Beats: beats de hip hop, música y herramientas para productores.'; %>
+    <meta name="description" content="<%= _desc %>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= tituloWeb %>">
+    <meta property="og:description" content="<%= _desc %>">
+    <meta property="og:image" content="https://perpetuo-beats-page.vercel.app/img/logoTexto.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Krub:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,
-    200;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-
-    <link rel="preload" href="/css/normalize.css" as="style">
     <link rel="stylesheet" href="/css/normalize.css">
-
-    <link rel="preload" href="/css/style.css" as="style">
     <link rel="stylesheet" href="/css/style.css">
-    
-    <link rel="preload" href="/css/styleContact.css" as="style">
-    <link rel="stylesheet" href="/css/styleContact.css">
+    <% (typeof css !== 'undefined' ? css : []).forEach(function (f) { %>
+    <link rel="stylesheet" href="/css/<%= f %>.css">
+    <% }); %>
 
-    <link rel="preload" href="/css/styleSpotify.css" as="style">
-    <link rel="stylesheet" href="/css/styleSpotify.css">
-
-    <link rel="stylesheet" href="/css/styleYoulist.css">
-
-    <link rel="stylesheet" href="/css/styleSite.css">
-
-    <title>
-        <%=tituloWeb %>
-    </title>
+    <title><%= tituloWeb %></title>
 </head>
+
+<body>

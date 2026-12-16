@@ -89,6 +89,9 @@ app.get('/contact', (req, res) => {
   res.render('contact');
 });
 
+// Atajo: /spotify lleva a la página de música
+app.get('/spotify', (req, res) => res.redirect(301, '/spotify/57AW2Xl73JztY2BsJAUg9o'));
+
 // Ruta para obtener información del artista y álbumes de Spotify
 app.get('/spotify/57AW2Xl73JztY2BsJAUg9o', async (req, res) => {
   const artistId = '57AW2Xl73JztY2BsJAUg9o'; 

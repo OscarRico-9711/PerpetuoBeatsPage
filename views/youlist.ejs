@@ -1,7 +1,7 @@
-<%- include('template/header', {tituloWeb:'YouList | Perpetuo Lab •', lang:'es', desc:'YouList: descarga listas y videos de YouTube en tu computador. Prueba gratis, plan mensual y anual. Solo para Windows.'}); %>
+<%- include('template/header', {tituloWeb:'YouList | Perpetuo Lab', css:['styleYoulist'], desc:'YouList: descarga listas y videos de YouTube en tu computador. Prueba gratis, plan mensual y anual. Solo para Windows.'}); %>
 <%- include('template/options', {active:'youlist'}); %>
 
-<main class="yl">
+<main id="contenido" class="yl">
 
     <section class="yl-hero">
         <p class="yl-kicker">PERPETUO LAB</p>
@@ -12,7 +12,7 @@
             <% if (download) { %>
                 <a class="yl-btn yl-btn-main" href="/descargar/youlist">Descargar para Windows</a>
             <% } else { %>
-                <span class="yl-btn yl-btn-main yl-btn-off" aria-disabled="true">Disponible muy pronto</span>
+                <button type="button" class="yl-btn yl-btn-main yl-btn-off" disabled>Disponible muy pronto</button>
             <% } %>
             <a class="yl-btn yl-btn-ghost" href="#precios">Ver precios</a>
         </div>
@@ -38,7 +38,7 @@
                 <p class="yl-price">COP $3.000</p>
                 <p class="yl-usd">o USD $2</p>
                 <ul><li>30 días de acceso</li><li>Descargas sin límite de canciones</li><li>Listas y videos</li></ul>
-                <a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList (1 mes).') %>" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+                <a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList (1 mes).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
             </article>
             <article class="yl-plan yl-plan-best">
                 <span class="yl-badge">Mejor precio</span>
@@ -46,7 +46,7 @@
                 <p class="yl-price">COP $20.000</p>
                 <p class="yl-usd">o USD $15</p>
                 <ul><li>365 días de acceso</li><li>Descargas sin límite de canciones</li><li>Equivale a menos de COP $1.700 al mes</li></ul>
-                <a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList (1 año).') %>" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+                <a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList (1 año).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
             </article>
         </div>
         <p class="yl-note">Los días empiezan a contar cuando activas tu código, no cuando pagas.</p>
@@ -87,7 +87,7 @@
             <li><span>2</span><div><h3>Pagas con Bre-B, Nequi o Western Union</h3><p>Bre-B y Nequi son en pesos colombianos. Western Union es para pagar en dólares.</p></div></li>
             <li><span>3</span><div><h3>Recibes tu código</h3><p>En cuanto confirmemos el pago, llega a tu correo. Lo pegas en la app y listo.</p></div></li>
         </ol>
-        <p class="yl-center"><a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList.') %>" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+        <p class="yl-center"><a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList.') %>" target="_blank" rel="noopener">Escribir por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
     </section>
 
     <section class="yl-sec" id="preguntas">

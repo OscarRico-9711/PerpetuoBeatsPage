@@ -1,13 +1,13 @@
-<%- include('template/header', {tituloWeb:'Perpetuo Beats | Página no encontrada', lang:'es'}); %>
+<%- include('template/header', {tituloWeb:'Perpetuo Beats | Página no encontrada'}); %>
 <%- include('template/options', {active:''}); %>
 
-<main class="notfound">
-    <p class="nf-code">404</p>
+<main id="contenido" class="notfound">
+    <p class="nf-code" aria-hidden="true">404</p>
     <h1>Esta página no existe</h1>
     <p class="nf-text">El enlace pudo cambiar o escribirse mal.</p>
     <div class="nf-actions">
-        <a class="site-btn" href="/">Ir al inicio</a>
-        <a class="site-btn site-btn-ghost" href="/youlist">Ver YouList</a>
+        <a class="btn" href="/">Ir al inicio</a>
+        <a class="btn btn-ghost" href="/youlist">Ver YouList</a>
     </div>
 </main>
 

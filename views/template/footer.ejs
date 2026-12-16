@@ -1,25 +1,31 @@
 <footer class="footer">
     <div class="footer-brand">
         <strong>PERPETUO BEATS</strong>
-        <p>By Oscar Rico · Bogotá, Colombia</p>
+        <p>Por Oscar Rico · Bogotá, Colombia</p>
     </div>
 
-    <nav class="footer-links" aria-label="Enlaces">
-        <a href="/">Home</a>
-        <a href="/#beats">Beats</a>
-        <a href="/spotify/57AW2Xl73JztY2BsJAUg9o">Spotify</a>
-        <a href="/youlist">YouList</a>
-        <a href="/contact">Contact</a>
+    <nav aria-label="Enlaces del pie">
+        <h2>Navegar</h2>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/#beats">Beats</a></li>
+            <li><a href="/spotify/57AW2Xl73JztY2BsJAUg9o">Spotify</a></li>
+            <li><a href="/youlist">YouList</a></li>
+            <li><a href="/contact">Contacto</a></li>
+        </ul>
     </nav>
 
     <div class="footer-contact">
-        <a href="https://wa.me/573219145165" target="_blank" rel="noopener">WhatsApp +57 321 914 5165</a>
+        <h2>Contacto</h2>
+        <a href="https://wa.me/573219145165" target="_blank" rel="noopener">WhatsApp +57 321 914 5165<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
         <a href="mailto:perpetuobeats@gmail.com">perpetuobeats@gmail.com</a>
     </div>
 
     <p class="footer-copy">© <%= new Date().getFullYear() %> Perpetuo Beats</p>
 </footer>
-<script src="/js/form.js"></script>
+<% if (typeof scripts !== 'undefined') { scripts.forEach(function (s) { %>
+<script src="/js/<%= s %>.js"></script>
+<% }); } %>
 </body>
 
 </html>

@@ -1,47 +1,45 @@
-<%- include('template/header', {tituloWeb:'Perpetuo Beats | Contact •', desc:'Escríbeme por WhatsApp para beats, colaboraciones o dudas.'}); %>
-    <%- include('template/options', {active:'contact'}); %>
+<%- include('template/header', {tituloWeb:'Perpetuo Beats | Contacto', css:['styleContact'], desc:'Escríbenos por WhatsApp para beats, colaboraciones o dudas.'}); %>
+<%- include('template/options', {active:'contact'}); %>
 
+<main id="contenido" class="contact">
+    <div class="contact-inner">
 
-        <section class="contact" id="about"> <!-- FOTO">  -->
-            <div class="shadowContact"> <!-- sombra ">  -->
-                <div class="left">
-                    <h1>CONTACT</h1>
-                    <h2>If you have any questions or comments, hit me up on WhatsApp.</h2>
-                    <p>This form will open whatsApp web.</p>
-                </div>
-                <div class="right">
-                    <div class="contenedorcontact">
+        <div class="contact-intro">
+            <p class="eyebrow">Contacto</p>
+            <h1>Hablemos</h1>
+            <p>¿Tienes una pregunta o quieres un beat? Escríbeme: el formulario abre WhatsApp con tu mensaje listo para enviar.</p>
+            <ul class="contact-direct">
+                <li><a href="https://wa.me/573219145165" target="_blank" rel="noopener">WhatsApp +57 321 914 5165<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+                <li><a href="mailto:perpetuobeats@gmail.com">perpetuobeats@gmail.com</a></li>
+            </ul>
+        </div>
 
-                        <form class="form" action="" name="form" id="form" method="post">
+        <form class="contact-card" id="form" action="#" method="post" novalidate>
+            <h2>Enviar un mensaje</h2>
 
-                            <div class="contenedor-campos" id="contenedor-campos">
-
-                                <div class="campo" id="campo">
-                                    <h3 class="title">Message me</h3>
-                                </div>
-
-                                <div class="campo" id="campo">
-                                    <input class="input-text" type="text" placeholder="name" name="name" id="name">
-                                </div>
-
-                                <div class="campo" id="campo">
-                                    <input class="input-text" type="tel" placeholder="phone" name="phone" id="phone">
-                                </div>
-
-                                <div class="campo" id="campo">
-                                    <textarea class="input-text" name="message" id="message"
-                                        placeholder="message"></textarea>
-                                </div>
-
-                                <input class="btnSend" type="submit" value="Send by WhatsApp" id="send" name="send">
-                            </div> <!--cierre div campos-->
-                        </form>
-
-                        <a class="no-style" href="/">CANCEL</a>
-                    </div> <!-- contenedor formulario -->
-
-
-                </div>
+            <div class="field">
+                <label for="name">Nombre</label>
+                <input class="input-text" type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                <p class="field-error" id="name-error" hidden>Escribe tu nombre (entre 3 y 40 letras).</p>
             </div>
-        </section>
-        <%- include('template/footer'); %>
+
+            <div class="field">
+                <label for="phone">Teléfono o WhatsApp</label>
+                <input class="input-text" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error">
+                <p class="field-error" id="phone-error" hidden>Escribe solo números (entre 7 y 14 dígitos).</p>
+            </div>
+
+            <div class="field">
+                <label for="message">Mensaje</label>
+                <textarea class="input-text" id="message" name="message" rows="4" maxlength="500" required aria-describedby="message-error"></textarea>
+                <p class="field-error" id="message-error" hidden>Escribe tu mensaje (hasta 500 caracteres).</p>
+            </div>
+
+            <button class="btn contact-send" type="submit">Enviar por WhatsApp</button>
+            <p class="contact-note">Se abrirá WhatsApp en una pestaña nueva.</p>
+        </form>
+
+    </div>
+</main>
+
+<%- include('template/footer', {scripts:['form']}); %>
