@@ -16,12 +16,6 @@
         </ul>
     </nav>
 
-    <div class="footer-contact">
-        <h2>Contacto</h2>
-        <a href="https://wa.me/573219145165" target="_blank" rel="noopener">WhatsApp +57 321 914 5165<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-        <a href="mailto:perpetuobeats@gmail.com">perpetuobeats@gmail.com</a>
-    </div>
-
     <nav aria-label="Redes sociales">
         <h2>Redes</h2>
         <ul>
@@ -33,6 +27,11 @@
             <li><a href="https://linktr.ee/PerpetuoBeats" target="_blank" rel="noopener">Todos mis enlaces<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
         </ul>
     </nav>
+    <div class="footer-contact">
+        <h2>Contacto</h2>
+        <a href="https://wa.me/573219145165" target="_blank" rel="noopener">WhatsApp +57 321 914 5165<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        <a href="mailto:perpetuobeats@gmail.com">perpetuobeats@gmail.com</a>
+    </div>
 
     <p class="footer-copy">© <%= new Date().getFullYear() %> Perpetuo Beats · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a></p>
 </footer>
@@ -43,6 +42,7 @@
     <span class="wa-float-text" aria-hidden="true">WhatsApp</span>
 </a>
 </aside>
+<script src="/js/ui.js" defer></script>
 <% if (typeof scripts !== 'undefined') { scripts.forEach(function (s) { %>
 <script src="/js/<%= s %>.js"></script>
 <% }); } %>
