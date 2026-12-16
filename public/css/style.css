@@ -72,7 +72,7 @@ a:hover { color: var(--text); }
 .eyebrow { font-family: var(--font-head); font-size: .8rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--accent-text); }
 
 /* ---------- Pie ---------- */
-.footer { display: grid; grid-template-columns: 1.2fr 1fr 1.4fr; gap: 1.6rem 2rem; align-items: start; padding: 2.6rem max(1.5rem, 6vw) 1.6rem; background: #050507; border-top: 1px solid #1a1a20; }
+.footer { display: grid; grid-template-columns: 1.3fr .9fr 1.2fr .9fr; gap: 1.6rem 2rem; align-items: start; padding: 2.6rem max(1.5rem, 6vw) 1.6rem; background: #050507; border-top: 1px solid #1a1a20; }
 .footer strong { font-family: var(--font-head); letter-spacing: .14em; font-size: .95rem; }
 .footer-brand p { color: var(--muted); font-size: .88rem; margin-top: .4rem; }
 .footer h2 { font-family: var(--font-head); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: .7rem; font-weight: 600; }
