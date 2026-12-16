@@ -83,6 +83,50 @@ app.get('/descargas/youlist/cuenta', (req, res) => {
   res.json({ ok: true, rows });
 });
 
+// ---- Formularios (suscripción y contacto): se reenvían al servicio de Google del dueño.
+// La dirección del servicio NO está en el código (el repositorio es público): se guarda en la variable de entorno FORMS_ENDPOINT de Vercel.
+app.use('/api', express.json({ limit: '4kb' }));
+const hits = new Map();
+function limited(req) {                       // máximo 6 envíos por IP cada 10 minutos (por instancia; frena el spam simple)
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const now = Date.now(), list = (hits.get(ip) || []).filter((t) => now - t < 600000);
+  list.push(now); hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+  return list.length > 6;
+}
+async function reenviar(res, payload) {
+  const url = process.env.FORMS_ENDPOINT;
+  if (!url) return res.status(503).json({ ok: false, error: 'no_configurado' });
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(15000) });
+    const d = await r.json();
+    res.json({ ok: !!d.ok, status: d.status, error: d.error });
+  } catch (e) {
+    res.status(502).json({ ok: false, error: 'servicio' });
+  }
+}
+app.post('/api/suscribir', (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true, status: 'suscrito' });          // campo trampa: solo lo llenan los robots
+  if (limited(req)) return res.status(429).json({ ok: false, error: 'limite' });
+  const email = String(b.email || '').trim().slice(0, 120);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || b.consent !== true) return res.status(400).json({ ok: false, error: 'datos' });
+  reenviar(res, { action: 'suscribir', email, consent: true, source: String(b.source || 'web').slice(0, 30) });
+});
+app.post('/api/mensaje', (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true, status: 'recibido' });
+  if (limited(req)) return res.status(429).json({ ok: false, error: 'limite' });
+  const name = String(b.name || '').trim(), phone = String(b.phone || '').trim(), message = String(b.message || '').trim();
+  if (!/^[a-zA-ZÀ-ÿ\s]{3,40}$/.test(name) || !/^\d{7,14}$/.test(phone) || message.length < 1 || message.length > 500) return res.status(400).json({ ok: false, error: 'datos' });
+  reenviar(res, { action: 'mensaje', name, phone, message });
+});
+app.use('/api', (err, req, res, next) => res.status(400).json({ ok: false, error: 'datos' }));   // JSON mal formado
+
+// Páginas legales
+app.get('/privacidad', (req, res) => res.render('privacidad'));
+app.get('/terminos', (req, res) => res.render('terminos'));
+
 // Enlace corto y estable para el Linktree y las redes: /descargar/youlist -> el instalador de la versión vigente
 app.get('/descargar/youlist', (req, res) => {
   if (YOULIST.download) return res.redirect(302, YOULIST.download);

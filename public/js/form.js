@@ -40,7 +40,12 @@
             return;
         }
         var texto = 'Hola, soy ' + form.name.value.trim() + ', mi número es ' + form.phone.value.trim() + '. ' + form.message.value.trim();
-        window.open('https://api.whatsapp.com/send?phone=' + WHATSAPP + '&text=' + encodeURIComponent(texto), '_blank', 'noopener');
+        window.open('https://api.whatsapp.com/send?phone=' + WHATSAPP + '&text=' + encodeURIComponent(texto), '_blank', 'noopener');   // primero WhatsApp (el navegador solo permite abrirlo dentro del clic)
+        // además se guarda una copia en el servicio de Google para que te llegue el aviso aunque la persona no pulse «Enviar» en WhatsApp; si falla, no pasa nada
+        try {
+            fetch('/api/mensaje', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+                body: JSON.stringify({ name: form.name.value.trim(), phone: form.phone.value.trim(), message: form.message.value.trim(), website: form.website ? form.website.value : '' }) }).catch(function () {});
+        } catch (err) { /* sin conexión: queda solo el mensaje de WhatsApp */ }
         form.reset();
     });
 })();

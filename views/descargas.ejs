@@ -30,6 +30,7 @@
     </ul>
 
     <p class="dl-more">¿Buscas otra herramienta o tienes una idea? <a href="/contact">Escríbenos</a>.</p>
+<%- include('template/newsletter', {newsSource:'descargas'}); %>
 </main>
 
-<%- include('template/footer'); %>
+<%- include('template/footer', {scripts:['newsletter']}); %>

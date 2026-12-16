@@ -27,3 +27,5 @@ textarea.input-text { resize: vertical; min-height: 7rem; }
     .contact { align-items: flex-start; }
     .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
 }
+
+.contact-note a { color: var(--muted); }

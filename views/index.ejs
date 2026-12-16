@@ -28,6 +28,7 @@
         </div>
     </section>
 
+<%- include('template/newsletter', {newsSource:'inicio'}); %>
 </main>
 
-<%- include('template/footer'); %>
+<%- include('template/footer', {scripts:['newsletter']}); %>

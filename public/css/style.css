@@ -107,3 +107,24 @@ a:hover { color: var(--text); }
 .crumbs { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
 .crumbs a { color: var(--muted); }
 .crumbs a:hover { color: var(--text); }
+
+.footer-copy a { color: var(--muted); }
+.footer-copy a:hover { color: var(--text); }
+
+/* ---------- Suscripción por correo ---------- */
+.news { padding: 3.2rem 1.2rem; background: #0f0f14; border-top: 1px solid var(--line); }
+.news-inner { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: center; }
+.news h2 { font-size: 1.5rem; margin-bottom: .4rem; }
+.news p { color: var(--muted); }
+.news-form { display: flex; flex-direction: column; gap: .6rem; }
+.news-form > label:first-child { font-size: .9rem; font-weight: 600; color: #dfe4ec; }
+.news-row { display: flex; gap: .6rem; }
+.news-row .input-text { flex: 1; min-width: 0; padding: .8rem .9rem; border-radius: 8px; border: 1px solid #4a4a56; background: #0b0b0e; color: var(--text); font-family: var(--font-body); font-size: 1rem; }
+.news-row .input-text[aria-invalid="true"] { border-color: #ff7b7b; }
+.news-consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .85rem; color: var(--muted); cursor: pointer; }
+.news-consent input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--accent); }
+.news-status { min-height: 1.4rem; font-size: .9rem; }
+.news-status.is-ok { color: #8be0a8 !important; }
+.news-status.is-error { color: #ff9d9d !important; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 720px) { .news-inner { grid-template-columns: 1fr; } .news-row { flex-direction: column; } }
