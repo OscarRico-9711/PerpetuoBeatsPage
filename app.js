@@ -118,7 +118,8 @@ app.get('/spotify/57AW2Xl73JztY2BsJAUg9o', async (req, res) => {
     res.render('spotify', { tracks }); // Renderizar la página de Spotify con los datos de las canciones
   } catch (err) {
     console.log('Algo salió mal al obtener los álbumes del artista', err); // Manejar errores al obtener los álbumes
-    res.status(500).send('Error al obtener los álbumes del artista'); // Enviar un error 500 al cliente
+    // Si Spotify falla (credenciales, límite de uso), la página sigue viva: muestra el botón de Spotify y un aviso en vez de un error 500
+    res.render('spotify', { tracks: [] });
   }
 });
 
