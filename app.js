@@ -67,14 +67,15 @@ app.get('/youlist', (req, res) => {
 });
 
 // Datos de la cuenta bancaria (pagos en dólares): NO están en el código, que es público. Se guardan en la variable de entorno BANK_INFO de Vercel
-// (JSON: {"titular":"...","documento":"...","banco":"...","tipo":"...","numero":"..."}) y la página los pide solo cuando la persona pulsa «Ver datos».
+// (JSON con titular, documento, pais, ciudad, direccion, postal, celular, correo, banco, tipo y numero; todos opcionales salvo numero) y la página los pide solo cuando la persona pulsa «Ver datos».
 app.get('/youlist/cuenta', (req, res) => {
   res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
   let info = null;
   try { info = JSON.parse(process.env.BANK_INFO || 'null'); } catch (e) { info = null; }
   if (!info || !info.numero) return res.json({ ok: false });
-  const { titular, documento, banco, tipo, numero } = info;
-  res.json({ ok: true, titular, documento, banco, tipo, numero });
+  const L = [['titular','Titular'],['documento','Documento'],['pais','País'],['ciudad','Ciudad'],['direccion','Dirección'],['postal','Código postal'],['celular','Celular'],['correo','Correo'],['banco','Banco'],['numero','Cuenta']];
+  const rows = L.filter(([k]) => info[k]).map(([k, t]) => [t, k === 'banco' && info.tipo ? info.banco + ' · ' + info.tipo : String(info[k]), k === 'numero']);
+  res.json({ ok: true, rows });
 });
 
 // Enlace corto y estable para el Linktree y las redes: /descargar/youlist -> el instalador de la versión vigente
