@@ -53,6 +53,24 @@ app.get('/', (req, res) => {
   res.render('index');
 });
 
+// YouList: página de la app de descargas (precios, preguntas y descarga)
+const YOULIST = {
+  download: '',   // enlace directo al instalador (GitHub Releases) cuando exista; vacío = el botón queda como «Disponible muy pronto»
+  sha256: ''      // huella del instalador, para que quien lo descargue pueda verificarlo
+};
+const WHATSAPP = '573219145165';
+const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+app.get('/youlist', (req, res) => {
+  res.render('youlist', { download: YOULIST.download, sha256: YOULIST.sha256, wa });
+});
+
+// Enlace corto y estable para el Linktree y las redes: /descargar/youlist -> el instalador de la versión vigente
+app.get('/descargar/youlist', (req, res) => {
+  if (YOULIST.download) return res.redirect(302, YOULIST.download);
+  res.redirect(302, '/youlist');
+});
+
 // Ruta de contacto - Renderizar la página de contacto
 app.get('/contact', (req, res) => {
   res.render('contact');
