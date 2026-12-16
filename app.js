@@ -59,10 +59,11 @@ const YOULIST = {
   sha256: ''      // huella del instalador, para que quien lo descargue pueda verificarlo
 };
 const WHATSAPP = '573219145165';
+const PAY = { breb: '', nequi: '' };   // tu llave Bre-B y tu número de Nequi; si quedan vacíos, la página dice que se envían por WhatsApp
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 app.get('/youlist', (req, res) => {
-  res.render('youlist', { download: YOULIST.download, sha256: YOULIST.sha256, wa });
+  res.render('youlist', { download: YOULIST.download, sha256: YOULIST.sha256, wa, pay: PAY });
 });
 
 // Enlace corto y estable para el Linktree y las redes: /descargar/youlist -> el instalador de la versión vigente

@@ -54,9 +54,21 @@
 
     <section class="yl-sec" id="pagos">
         <h2>Cómo pagar</h2>
+        <div class="yl-pay">
+            <div class="yl-pay-card">
+                <img src="/img/pagos/bre-b.png" alt="Bre-B" height="64">
+                <h3>Llave Bre-B</h3>
+                <% if (pay.breb) { %><p class="yl-key"><%= pay.breb %></p><% } else { %><p>Te la enviamos por WhatsApp.</p><% } %>
+            </div>
+            <div class="yl-pay-card">
+                <img src="/img/pagos/nequi.svg" alt="Nequi" height="40" class="yl-nequi">
+                <h3>Nequi</h3>
+                <% if (pay.nequi) { %><p class="yl-key"><%= pay.nequi %></p><% } else { %><p>Te enviamos el número por WhatsApp.</p><% } %>
+            </div>
+        </div>
         <ol class="yl-steps">
             <li><span>1</span><div><h3>Escríbenos por WhatsApp</h3><p>Dinos qué plan quieres y el correo donde recibirás tu código.</p></div></li>
-            <li><span>2</span><div><h3>Te enviamos los medios de pago</h3><p>Puedes pagar en pesos colombianos o en dólares. Te indicamos las opciones disponibles.</p></div></li>
+            <li><span>2</span><div><h3>Pagas con Bre-B o Nequi</h3><p>Los pagos son en pesos colombianos. ¿Estás fuera de Colombia? Escríbenos y buscamos la forma.</p></div></li>
             <li><span>3</span><div><h3>Recibes tu código</h3><p>En cuanto confirmemos el pago, llega a tu correo. Lo pegas en la app y listo.</p></div></li>
         </ol>
         <p class="yl-center"><a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList.') %>" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
@@ -68,7 +80,7 @@
             <details><summary>¿Qué puedo descargar?</summary><p>Videos y listas completas de YouTube, en audio (MP3) o en video. Úsalo para contenido que tengas derecho a descargar: el tuyo, con licencia que lo permita o para uso personal donde la ley de tu país lo permita.</p></details>
             <details><summary>¿Cuánto dura la prueba gratis?</summary><p>Hasta 10 canciones y 3 días, contados desde el momento en que activas el código. Al terminar, la app te avisa y te deja elegir un plan.</p></details>
             <details><summary>¿Cómo recibo mi código?</summary><p>Por correo. En la app pulsas «Probar gratis» o «Comprar acceso», escribes tu correo y te llega. Si no lo ves, revisa la carpeta de spam.</p></details>
-            <details><summary>¿Cómo se paga?</summary><p>Nos escribes por WhatsApp, eliges tu plan y te indicamos los medios de pago. Cuando se confirma, te enviamos tu código al correo.</p></details>
+            <details><summary>¿Cómo se paga?</summary><p>Con llave Bre-B o con Nequi. Nos escribes por WhatsApp, eliges tu plan, pagas y cuando se confirma te enviamos tu código al correo.</p></details>
             <details><summary>¿Qué pasa cuando vence mi plan?</summary><p>La app te avisa y no se cobra nada solo. Para seguir, compras otro periodo y recibes un código nuevo. Lo que ya descargaste es tuyo y se queda en tu computador.</p></details>
             <details><summary>¿En cuántos computadores puedo usarlo?</summary><p>Tu código se activa en un computador. Si cambias de equipo, escríbenos y lo resolvemos.</p></details>
             <details><summary>Windows muestra un aviso azul al instalar. ¿Es seguro?</summary><p>Es normal con programas nuevos y pequeños que aún no tienen «reputación» en Windows. Pulsa «Más información» y luego «Ejecutar de todas formas». Además publicamos el SHA256 del instalador para que puedas comprobar que es el original.</p></details>
