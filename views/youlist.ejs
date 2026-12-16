@@ -17,6 +17,7 @@
             <% } %>
             <a class="yl-btn yl-btn-ghost" href="#precios">Ver precios</a>
         </div>
+        <% if (version) { %><p class="yl-note">Versión actual: <strong>YouList <%= version %></strong></p><% } %>
         <p class="yl-note">Solo para Windows 10 y 11. Ábrelo desde tu computador. <strong>Pruébalo gratis:</strong> 10 canciones durante 3 días, desde la misma app.</p>
         <% if (sha256) { %><p class="yl-sha">SHA256 del instalador: <code><%= sha256 %></code></p><% } %>
     </section>

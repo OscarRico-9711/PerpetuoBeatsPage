@@ -1,6 +1,7 @@
 require('dotenv').config();
 const SpotifyWebApi = require('spotify-web-api-node');
 const express = require('express'); 
+const { createResolver } = require('./youlist-release');
 const app = express(); 
 const port = process.env.PORT || 3000;
 
@@ -54,21 +55,19 @@ app.get('/', (req, res) => {
 });
 
 // YouList: página de la app de descargas (precios, preguntas y descarga)
-const YOULIST = {
-  download: 'https://github.com/OscarRico-9711/youlist/releases/download/v1.2.3/YouList-Setup-1.2.3.exe',   // instalador de la versión vigente (GitHub Releases); vacío = «Disponible muy pronto». Al publicar otra versión: cambiar este enlace y el SHA256
-  sha256: 'a3ede3fa1cbbdc2b22207a22b166814792ce826db8ff867e0feebe2a342c6a80'      // huella del instalador, para que quien lo descargue pueda verificarlo
-};
+// Versión, enlace y SHA256 del instalador: se leen solos del último release en GitHub (ver youlist-release.js); si falla, usa el último valor bueno o el respaldo.
+const youlist = createResolver();
 const WHATSAPP = '573219145165';
 const PAY = { breb: '1233492048', nequi: '3219145165' };   // se muestran en la página; si quedan vacíos, la página dice que se envían por WhatsApp
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 // Descargas: /descargas (lista de apps) y /descargas/youlist (la página de YouList). /youlist queda como atajo.
-app.get('/descargas', (req, res) => {
-  res.render('descargas', { download: YOULIST.download });
+app.get('/descargas', async (req, res, next) => {
+  try { const yl = await youlist.resolve(); res.render('descargas', { download: yl.download, version: yl.version }); } catch (e) { next(e); }
 });
 app.get('/youlist', (req, res) => res.redirect(301, '/descargas/youlist'));
-app.get('/descargas/youlist', (req, res) => {
-  res.render('youlist', { download: YOULIST.download, sha256: YOULIST.sha256, wa, pay: PAY });
+app.get('/descargas/youlist', async (req, res, next) => {
+  try { const yl = await youlist.resolve(); res.render('youlist', { download: yl.download, sha256: yl.sha256, version: yl.version, wa, pay: PAY }); } catch (e) { next(e); }
 });
 
 // Datos de la cuenta bancaria (pagos en dólares): NO están en el código, que es público. Se guardan en la variable de entorno BANK_INFO de Vercel
@@ -128,9 +127,9 @@ app.get('/privacidad', (req, res) => res.render('privacidad'));
 app.get('/terminos', (req, res) => res.render('terminos'));
 
 // Enlace corto y estable para el Linktree y las redes: /descargar/youlist -> el instalador de la versión vigente
-app.get('/descargar/youlist', (req, res) => {
-  if (YOULIST.download) return res.redirect(302, YOULIST.download);
-  res.redirect(302, '/descargas/youlist');
+app.get('/descargar/youlist', async (req, res) => {
+  const yl = await youlist.resolve();
+  res.redirect(302, yl.download);
 });
 
 // Ruta de contacto - Renderizar la página de contacto
