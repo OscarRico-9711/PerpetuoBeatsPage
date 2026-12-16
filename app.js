@@ -62,13 +62,18 @@ const WHATSAPP = '573219145165';
 const PAY = { breb: '1233492048', nequi: '3219145165' };   // se muestran en la página; si quedan vacíos, la página dice que se envían por WhatsApp
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-app.get('/youlist', (req, res) => {
+// Descargas: /descargas (lista de apps) y /descargas/youlist (la página de YouList). /youlist queda como atajo.
+app.get('/descargas', (req, res) => {
+  res.render('descargas', { download: YOULIST.download });
+});
+app.get('/youlist', (req, res) => res.redirect(301, '/descargas/youlist'));
+app.get('/descargas/youlist', (req, res) => {
   res.render('youlist', { download: YOULIST.download, sha256: YOULIST.sha256, wa, pay: PAY });
 });
 
 // Datos de la cuenta bancaria (pagos en dólares): NO están en el código, que es público. Se guardan en la variable de entorno BANK_INFO de Vercel
 // (JSON con titular, documento, pais, ciudad, direccion, postal, celular, correo, banco, tipo y numero; todos opcionales salvo numero) y la página los pide solo cuando la persona pulsa «Ver datos».
-app.get('/youlist/cuenta', (req, res) => {
+app.get('/descargas/youlist/cuenta', (req, res) => {
   res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
   let info = null;
   try { info = JSON.parse(process.env.BANK_INFO || 'null'); } catch (e) { info = null; }
@@ -81,7 +86,7 @@ app.get('/youlist/cuenta', (req, res) => {
 // Enlace corto y estable para el Linktree y las redes: /descargar/youlist -> el instalador de la versión vigente
 app.get('/descargar/youlist', (req, res) => {
   if (YOULIST.download) return res.redirect(302, YOULIST.download);
-  res.redirect(302, '/youlist');
+  res.redirect(302, '/descargas/youlist');
 });
 
 // Ruta de contacto - Renderizar la página de contacto

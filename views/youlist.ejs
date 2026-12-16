@@ -1,9 +1,10 @@
 <%- include('template/header', {tituloWeb:'YouList | Perpetuo Lab', css:['styleYoulist'], desc:'YouList: descarga listas y videos de YouTube en tu computador. Prueba gratis, plan mensual y anual. Solo para Windows.'}); %>
-<%- include('template/options', {active:'youlist'}); %>
+<%- include('template/options', {active:'descargas'}); %>
 
 <main id="contenido" class="yl">
 
     <section class="yl-hero">
+        <nav class="crumbs" aria-label="Ruta"><a href="/descargas">Descargas</a><span aria-hidden="true"> / </span><span aria-current="page">YouList</span></nav>
         <p class="yl-kicker">PERPETUO LAB</p>
         <h1>YouList</h1>
         <p class="yl-lead">Descarga listas y videos de YouTube en tu computador, en audio o en video, con un solo clic.</p>
@@ -121,7 +122,7 @@
     btn.addEventListener('click', function () {
         if (shown) { box.innerHTML = hidden; btn.textContent = 'Ver datos'; shown = false; return; }
         btn.disabled = true; btn.textContent = 'Cargando…';
-        fetch('/youlist/cuenta', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        fetch('/descargas/youlist/cuenta', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
             btn.disabled = false;
             if (!d.ok) { box.innerHTML = '<dd class="yl-wide">Escríbenos por WhatsApp y te enviamos los datos.</dd>'; btn.textContent = 'Ocultar'; shown = true; return; }
             box.innerHTML = d.rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="yl-acct"' : '') + '>' + esc(r[1]) + '</dd>'; }).join('');
