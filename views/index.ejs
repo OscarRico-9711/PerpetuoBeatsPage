@@ -1,6 +1,6 @@
 <%- include('template/header', {tituloWeb:'Perpetuo Beats | Producer •'}); %>
 
-    <%- include('template/options'); %>
+    <%- include('template/options', {active:'home'}); %>
 
 
         <main>
@@ -35,19 +35,20 @@
                         <div class="beats-frame">
 
                             <div class="frame">
+                                <h2 class="section-title">BEATS</h2>
                                 <div class="beats-description">
                                     <p>In the player below you hear some of available beats on
                                         <a href="https://soundcloud.com/perpetuobeats/tracks"
                                             target="_blank">SoundCloud</a>.
                                     </p>
                                 </div>
-                                <iframe class="soundcloud-iframe" allow="autoplay"
+                                <iframe class="soundcloud-iframe" title="Perpetuo Beats en SoundCloud" loading="lazy" allow="autoplay"
                                     src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/perpetuobeats/tracks&amp;sharing=false">
                                 </iframe>
 
-                                <a href="https://api.whatsapp.com/send?phone=573219145165" target="_blank"
-                                    class="whatsappIcon">
-                                    <svg width="40px" height="40px" viewBox="0 0 1024 1024"
+                                <a href="https://api.whatsapp.com/send?phone=573219145165&text=Hola%2C%20quiero%20un%20beat" target="_blank" rel="noopener"
+                                    class="wa-btn">
+                                    <svg width="26px" height="26px" viewBox="0 0 1024 1024" aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                         fill="#000000">
                                         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -72,6 +73,7 @@
                                             </g>
                                         </g>
                                     </svg>
+                                    <span>Buy a beat on WhatsApp</span>
                                 </a>
 
                             </div>
