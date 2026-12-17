@@ -34,17 +34,17 @@
     <header style="margin-bottom:2rem"><h2>Precios</h2><p class="mute" style="margin-top:1rem">Sin suscripciones automáticas: pagas el periodo que quieras y no se renueva solo.</p></header>
     <div class="plans">
         <article class="plan">
-            <h3>Mensual</h3>
-            <p class="price">COP $3.000</p><p class="usd">o USD $2</p>
-            <ul><li>30 días de acceso</li><li>Descargas sin límite de canciones</li><li>Listas y videos</li></ul>
+            <header><h3>Mensual</h3><p class="period">30 días de acceso</p></header>
+            <p class="price"><span class="cur">COP</span>$3.000</p><p class="usd">o USD $2</p>
+            <ul><li>Descargas sin límite de canciones</li><li>Listas completas y videos</li><li>Sin renovación automática</li></ul>
             <a class="btn btn-ghost" href="<%= wa('Hola, quiero comprar YouList (1 mes).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
         </article>
         <article class="plan best">
-            <span class="badge">MEJOR PRECIO</span>
-            <h3>Anual</h3>
-            <p class="price">COP $20.000</p><p class="usd">o USD $15</p>
-            <ul><li>365 días de acceso</li><li>Descargas sin límite de canciones</li><li>Equivale a menos de COP $1.700 al mes</li></ul>
-            <a class="btn btn-light" href="<%= wa('Hola, quiero comprar YouList (1 año).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
+            <span class="badge">Mejor precio</span>
+            <header><h3>Anual</h3><p class="period">365 días de acceso</p></header>
+            <p class="price"><span class="cur">COP</span>$20.000</p><p class="usd">o USD $15 · menos de COP $1.700 al mes</p>
+            <ul><li>Descargas sin límite de canciones</li><li>Listas completas y videos</li><li>Pagas una vez al año</li></ul>
+            <a class="btn" href="<%= wa('Hola, quiero comprar YouList (1 año).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
         </article>
     </div>
     <p class="small-note">Los días empiezan a contar cuando activas tu código, no cuando pagas.</p>
@@ -57,7 +57,7 @@
             <span class="cap">Pesos colombianos</span>
             <h3>Bre-B o Nequi</h3>
             <div class="pay-line"><img src="/img/pagos/bre-b.png" alt="Bre-B"><div><b>Llave Bre-B</b><% if (pay.breb) { %><span class="k"><%= pay.breb %></span><% } else { %><span class="mute">Te la enviamos por WhatsApp.</span><% } %></div></div>
-            <div class="pay-line"><img src="/img/pagos/nequi.svg" alt="Nequi"><div><b>Nequi</b><% if (pay.nequi) { %><span class="k"><%= pay.nequi %></span><% } else { %><span class="mute">Te enviamos el número por WhatsApp.</span><% } %></div></div>
+            <div class="pay-line"><img class="nequi" src="/img/pagos/nequi.svg" alt="Nequi"><div><b>Nequi</b><% if (pay.nequi) { %><span class="k"><%= pay.nequi %></span><% } else { %><span class="mute">Te enviamos el número por WhatsApp.</span><% } %></div></div>
         </div>
         <div class="pay-box" id="cuenta">
             <span class="cap">Dólares</span>
