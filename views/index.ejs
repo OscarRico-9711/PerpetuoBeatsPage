@@ -43,13 +43,20 @@
     </div>
     <div class="videos">
         <div class="vid-head"><h3>En YouTube</h3><a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@PerpetuoBeats" target="_blank" rel="noopener">Ver canal <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (pestaña nueva)</span></a></div>
-        <div class="vid-grid">
-            <% [['59jF51oRPT8','Último instrumental'],['XVvLWNoMIbk','Monotonia 002'],['tAy7QwSV6uI','Tiempos Violentos 015']].forEach(function (v) { %>
-            <a class="vid" href="https://www.youtube.com/watch?v=<%= v[0] %>" target="_blank" rel="noopener" data-yt="<%= v[0] %>" aria-label="Reproducir video: <%= v[1] %>">
-                <img src="https://i.ytimg.com/vi/<%= v[0] %>/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
-                <span class="vid-play" aria-hidden="true"></span>
-            </a>
+        <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Videos de YouTube">
+            <button type="button" class="car-btn car-prev" aria-label="Videos anteriores" data-dir="-1"><span aria-hidden="true">←</span></button>
+            <ul class="vid-track" tabindex="0" aria-label="Lista de videos">
+            <% [['gaOwbXENh2U','Trastornado · El crak El Legendario'],['kwxu619BmIw','Escarmiento · Rony4xl ft. El Nolan'],['t0dOxdZj8B8','Ni dogmas ni doctrinas · Mc Neto ft. Jeyko'],['Cw4h0jSr4fo','Sereno (EP completo) · Mic Filin'],['-W2CPtMu2yQ','El tiempo que nos queda · Rony4xl']].forEach(function (v) { %>
+            <li>
+                <a class="vid" href="https://www.youtube.com/watch?v=<%= v[0] %>" target="_blank" rel="noopener" data-yt="<%= v[0] %>" aria-label="Reproducir video: <%= v[1] %>">
+                    <img src="https://i.ytimg.com/vi/<%= v[0] %>/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                    <span class="vid-play" aria-hidden="true"></span>
+                </a>
+                <p class="vid-title"><%= v[1] %></p>
+            </li>
             <% }); %>
+            </ul>
+            <button type="button" class="car-btn car-next" aria-label="Más videos" data-dir="1"><span aria-hidden="true">→</span></button>
         </div>
     </div>
 </section>

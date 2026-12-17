@@ -102,14 +102,6 @@ app.post('/api/suscribir', (req, res) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || b.consent !== true) return res.status(400).json({ ok: false, error: 'datos' });
   reenviar(res, { action: 'suscribir', email, consent: true, source: String(b.source || 'web').slice(0, 30) });
 });
-app.post('/api/mensaje', (req, res) => {
-  const b = req.body || {};
-  if (b.website) return res.json({ ok: true, status: 'recibido' });
-  if (limited(req)) return res.status(429).json({ ok: false, error: 'limite' });
-  const name = String(b.name || '').trim(), phone = String(b.phone || '').trim(), message = String(b.message || '').trim();
-  if (!/^[a-zA-ZÀ-ÿ\s]{3,40}$/.test(name) || !/^\d{7,14}$/.test(phone) || message.length < 1 || message.length > 500) return res.status(400).json({ ok: false, error: 'datos' });
-  reenviar(res, { action: 'mensaje', name, phone, message });
-});
 app.use('/api', (err, req, res, next) => res.status(400).json({ ok: false, error: 'datos' }));   // JSON mal formado
 
 // Páginas legales
