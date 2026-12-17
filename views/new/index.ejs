@@ -2,6 +2,7 @@
 <main id="contenido">
 
 <section class="hero" aria-labelledby="h1">
+    <div class="hero-photo"><%- pic('lentes-rojo', G['lentes-rojo'], '(max-width: 800px) 100vw, 70vw', {eager:true}) %></div>
     <div class="wrap">
         <div class="hero-copy">
             <img class="hero-logo rise" src="/img/logoTexto.png" alt="" width="220" height="218">
@@ -18,11 +19,12 @@
 
 <section class="index wrap" aria-label="Qué encontrar aquí">
     <a class="row" href="#beats"><span class="tag">A</span><div><strong>Beats</strong><small>Escucha los beats disponibles y encarga el tuyo.</small></div><span class="go"><span class="cap">SoundCloud</span><span class="arrow" aria-hidden="true">→</span></span></a>
-    <a class="row" href="https://open.spotify.com/artist/57AW2Xl73JztY2BsJAUg9o" target="_blank" rel="noopener"><span class="tag">B</span><div><strong>Música</strong><small>Mis lanzamientos, en Spotify.</small></div><span class="go"><span class="cap">Spotify</span><span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(pestaña nueva)</span></span></a>
+    <a class="row" href="#musica"><span class="tag">B</span><div><strong>Música</strong><small>Mis lanzamientos, en Spotify.</small></div><span class="go"><span class="cap">Spotify</span><span class="arrow" aria-hidden="true">→</span></span></a>
     <a class="row" href="/new/youlist"><span class="tag">C</span><div><strong>Perpetuo Lab</strong><small>YouList: descarga listas y videos de YouTube en tu computador.</small></div><span class="go"><span class="cap">Windows</span><span class="arrow" aria-hidden="true">→</span></span></a>
 </section>
 
 <section class="beats" id="beats" aria-labelledby="beats-t">
+    <div class="bg-photo"><%- pic('grupo', '', '100vw') %></div>
     <div class="wrap beats-grid">
         <div>
             <span class="eyebrow">Beats</span>
@@ -39,6 +41,18 @@
             <iframe title="Reproductor de SoundCloud con los beats de Perpetuo Beats" loading="lazy" allow="autoplay"
                 src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/perpetuobeats/tracks&amp;color=%239d3434&amp;sharing=false&amp;show_comments=false&amp;visual=false"></iframe>
         </div>
+    </div>
+</section>
+
+<section class="musica wrap" id="musica" aria-labelledby="mus-t">
+    <div class="musica-grid">
+        <div>
+            <span class="eyebrow">Música</span>
+            <h2 id="mus-t">Escúchame en Spotify</h2>
+            <p class="lead">Mis lanzamientos más recientes, directo desde Spotify.</p>
+            <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="https://open.spotify.com/artist/57AW2Xl73JztY2BsJAUg9o" target="_blank" rel="noopener">Abrir en Spotify <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (pestaña nueva)</span></a></p>
+        </div>
+        <iframe class="spotify" title="Perpetuo Beats en Spotify" loading="lazy" allow="encrypted-media; clipboard-write" src="https://open.spotify.com/embed/artist/57AW2Xl73JztY2BsJAUg9o?theme=0"></iframe>
     </div>
 </section>
 
@@ -62,6 +76,16 @@
     </div>
 </section>
 
+<section class="galeria wrap" aria-labelledby="gal-t">
+    <div class="gal-head"><h2 id="gal-t">Galería</h2><a class="btn btn-ghost btn-sm" href="/new/galeria">Ver todas <span class="arrow" aria-hidden="true">→</span></a></div>
+    <div class="mosaic">
+        <% [['grafiti','t1'],['cerca','t2'],['humo','t3'],['grupo','t4']].forEach(function (t) { %>
+        <button type="button" class="thumb <%= t[1] %>" data-gal data-slug="<%= t[0] %>" aria-label="Ver foto: <%= G[t[0]] %>"><%- pic(t[0], G[t[0]], '(max-width: 700px) 100vw, 50vw') %></button>
+        <% }); %>
+    </div>
+</section>
+
 <%- include('_news', {src:'new-inicio'}) %>
 </main>
-<%- include('_foot', {scripts:['newsletter']}) %>
+<%- include('_lightbox') %>
+<%- include('_foot', {scripts:['newsletter'], extra:['/assets-new/gallery.js']}) %>

@@ -1,7 +1,9 @@
 <%- include('_head', {titulo:'YouList — Perpetuo Lab', active:'youlist', desc:'YouList: descarga listas y videos de YouTube en tu computador. Prueba gratis, plan mensual y anual. Solo para Windows.'}) %>
 <main id="contenido">
 
-<section class="page-head photo"><div class="wrap">
+<section class="page-head photo">
+<div class="head-photo"><%- pic('lentes-frio', 'Retrato con gafas redondas en penumbra', '(max-width: 800px) 100vw, 60vw', {eager:true}) %></div>
+<div class="wrap">
     <nav class="crumbs" aria-label="Ruta"><a href="/new">Inicio</a> / Perpetuo Lab / <span aria-current="page">YouList</span></nav>
     <span class="eyebrow">Perpetuo Lab</span>
     <h1>YouList</h1>
@@ -75,6 +77,18 @@
     </ol>
     <p style="margin-top:2rem"><a class="btn" href="<%= wa('Hola, quiero comprar YouList.') %>" target="_blank" rel="noopener">Escribir por WhatsApp <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (pestaña nueva)</span></a></p>
 </div></section>
+
+<section class="cta-photo" aria-labelledby="cta-t">
+    <div class="bg-photo"><%- pic('mano', '', '100vw') %></div>
+    <div class="wrap"><div class="cta-copy">
+        <h2 id="cta-t">Empieza con la prueba gratis</h2>
+        <p class="lead">10 canciones durante 3 días, sin tarjeta. Si te sirve, sigues con un plan.</p>
+        <div class="cta">
+            <% if (download) { %><a class="btn" href="/descargar/youlist">Descargar para Windows <span class="arrow" aria-hidden="true">↓</span></a><% } %>
+            <a class="btn btn-ghost" href="<%= wa('Hola, tengo una pregunta sobre YouList.') %>" target="_blank" rel="noopener">Escribir por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
+        </div>
+    </div></div>
+</section>
 
 <section class="sec" id="preguntas"><div class="wrap sec-grid">
     <header><h2>Preguntas frecuentes</h2></header>

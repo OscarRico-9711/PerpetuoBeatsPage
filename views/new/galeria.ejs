@@ -1,0 +1,17 @@
+<%- include('_head', {titulo:'Galería — Perpetuo Beats', active:'galeria', desc:'Imágenes de Perpetuo Beats.'}) %>
+<main id="contenido">
+<section class="page-head"><div class="wrap">
+    <nav class="crumbs" aria-label="Ruta"><a href="/new">Inicio</a> / <span aria-current="page">Galería</span></nav>
+    <h1>Galería</h1>
+    <p class="lead">Imágenes de sesiones y videos. Pulsa una para verla grande.</p>
+</div></section>
+<section class="wrap gal-page">
+    <div class="masonry">
+        <% ['grafiti','llamada','lentes-rojo','humo','cerca','mano','grupo','lentes-frio','collage','sombra','capucha','grano'].forEach(function (s) { %>
+        <button type="button" class="thumb" data-gal data-slug="<%= s %>" aria-label="Ver foto: <%= G[s] %>"><%- pic(s, G[s], '(max-width: 700px) 100vw, 33vw') %></button>
+        <% }); %>
+    </div>
+</section>
+</main>
+<%- include('_lightbox') %>
+<%- include('_foot', {scripts:[], extra:['/assets-new/gallery.js']}) %>

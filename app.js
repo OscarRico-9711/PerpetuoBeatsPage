@@ -2,6 +2,19 @@ require('dotenv').config();
 const SpotifyWebApi = require('spotify-web-api-node');
 const express = require('express'); 
 const { createResolver } = require('./youlist-release');
+
+// Fotos optimizadas (AVIF + WebP en varios tamaños; ver tools/optimizar-fotos.py). pic() arma el <picture> con el tamaño adecuado.
+const FOTOS = require('./fotos.json');
+const escAttr = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+let app_pic = (slug, alt, sizes, o = {}) => {
+  const f = FOTOS[slug]; if (!f) return '';
+  const set = (ext) => f.widths.map((w) => `/img/fotos/${slug}-${w}.${ext} ${w}w`).join(', ');
+  const big = f.widths[f.widths.length - 1];
+  const sz = escAttr(sizes || '100vw');
+  return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sz}"><source type="image/webp" srcset="${set('webp')}" sizes="${sz}">` +
+    `<img src="/img/fotos/${slug}-${big}.webp" data-big="${f.widths.includes(1600) ? 1600 : f.widths.includes(1200) ? 1200 : big}" alt="${escAttr(alt)}" width="${f.w}" height="${f.h}"${o.cls ? ` class="${o.cls}"` : ''}` +
+    (o.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></picture>';
+};
 const app = express(); 
 const port = process.env.PORT || 3000;
 
@@ -43,6 +56,21 @@ async function fetchWithRetries(apiCall, retries = MAX_RETRIES) {
 }
 
 // Configurar EJS como motor de plantillas
+app.locals.pic = (...a) => app_pic(...a);
+app.locals.G = {
+  llamada: 'Retrato en un carro de tapizado naranja, hablando por teléfono',
+  cerca: 'Primer plano del rostro con luz cálida y cabello largo',
+  sombra: 'Mirada a cámara entre sombras, chaqueta de cuero',
+  grafiti: 'Retrato junto a un amigo frente a un muro de grafiti',
+  'lentes-frio': 'Retrato con gafas redondas en penumbra',
+  mano: 'Mano extendida hacia la cámara bajo luz roja',
+  grupo: 'Amigos con gorras y capuchas en la penumbra',
+  capucha: 'Silueta con capucha iluminada desde arriba',
+  'lentes-rojo': 'Primer plano con gafas redondas y luz roja',
+  grano: 'Rostro con gafas y textura de película antigua',
+  collage: 'Doble exposición: sonrisa con gafas y una mano desenfocada',
+  humo: 'Blanco y negro: perfil de un amigo y humo de cigarrillo'
+};
 app.set('view engine', 'ejs');
 app.set('views', __dirname + '/views');
 
@@ -177,6 +205,7 @@ app.get('/new/youlist', async (req, res, next) => {
   try { const yl = await youlist.resolve(); res.render('new/youlist', { download: yl.download, sha256: yl.sha256, version: yl.version, wa, pay: PAY }); } catch (e) { next(e); }
 });
 app.get('/new/contact', (req, res) => res.render('new/contact'));
+app.get('/new/galeria', (req, res) => res.render('new/galeria'));
 
 // Ruta para manejar errores 404 - Página no encontrada
 app.use((req, res, next) => {
