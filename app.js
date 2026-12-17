@@ -75,7 +75,7 @@ app.set('view engine', 'ejs');
 app.set('views', __dirname + '/views');
 
 // Servir archivos estáticos como CSS, imágenes y JavaScript
-app.use(express.static(__dirname + '/public'));
+app.use(express.static(__dirname + '/public', { setHeaders: (res, f) => { if (f.endsWith('.avif')) res.type('image/avif'); if (f.includes('/img/fotos/')) res.set('Cache-Control', 'public, max-age=604800'); } }));
 
 // Ruta principal - Renderizar la página de inicio
 app.get('/', (req, res) => {
