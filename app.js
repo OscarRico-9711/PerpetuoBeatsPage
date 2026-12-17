@@ -1,5 +1,4 @@
 require('dotenv').config();
-const SpotifyWebApi = require('spotify-web-api-node');
 const express = require('express'); 
 const { createResolver } = require('./youlist-release');
 
@@ -17,43 +16,6 @@ let app_pic = (slug, alt, sizes, o = {}) => {
 };
 const app = express(); 
 const port = process.env.PORT || 3000;
-
-const spotifyApi = new SpotifyWebApi({
-  clientId: process.env.CLIENT_ID,
-  clientSecret: process.env.CLIENT_SECRET,
-  redirectUri: process.env.REDIRECT_URI
-});
-
-// Función para obtener y establecer el token de acceso de Spotify
-async function getAccessToken() {
-  try {
-    const data = await spotifyApi.clientCredentialsGrant(); // Obtener el token de acceso
-    spotifyApi.setAccessToken(data.body['access_token']); // Establecer el token de acceso para futuras solicitudes
-    console.log('Token de acceso obtenido:', data.body['access_token']); 
-  } catch (err) {
-    console.log('Error al obtener el token de acceso', err);
-  }
-}
-
-// OBTENER TOKEN NUEVO CADA HORA - EVITA CAIDAS
-getAccessToken();
-setInterval(getAccessToken, 3600 * 1000);
-
-
-// Configuración para reintentar solicitudes fallidas a la API con un límite de reintentos y retraso
-const MAX_RETRIES = 3; 
-const RETRY_DELAY = 2000; 
-
-async function fetchWithRetries(apiCall, retries = MAX_RETRIES) {
-  try {
-    return await apiCall(); // Intentar ejecutar la llamada a la API
-  } catch (err) {
-    if (retries === 0) throw err; // Lanzar error si se agotaron los reintentos
-    console.log(`Error al obtener datos. Reintentando en ${RETRY_DELAY / 1000} segundos...`); // Mensaje de error y reintento
-    await new Promise(resolve => setTimeout(resolve, RETRY_DELAY)); // Esperar antes de reintentar
-    return fetchWithRetries(apiCall, retries - 1); // Reintentar la llamada a la API
-  }
-}
 
 // Configurar EJS como motor de plantillas
 app.locals.pic = (...a) => app_pic(...a);
@@ -165,47 +127,18 @@ app.get('/contact', (req, res) => {
   res.render('contact');
 });
 
-// Atajo: /spotify lleva a la página de música
-app.get('/spotify', (req, res) => res.redirect(301, '/spotify/57AW2Xl73JztY2BsJAUg9o'));
+// Música: ahora vive en la portada (#musica) con el reproductor oficial de Spotify. Los enlaces viejos a /spotify van directo al perfil de Spotify.
+const SPOTIFY_URL = 'https://open.spotify.com/artist/57AW2Xl73JztY2BsJAUg9o';
+app.get(['/spotify', '/spotify/:id'], (req, res) => res.redirect(301, SPOTIFY_URL));
 
-// Ruta para obtener información del artista y álbumes de Spotify
-app.get('/spotify/57AW2Xl73JztY2BsJAUg9o', async (req, res) => {
-  const artistId = '57AW2Xl73JztY2BsJAUg9o'; 
+// Galería de fotos
+app.get('/galeria', (req, res) => res.render('galeria'));
 
-  try {
-    // Obtener los álbumes del artista con reintentos
-    const albumData = await fetchWithRetries(() => spotifyApi.getArtistAlbums(artistId, { limit: 30, market: 'US' }));
-    
-    // Obtener las pistas de cada álbum con reintentos
-    const albumPromises = albumData.body.items.map(album => {
-      return fetchWithRetries(() => spotifyApi.getAlbumTracks(album.id, { limit: 5, market: 'US' }))
-        .then(trackData => trackData.body.items.map(track => ({
-          name: track.name,
-          artist: track.artists[0].name,
-          albumArt: album.images[0] ? album.images[0].url : '',
-          albumName: album.name,
-          previewUrl: track.preview_url,
-          trackid: track.id
-        })));
-    });
-
-    const trackLists = await Promise.all(albumPromises); // Esperar a que todas las promesas se resuelvan
-    const tracks = trackLists.flat(); // Combinar todas las listas de canciones en una sola lista
-    res.render('spotify', { tracks }); // Renderizar la página de Spotify con los datos de las canciones
-  } catch (err) {
-    console.log('Algo salió mal al obtener los álbumes del artista', err); // Manejar errores al obtener los álbumes
-    // Si Spotify falla (credenciales, límite de uso), la página sigue viva: muestra el botón de Spotify y un aviso en vez de un error 500
-    res.render('spotify', { tracks: [] });
-  }
-});
-
-// ---- Diseño nuevo (vista previa en /new): páginas aparte, no reemplazan las actuales. noindex.
-app.get('/new', (req, res) => res.render('new/index'));
-app.get('/new/youlist', async (req, res, next) => {
-  try { const yl = await youlist.resolve(); res.render('new/youlist', { download: yl.download, sha256: yl.sha256, version: yl.version, wa, pay: PAY }); } catch (e) { next(e); }
-});
-app.get('/new/contact', (req, res) => res.render('new/contact'));
-app.get('/new/galeria', (req, res) => res.render('new/galeria'));
+// La vista previa /new quedó integrada en el sitio: sus enlaces redirigen a las páginas reales.
+app.get('/new', (req, res) => res.redirect(301, '/'));
+app.get('/new/youlist', (req, res) => res.redirect(301, '/descargas/youlist'));
+app.get('/new/contact', (req, res) => res.redirect(301, '/contact'));
+app.get('/new/galeria', (req, res) => res.redirect(301, '/galeria'));
 
 // Ruta para manejar errores 404 - Página no encontrada
 app.use((req, res, next) => {

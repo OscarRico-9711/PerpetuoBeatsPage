@@ -1,100 +1,97 @@
-<%- include('template/header', {tituloWeb:'YouList | Perpetuo Lab', css:['styleYoulist'], desc:'YouList: descarga listas y videos de YouTube en tu computador. Prueba gratis, plan mensual y anual. Solo para Windows.'}); %>
-<%- include('template/options', {active:'descargas'}); %>
+<%- include('partials/_head', {titulo:'YouList — Perpetuo Lab', active:'descargas', desc:'YouList: descarga listas y videos de YouTube en tu computador. Prueba gratis, plan mensual y anual. Solo para Windows.'}) %>
+<main id="contenido">
 
-<main id="contenido" class="yl">
+<section class="page-head photo">
+<div class="head-photo"><%- pic('lentes-frio', 'Retrato con gafas redondas en penumbra', '(max-width: 800px) 100vw, 60vw', {eager:true}) %></div>
+<div class="wrap">
+    <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/descargas">Descargas</a> / <span aria-current="page">YouList</span></nav>
+    <span class="eyebrow">Perpetuo Lab</span>
+    <h1>YouList</h1>
+    <p class="lead">Descarga listas y videos de YouTube en tu computador, en audio o en video, con un solo clic.</p>
+    <div class="cta">
+        <% if (download) { %><a class="btn" href="/descargar/youlist">Descargar para Windows <span class="arrow" aria-hidden="true">↓</span></a>
+        <% } else { %><span class="btn btn-off">Disponible muy pronto</span><% } %>
+        <a class="btn btn-ghost" href="#precios">Ver precios</a>
+    </div>
+    <div class="meta">
+        <% if (version) { %><span>Versión <b>YouList <%= version %></b></span><% } %>
+        <span><b>Windows 10 y 11</b></span>
+        <span>Prueba gratis: <b>10 canciones · 3 días</b>, desde la misma app</span>
+    </div>
+    <% if (sha256) { %><p class="sha">SHA256 del instalador: <code><%= sha256 %></code></p><% } %>
+</div></section>
 
-    <section class="yl-hero">
-        <nav class="crumbs" aria-label="Ruta"><a href="/descargas">Descargas</a><span aria-hidden="true"> / </span><span aria-current="page">YouList</span></nav>
-        <p class="yl-kicker">PERPETUO LAB</p>
-        <h1>YouList</h1>
-        <p class="yl-lead">Descarga listas y videos de YouTube en tu computador, en audio o en video, con un solo clic.</p>
+<section class="sec"><div class="wrap sec-grid">
+    <header><h2>Cómo funciona</h2><p>Tres pasos, sin configurar nada.</p></header>
+    <ol class="flow">
+        <li><div><h3>Descarga e instala</h3><p>Un instalador, sin configurar nada. Queda en tu escritorio.</p></div></li>
+        <li><div><h3>Pide tu prueba gratis</h3><p>Escribe tu correo en la app y te llega tu código. Pégalo y empieza a descargar.</p></div></li>
+        <li><div><h3>Sigue con un plan</h3><p>Cuando termine la prueba, elige mensual o anual y recibes tu código por correo.</p></div></li>
+    </ol>
+</div></section>
 
-        <div class="yl-cta">
-            <% if (download) { %>
-                <a class="yl-btn yl-btn-main" href="/descargar/youlist">Descargar para Windows</a>
-            <% } else { %>
-                <button type="button" class="yl-btn yl-btn-main yl-btn-off" disabled>Disponible muy pronto</button>
-            <% } %>
-            <a class="yl-btn yl-btn-ghost" href="#precios">Ver precios</a>
+<section class="sec" id="precios"><div class="wrap">
+    <header style="margin-bottom:2rem"><h2>Precios</h2><p class="mute" style="margin-top:1rem">Sin suscripciones automáticas: pagas el periodo que quieras y no se renueva solo.</p></header>
+    <div class="plans">
+        <article class="plan">
+            <h3>Mensual</h3>
+            <p class="price">COP $3.000</p><p class="usd">o USD $2</p>
+            <ul><li>30 días de acceso</li><li>Descargas sin límite de canciones</li><li>Listas y videos</li></ul>
+            <a class="btn btn-ghost" href="<%= wa('Hola, quiero comprar YouList (1 mes).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
+        </article>
+        <article class="plan best">
+            <span class="badge">MEJOR PRECIO</span>
+            <h3>Anual</h3>
+            <p class="price">COP $20.000</p><p class="usd">o USD $15</p>
+            <ul><li>365 días de acceso</li><li>Descargas sin límite de canciones</li><li>Equivale a menos de COP $1.700 al mes</li></ul>
+            <a class="btn btn-light" href="<%= wa('Hola, quiero comprar YouList (1 año).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
+        </article>
+    </div>
+    <p class="small-note">Los días empiezan a contar cuando activas tu código, no cuando pagas.</p>
+</div></section>
+
+<section class="sec" id="pagos"><div class="wrap">
+    <header style="margin-bottom:2rem"><h2>Cómo pagar</h2></header>
+    <div class="pay">
+        <div class="pay-box" id="pesos">
+            <span class="cap">Pesos colombianos</span>
+            <h3>Bre-B o Nequi</h3>
+            <div class="pay-line"><img src="/img/pagos/bre-b.png" alt="Bre-B"><div><b>Llave Bre-B</b><% if (pay.breb) { %><span class="k"><%= pay.breb %></span><% } else { %><span class="mute">Te la enviamos por WhatsApp.</span><% } %></div></div>
+            <div class="pay-line"><img src="/img/pagos/nequi.svg" alt="Nequi"><div><b>Nequi</b><% if (pay.nequi) { %><span class="k"><%= pay.nequi %></span><% } else { %><span class="mute">Te enviamos el número por WhatsApp.</span><% } %></div></div>
         </div>
-        <% if (version) { %><p class="yl-note">Versión actual: <strong>YouList <%= version %></strong></p><% } %>
-        <p class="yl-note">Solo para Windows 10 y 11. Ábrelo desde tu computador. <strong>Pruébalo gratis:</strong> 10 canciones durante 3 días, desde la misma app.</p>
-        <% if (sha256) { %><p class="yl-sha">SHA256 del instalador: <code><%= sha256 %></code></p><% } %>
-    </section>
-
-    <section class="yl-sec">
-        <h2>Cómo funciona</h2>
-        <ol class="yl-steps">
-            <li><span>1</span><div><h3>Descarga e instala</h3><p>Un instalador, sin configurar nada. Queda en tu escritorio.</p></div></li>
-            <li><span>2</span><div><h3>Pide tu prueba gratis</h3><p>Escribe tu correo en la app y te llega tu código. Pégalo y empieza a descargar.</p></div></li>
-            <li><span>3</span><div><h3>Sigue con un plan</h3><p>Cuando termine la prueba, elige mensual o anual y recibes tu código por correo.</p></div></li>
-        </ol>
-    </section>
-
-    <section class="yl-sec" id="precios">
-        <h2>Precios</h2>
-        <p class="yl-sub">Sin suscripciones automáticas: pagas el periodo que quieras y no se renueva solo.</p>
-        <div class="yl-plans">
-            <article class="yl-plan">
-                <h3>Mensual</h3>
-                <p class="yl-price">COP $3.000</p>
-                <p class="yl-usd">o USD $2</p>
-                <ul><li>30 días de acceso</li><li>Descargas sin límite de canciones</li><li>Listas y videos</li></ul>
-                <a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList (1 mes).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-            </article>
-            <article class="yl-plan yl-plan-best">
-                <span class="yl-badge">Mejor precio</span>
-                <h3>Anual</h3>
-                <p class="yl-price">COP $20.000</p>
-                <p class="yl-usd">o USD $15</p>
-                <ul><li>365 días de acceso</li><li>Descargas sin límite de canciones</li><li>Equivale a menos de COP $1.700 al mes</li></ul>
-                <a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList (1 año).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-            </article>
+        <div class="pay-box" id="cuenta">
+            <span class="cap">Dólares</span>
+            <h3>Western Union</h3>
+            <p class="mute">Envía por Western Union a nombre del titular con estos datos.</p>
+            <dl class="bank" id="bank-data" aria-live="polite">
+                <dt>Titular</dt><dd>••••••••••</dd><dt>Banco</dt><dd>••••••••</dd><dt>Cuenta</dt><dd>••••••••••</dd><dt>Ciudad</dt><dd>••••••••</dd>
+            </dl>
+            <button type="button" class="btn btn-sm" id="bank-btn">Ver datos</button>
+            <p class="small-note">Después de pagar, envíanos el comprobante por WhatsApp.</p>
         </div>
-        <p class="yl-note">Los días empiezan a contar cuando activas tu código, no cuando pagas.</p>
-    </section>
+    </div>
+    <ol class="flow">
+        <li><div><h3>Escríbenos por WhatsApp</h3><p>Dinos qué plan quieres y el correo donde recibirás tu código.</p></div></li>
+        <li><div><h3>Pagas con Bre-B, Nequi o Western Union</h3><p>Bre-B y Nequi son en pesos colombianos. Western Union es para pagar en dólares.</p></div></li>
+        <li><div><h3>Recibes tu código</h3><p>En cuanto confirmemos el pago, llega a tu correo. Lo pegas en la app y listo.</p></div></li>
+    </ol>
+</div></section>
 
-    <section class="yl-sec" id="pagos">
-        <h2>Cómo pagar</h2>
-        <div class="yl-pay">
-            <div class="yl-pay-card" id="pesos">
-                <div class="yl-cop">Pesos colombianos</div>
-                <div class="yl-pay-row">
-                    <img src="/img/pagos/bre-b.png" alt="Bre-B" height="56">
-                    <h3>Llave Bre-B</h3>
-                    <% if (pay.breb) { %><p class="yl-key"><%= pay.breb %></p><% } else { %><p>Te la enviamos por WhatsApp.</p><% } %>
-                </div>
-                <div class="yl-pay-row">
-                    <img src="/img/pagos/nequi.svg" alt="Nequi" height="36" class="yl-nequi">
-                    <h3>Nequi</h3>
-                    <% if (pay.nequi) { %><p class="yl-key"><%= pay.nequi %></p><% } else { %><p>Te enviamos el número por WhatsApp.</p><% } %>
-                </div>
-            </div>
-            <div class="yl-pay-card" id="cuenta">
-                <div class="yl-usdicon">USD</div>
-                <h3>Dólares · Western Union</h3>
-                <p class="yl-small">Envía por Western Union a nombre del titular con estos datos.</p>
-                <dl class="yl-bank" id="bank-data" aria-live="polite">
-                    <dt>Titular</dt><dd>••••••••••</dd>
-                    <dt>Banco</dt><dd>••••••••</dd>
-                    <dt>Cuenta</dt><dd>••••••••••</dd>
-                    <dt>Ciudad</dt><dd>••••••••</dd>
-                </dl>
-                <button type="button" class="yl-btn yl-btn-ghost yl-btn-small" id="bank-btn">Ver datos</button>
-                <p class="yl-small">Después de pagar, envíanos el comprobante por WhatsApp.</p>
-            </div>
+<section class="cta-photo" aria-labelledby="cta-t">
+    <div class="bg-photo"><%- pic('mano', '', '100vw') %></div>
+    <div class="wrap"><div class="cta-copy">
+        <h2 id="cta-t">Empieza con la prueba gratis</h2>
+        <p class="lead">10 canciones durante 3 días, sin tarjeta. Si te sirve, sigues con un plan.</p>
+        <div class="cta">
+            <% if (download) { %><a class="btn" href="/descargar/youlist">Descargar para Windows <span class="arrow" aria-hidden="true">↓</span></a><% } %>
+            <a class="btn btn-ghost" href="#precios">Ver precios</a>
         </div>
-        <ol class="yl-steps">
-            <li><span>1</span><div><h3>Escríbenos por WhatsApp</h3><p>Dinos qué plan quieres y el correo donde recibirás tu código.</p></div></li>
-            <li><span>2</span><div><h3>Pagas con Bre-B, Nequi o Western Union</h3><p>Bre-B y Nequi son en pesos colombianos. Western Union es para pagar en dólares.</p></div></li>
-            <li><span>3</span><div><h3>Recibes tu código</h3><p>En cuanto confirmemos el pago, llega a tu correo. Lo pegas en la app y listo.</p></div></li>
-        </ol>
-        <p class="yl-center"><a class="yl-btn yl-btn-main" href="<%= wa('Hola, quiero comprar YouList.') %>" target="_blank" rel="noopener">Escribir por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
-    </section>
+    </div></div>
+</section>
 
-    <section class="yl-sec" id="preguntas">
-        <h2>Preguntas frecuentes</h2>
-        <div class="yl-faq">
+<section class="sec" id="preguntas"><div class="wrap sec-grid">
+    <header><h2>Preguntas frecuentes</h2></header>
+    <div class="faq">
             <details><summary>¿Qué puedo descargar?</summary><p>Videos y listas completas de YouTube, en audio (MP3) o en video. Úsalo para contenido que tengas derecho a descargar: el tuyo, con licencia que lo permita o para uso personal donde la ley de tu país lo permita.</p></details>
             <details><summary>¿Cuánto dura la prueba gratis?</summary><p>Hasta 10 canciones y 3 días, contados desde el momento en que activas el código. Al terminar, la app te avisa y te deja elegir un plan.</p></details>
             <details><summary>¿Cómo recibo mi código?</summary><p>Por correo. En la app pulsas «Probar gratis» o «Comprar acceso», escribes tu correo y te llega. Si no lo ves, revisa la carpeta de spam.</p></details>
@@ -104,16 +101,19 @@
             <details><summary>Windows muestra un aviso azul al instalar. ¿Es seguro?</summary><p>Es normal con programas nuevos y pequeños que aún no tienen «reputación» en Windows. Pulsa «Más información» y luego «Ejecutar de todas formas». Además publicamos el SHA256 del instalador para que puedas comprobar que es el original.</p></details>
             <details><summary>¿Funciona en Mac, Linux o celular?</summary><p>Por ahora solo en Windows 10 y 11.</p></details>
             <details><summary>¿Usan mi correo para algo más?</summary><p>No. Lo usamos solo para enviarte tu código y avisarte sobre tu acceso.</p></details>
+    </div>
+</div></section>
+
+<section class="sec" id="contacto" style="border-bottom:0"><div class="wrap sec-grid">
+    <header><h2>¿Dudas? Escríbenos</h2></header>
+    <div>
+        <div class="contact-lines">
+            <a href="<%= wa('Hola, tengo una pregunta sobre YouList.') %>" target="_blank" rel="noopener">WhatsApp +57 321 914 5165<span class="sr-only"> (pestaña nueva)</span></a>
+            <a href="mailto:perpetuobeats@gmail.com">perpetuobeats@gmail.com</a>
         </div>
-    </section>
-
-    <section class="yl-sec yl-contact" id="contacto">
-        <h2>¿Dudas? Escríbenos</h2>
-        <p><a href="<%= wa('Hola, tengo una pregunta sobre YouList.') %>" target="_blank" rel="noopener">WhatsApp +57 321 914 5165</a></p>
-        <p><a href="mailto:perpetuobeats@gmail.com">perpetuobeats@gmail.com</a></p>
-        <p class="yl-note">Al usar YouList aceptas los <a href="/terminos">términos de uso</a> y la <a href="/privacidad">política de privacidad</a>.</p>
-    </section>
-
+        <p class="legal-note">Al usar YouList aceptas los <a href="/terminos">términos de uso</a> y la <a href="/privacidad">política de privacidad</a>.</p>
+    </div>
+</div></section>
 </main>
 
 <script>
@@ -133,4 +133,5 @@
     });
 })();
 </script>
-<%- include('template/footer'); %>
+<%- include('partials/_news', {src:'new-youlist'}) %>
+<%- include('partials/_foot', {scripts:['newsletter']}) %>

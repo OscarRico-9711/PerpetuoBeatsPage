@@ -1,37 +1,32 @@
-<%- include('template/header', {tituloWeb:'Descargas | Perpetuo Lab', css:['styleDescargas'], desc:'Descarga las herramientas de Perpetuo Lab para Windows. Empieza con YouList: baja listas y videos de YouTube con un clic.'}); %>
-<%- include('template/options', {active:'descargas'}); %>
+<%- include('partials/_head', {titulo:'Descargas | Perpetuo Lab', active:'descargas', desc:'Descarga las herramientas de Perpetuo Lab para Windows. Empieza con YouList: baja listas y videos de YouTube en tu computador.'}) %>
+<main id="contenido">
+<section class="page-head"><div class="wrap">
+    <span class="eyebrow">Perpetuo Lab</span>
+    <h1>Descargas</h1>
+    <p class="lead">Herramientas para Windows hechas para productores y creadores. Elige una y pruébala gratis.</p>
+</div></section>
 
-<main id="contenido" class="dl">
-    <header class="dl-head">
-        <p class="eyebrow">Perpetuo Lab</p>
-        <h1>Descargas</h1>
-        <p class="dl-lead">Herramientas para Windows hechas para productores y creadores. Elige una y pruébala gratis.</p>
-    </header>
-
-    <ul class="dl-grid">
-        <li class="dl-card">
-            <div class="dl-icon" aria-hidden="true">YL</div>
+<section class="wrap tool-sec">
+    <article class="tool">
+        <div>
             <h2>YouList</h2>
-            <p>Descarga listas y videos de YouTube en tu computador, en audio o en video, con un solo clic.</p>
-            <ul class="dl-tags" aria-label="Características">
-                <li>Windows 10 y 11</li>
-                <% if (version) { %><li>Versión <%= version %></li><% } %>
-                <li>Prueba gratis: 10 canciones</li>
-                <li>Desde COP $3.000 al mes</li>
-            </ul>
-            <div class="dl-actions">
-                <a class="btn" href="/descargas/youlist">Ver YouList</a>
-                <% if (download) { %>
-                <a class="btn btn-ghost" href="/descargar/youlist">Descargar para Windows</a>
-                <% } else { %>
-                <button type="button" class="btn btn-ghost" disabled>Disponible muy pronto</button>
-                <% } %>
+            <p class="lead">Descarga listas y videos de YouTube en tu computador, en audio o en video, con un solo clic.</p>
+            <div class="cta" style="margin-top:1.75rem">
+                <a class="btn" href="/descargas/youlist">Ver YouList <span class="arrow" aria-hidden="true">→</span></a>
+                <% if (download) { %><a class="btn btn-ghost" href="/descargar/youlist">Descargar para Windows</a>
+                <% } else { %><span class="btn btn-off">Disponible muy pronto</span><% } %>
             </div>
-        </li>
-    </ul>
+        </div>
+        <dl class="facts">
+            <div><dt>Sistema</dt><dd>Windows 10 y 11</dd></div>
+            <% if (version) { %><div><dt>Versión</dt><dd><%= version %></dd></div><% } %>
+            <div><dt>Prueba gratis</dt><dd>10 canciones · 3 días</dd></div>
+            <div><dt>Desde</dt><dd>COP $3.000 al mes</dd></div>
+        </dl>
+    </article>
+    <p class="small-note">¿Buscas otra herramienta o tienes una idea? <a href="/contact">Escríbenos</a>.</p>
+</section>
 
-    <p class="dl-more">¿Buscas otra herramienta o tienes una idea? <a href="/contact">Escríbenos</a>.</p>
-<%- include('template/newsletter', {newsSource:'descargas'}); %>
+<%- include('partials/_news', {src:'descargas'}) %>
 </main>
-
-<%- include('template/footer', {scripts:['newsletter']}); %>
+<%- include('partials/_foot', {scripts:['newsletter']}) %>

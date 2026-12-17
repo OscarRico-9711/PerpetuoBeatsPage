@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0b0e">
-    <meta name="robots" content="noindex, nofollow">
     <% const _d = typeof desc !== 'undefined' ? desc : 'Perpetuo Beats: beats de hip hop desde Bogotá y las herramientas del Perpetuo Lab.'; %>
     <meta name="description" content="<%= _d %>">
     <title><%= titulo %></title>
@@ -14,20 +13,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets-new/new.css">
+    <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="bar">
     <div class="wrap bar-in">
-        <a class="mark" href="/new" aria-label="Perpetuo Beats, inicio">
+        <a class="mark" href="/" aria-label="Perpetuo Beats, inicio">
             <img src="/img/logoTexto.png" alt="" width="32" height="32"><span>Perpetuo Beats</span>
         </a>
         <nav aria-label="Principal" style="flex:1;display:flex"><ul class="nav-links">
-                <li><a href="/new#beats" <%- active === 'home' ? 'aria-current="page"' : '' %>>Beats</a></li>
-                <li><a href="/new#musica">Música</a></li>
-                <li><a href="/new/youlist" <%- active === 'youlist' ? 'aria-current="page"' : '' %>>YouList</a></li>
-                <li><a href="/new/contact" <%- active === 'contact' ? 'aria-current="page"' : '' %>>Contacto</a></li>
+                <li><a href="/" <%- active === 'home' ? 'aria-current="page"' : '' %>>Inicio</a></li>
+                <li><a href="/#beats">Beats</a></li>
+                <li><a href="/#musica">Música</a></li>
+                <li><a href="/descargas" <%- active === 'descargas' ? 'aria-current="page"' : '' %>>Descargas</a></li>
+                <li><a href="/contact" <%- active === 'contact' ? 'aria-current="page"' : '' %>>Contacto</a></li>
             </ul></nav>
     </div>
 </header>

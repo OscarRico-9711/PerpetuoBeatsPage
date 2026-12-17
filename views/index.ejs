@@ -1,34 +1,69 @@
-<%- include('template/header', {tituloWeb:'Perpetuo Beats | Productor de hip hop', css:['styleHome'], desc:'Perpetuo Beats: beats de hip hop. Escucha los beats disponibles en SoundCloud y escríbenos por WhatsApp.'}); %>
-<%- include('template/options', {active:'home'}); %>
-
+<%- include('partials/_head', {titulo:'Perpetuo Beats | Productor de hip hop', active:'home', desc:'Perpetuo Beats: beats de hip hop. Escucha los beats disponibles, mi música y escríbenos por WhatsApp.'}) %>
 <main id="contenido">
 
-    <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-inner">
-            <img src="img/logoTexto.png" alt="" class="hero-logo" width="220" height="218">
-            <h1 id="hero-title">PERPETUO BEATS</h1>
-            <p class="hero-sub">Producer · Beatmaker</p>
-            <a class="btn" href="#beats">Escuchar beats</a>
+<section class="hero" aria-labelledby="h1">
+    <div class="hero-inner">
+        <img class="hero-logo" src="/img/logoTexto.png" alt="" width="220" height="218">
+        <h1 id="h1">PERPETUO BEATS</h1>
+        <p class="hero-sub">Producer · Beatmaker</p>
+        <a class="btn" href="#beats">Escuchar beats</a>
+    </div>
+</section>
+
+<section class="beats" id="beats" aria-labelledby="beats-t">
+    <div class="bg-photo"><%- pic('grupo', '', '100vw') %></div>
+    <div class="wrap beats-grid">
+        <div>
+            <span class="eyebrow">Beats</span>
+            <h2 id="beats-t">Escucha antes de decidir</h2>
+            <p class="lead">Algunos de mis beats en SoundCloud. Si uno te suena, me escribes y lo hablamos.</p>
+            <ol class="steps">
+                <li>Escucha los beats en el reproductor.</li>
+                <li>Escríbeme por WhatsApp con el que te gustó.</li>
+                <li>Lo hablamos y lo cerramos.</li>
+            </ol>
+            <a class="btn" href="https://api.whatsapp.com/send?phone=573219145165&text=Hola%2C%20quiero%20un%20beat" target="_blank" rel="noopener">Solicitar por WhatsApp <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (pestaña nueva)</span></a>
         </div>
-    </section>
+        <div class="player">
+            <iframe title="Reproductor de SoundCloud con los beats de Perpetuo Beats" loading="lazy" allow="autoplay"
+                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/perpetuobeats/tracks&amp;color=%239d3434&amp;sharing=false&amp;show_comments=false&amp;visual=false"></iframe>
+        </div>
+    </div>
+</section>
 
-    <section class="beats" id="beats" aria-labelledby="beats-title">
-        <div class="beats-inner">
-            <p class="eyebrow">Beats</p>
-            <h2 id="beats-title">Algunos beats disponibles</h2>
-            <p class="beats-lead">Algunos de mis beats en <a href="https://soundcloud.com/perpetuobeats/tracks" target="_blank" rel="noopener">SoundCloud<span class="sr-only"> (se abre en una pestaña nueva)</span></a>. ¿Te gustó uno? Escríbeme y lo hablamos.</p>
-
-            <iframe class="soundcloud-iframe" title="Reproductor de SoundCloud con los beats de Perpetuo Beats" loading="lazy" allow="autoplay"
-                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/perpetuobeats/tracks&amp;sharing=false"></iframe>
-
-            <a href="https://api.whatsapp.com/send?phone=573219145165&text=Hola%2C%20quiero%20un%20beat" target="_blank" rel="noopener" class="btn btn-wa">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25d366" d="M12.04 2a9.9 9.9 0 0 0-8.47 15.04L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.13 15.07l-.3-.18-3.02.8.8-2.94-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.6c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.5 2.5 1.08 3 .87 3.54.82.54-.05 1.74-.71 1.98-1.4.25-.7.25-1.29.17-1.4-.07-.13-.27-.2-.57-.35-.3-.15-1.74-.86-2.01-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.58-.49-.5-.67-.51h-.57z"/></svg>
-                <span>Solicitar por WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
+<section class="musica wrap" id="musica" aria-labelledby="mus-t">
+    <div class="musica-grid">
+        <div>
+            <span class="eyebrow">Música</span>
+            <h2 id="mus-t">Escúchame en Spotify</h2>
+            <p class="lead">Mis lanzamientos más recientes, directo desde Spotify.</p>
+            <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="https://open.spotify.com/artist/57AW2Xl73JztY2BsJAUg9o" target="_blank" rel="noopener">Abrir en Spotify <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (pestaña nueva)</span></a></p>
+        </div>
+        <iframe class="spotify" title="Perpetuo Beats en Spotify" loading="lazy" allow="encrypted-media; clipboard-write" src="https://open.spotify.com/embed/artist/57AW2Xl73JztY2BsJAUg9o?theme=0"></iframe>
+    </div>
+    <div class="videos">
+        <div class="vid-head"><h3>En YouTube</h3><a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@PerpetuoBeats" target="_blank" rel="noopener">Ver canal <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (pestaña nueva)</span></a></div>
+        <div class="vid-grid">
+            <% [['59jF51oRPT8','Último instrumental'],['XVvLWNoMIbk','Monotonia 002'],['tAy7QwSV6uI','Tiempos Violentos 015']].forEach(function (v) { %>
+            <a class="vid" href="https://www.youtube.com/watch?v=<%= v[0] %>" target="_blank" rel="noopener" data-yt="<%= v[0] %>" aria-label="Reproducir video: <%= v[1] %>">
+                <img src="https://i.ytimg.com/vi/<%= v[0] %>/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                <span class="vid-play" aria-hidden="true"></span>
             </a>
+            <% }); %>
         </div>
-    </section>
+    </div>
+</section>
 
-<%- include('template/newsletter', {newsSource:'inicio'}); %>
+<section class="galeria wrap" id="galeria-home" aria-labelledby="gal-t">
+    <div class="gal-head"><h2 id="gal-t">Galería</h2><a class="btn btn-ghost btn-sm" href="/galeria">Ver todas <span class="arrow" aria-hidden="true">→</span></a></div>
+    <div class="mosaic">
+        <% [['grafiti','t1'],['cerca','t2'],['humo','t3'],['grupo','t4']].forEach(function (t) { %>
+        <button type="button" class="thumb <%= t[1] %>" data-gal data-slug="<%= t[0] %>" aria-label="Ver foto en grande"><%- pic(t[0], G[t[0]], '(max-width: 700px) 100vw, 50vw') %></button>
+        <% }); %>
+    </div>
+</section>
+
+<%- include('partials/_news', {src:'inicio'}) %>
 </main>
-
-<%- include('template/footer', {scripts:['newsletter']}); %>
+<%- include('partials/_lightbox') %>
+<%- include('partials/_foot', {scripts:['newsletter'], extra:['/assets/gallery.js','/assets/music.js']}) %>

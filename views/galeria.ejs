@@ -1,9 +1,9 @@
-<%- include('_head', {titulo:'Galería — Perpetuo Beats', active:'galeria', desc:'Imágenes de Perpetuo Beats.'}) %>
+<%- include('partials/_head', {titulo:'Galería — Perpetuo Beats', active:'galeria', desc:'Imágenes de Perpetuo Beats.'}) %>
 <main id="contenido">
 <section class="page-head"><div class="wrap">
-    <nav class="crumbs" aria-label="Ruta"><a href="/new">Inicio</a> / <span aria-current="page">Galería</span></nav>
+    <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> / <span aria-current="page">Galería</span></nav>
     <h1>Galería</h1>
-    <p class="lead">Imágenes de sesiones y videos. Pulsa una para verla grande.</p>
+    
 </div></section>
 <section class="wrap gal-page">
     <div class="masonry">
@@ -13,5 +13,5 @@
     </div>
 </section>
 </main>
-<%- include('_lightbox') %>
-<%- include('_foot', {scripts:[], extra:['/assets-new/gallery.js']}) %>
+<%- include('partials/_lightbox') %>
+<%- include('partials/_foot', {scripts:[], extra:['/assets/gallery.js']}) %>

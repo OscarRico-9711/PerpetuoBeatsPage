@@ -1,6 +1,4 @@
-<%- include('template/header', {tituloWeb:'Política de privacidad | Perpetuo Beats', css:['styleLegal'], desc:'Qué datos guardan Perpetuo Beats y YouList, para qué y cómo puedes pedir que los corrijamos o borremos.'}); %>
-<%- include('template/options', {active:''}); %>
-
+<%- include('partials/_head', {titulo:'Política de privacidad | Perpetuo Beats', active:'', desc:'Qué datos guardan Perpetuo Beats y YouList, para qué y cómo puedes pedir que los corrijamos o borremos.'}) %>
 <main id="contenido" class="legal">
     <article>
         <p class="eyebrow">Legal</p>
@@ -26,7 +24,7 @@
         <ul>
             <li><strong>Vercel</strong> aloja este sitio y puede registrar datos técnicos de las visitas (como la dirección IP y el tipo de navegador).</li>
             <li><strong>Google</strong> (Apps Script, Hojas de cálculo y Gmail) guarda tus datos de formularios y envía los correos. Este sitio también carga las tipografías desde Google Fonts, lo que le muestra tu dirección IP a Google.</li>
-            <li><strong>SoundCloud</strong> carga su reproductor en la página de inicio y puede usar sus propias cookies. <strong>WhatsApp</strong> se abre solo cuando tú pulsas un botón.</li>
+            <li><strong>SoundCloud</strong>, <strong>Spotify</strong> y <strong>YouTube</strong> cargan sus reproductores y videos en la página de inicio y pueden usar sus propias cookies (el video de YouTube solo se carga cuando pulsas reproducir, aunque su imagen de portada sí se descarga de los servidores de YouTube). <strong>WhatsApp</strong> se abre solo cuando tú pulsas un botón.</li>
         </ul>
         <p>No vendemos tus datos ni los compartimos con terceros para publicidad.</p>
 
@@ -45,5 +43,4 @@
         <p class="legal-links"><a href="/terminos">Ver términos de uso</a></p>
     </article>
 </main>
-
-<%- include('template/footer'); %>
+<%- include('partials/_foot') %>
