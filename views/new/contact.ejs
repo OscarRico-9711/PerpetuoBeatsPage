@@ -1,0 +1,23 @@
+<%- include('_head', {titulo:'Contacto — Perpetuo Beats', active:'contact', desc:'Escríbenos por WhatsApp para beats, colaboraciones o dudas.'}) %>
+<main id="contenido">
+<div class="wrap contact-grid">
+    <div>
+        <h1>Hablemos</h1>
+        <p class="lead">¿Tienes una pregunta o quieres un beat? Escríbeme: el formulario abre WhatsApp con tu mensaje listo para enviar.</p>
+        <ul class="direct">
+            <li><span class="mono">WhatsApp</span><a href="https://wa.me/573219145165" target="_blank" rel="noopener">+57 321 914 5165<span class="sr-only"> (pestaña nueva)</span></a></li>
+            <li><span class="mono">Correo</span><a href="mailto:perpetuobeats@gmail.com">perpetuobeats@gmail.com</a></li>
+            <li><span class="mono">Ciudad</span><span style="font-size:1.2rem;font-weight:600">Bogotá, Colombia</span></li>
+        </ul>
+    </div>
+    <form class="form" id="form" action="#" method="post" novalidate>
+        <div><label class="t" for="name">Nombre</label><input class="field-in" type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="field-error" id="name-error" hidden>Escribe tu nombre (entre 3 y 40 letras).</p></div>
+        <div><label class="t" for="phone">Teléfono o WhatsApp</label><input class="field-in" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error"><p class="field-error" id="phone-error" hidden>Escribe solo números (entre 7 y 14 dígitos).</p></div>
+        <div><label class="t" for="message">Mensaje</label><textarea class="field-in" id="message" name="message" rows="4" maxlength="500" required aria-describedby="message-error"></textarea><p class="field-error" id="message-error" hidden>Escribe tu mensaje (hasta 500 caracteres).</p></div>
+        <button class="btn btn-signal" type="submit">Enviar por WhatsApp <span class="arrow" aria-hidden="true">→</span></button>
+        <div class="hp" aria-hidden="true"><label for="website">No llenar</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="form-note">Se abrirá WhatsApp en una pestaña nueva. Guardamos tu nombre, teléfono y mensaje solo para responderte (<a href="/privacidad">privacidad</a>).</p>
+    </form>
+</div>
+</main>
+<%- include('_foot', {scripts:['form']}) %>

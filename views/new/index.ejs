@@ -1,0 +1,70 @@
+<%- include('_head', {titulo:'Perpetuo Beats — Beats de hip hop desde Bogotá', active:'home'}) %>
+<main id="contenido">
+
+<section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-in">
+        <div class="hero-copy">
+            <h1 id="h1"><span class="rise">Perpetuo</span><span class="rise d1 dim">Beats</span></h1>
+            <p class="lead rise d2">Beats de hip hop hechos en Bogotá, y las herramientas con las que los trabajo. Música para artistas que buscan un sonido propio.</p>
+            <div class="hero-cta rise d3">
+                <a class="btn btn-signal" href="#beats">Escuchar beats <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn" href="https://api.whatsapp.com/send?phone=573219145165&text=Hola%2C%20quiero%20un%20beat" target="_blank" rel="noopener">Encargar un beat<span class="sr-only"> (WhatsApp, pestaña nueva)</span></a>
+            </div>
+        </div>
+        <div class="ring-wrap rise d2"><canvas id="ring" role="img" aria-label="Anillo de onda sonora girando: un loop de batería que se repite sin fin"></canvas></div>
+    </div>
+    <div class="hero-strip mono"><div class="wrap"><ul>
+        <li><b>Hip hop</b> · beats por encargo</li><li><b>Bogotá</b>, Colombia</li><li><b>Perpetuo Lab</b> · herramientas para productores</li>
+    </ul></div></div>
+</section>
+
+<section class="index wrap" aria-label="Qué encontrar aquí">
+    <div class="index-head mono"><span>Catálogo</span><span>3 entradas</span></div>
+    <a class="row" href="#beats"><span class="tag mono">A</span><div><strong>Beats</strong><small>Escucha los beats disponibles y encarga el tuyo.</small></div><span class="go"><span class="mono">SoundCloud</span><span class="arrow" aria-hidden="true">→</span></span></a>
+    <a class="row" href="https://open.spotify.com/artist/57AW2Xl73JztY2BsJAUg9o" target="_blank" rel="noopener"><span class="tag mono">B</span><div><strong>Música</strong><small>Mis lanzamientos, en Spotify.</small></div><span class="go"><span class="mono">Spotify</span><span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(pestaña nueva)</span></span></a>
+    <a class="row" href="/new/youlist"><span class="tag mono">C</span><div><strong>Perpetuo Lab</strong><small>YouList: descarga listas y videos de YouTube en tu computador.</small></div><span class="go"><span class="mono">Windows</span><span class="arrow" aria-hidden="true">→</span></span></a>
+</section>
+
+<section class="beats wrap" id="beats" aria-labelledby="beats-t">
+    <div class="beats-grid">
+        <div>
+            <h2 id="beats-t">Escucha antes de decidir</h2>
+            <p class="lead">Estos son algunos de los beats disponibles. Si uno te suena, me escribes y lo hablamos.</p>
+            <ol class="steps">
+                <li>Escucha los beats en el reproductor.</li>
+                <li>Escríbeme por WhatsApp con el que te gustó.</li>
+                <li>Lo hablamos y lo cerramos.</li>
+            </ol>
+            <a class="btn btn-signal" href="https://api.whatsapp.com/send?phone=573219145165&text=Hola%2C%20quiero%20un%20beat" target="_blank" rel="noopener">Solicitar por WhatsApp <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (pestaña nueva)</span></a>
+        </div>
+        <div class="player">
+            <div class="player-top mono"><span>Perpetuo Beats</span><a href="https://soundcloud.com/perpetuobeats/tracks" target="_blank" rel="noopener">Abrir en SoundCloud ↗<span class="sr-only"> (pestaña nueva)</span></a></div>
+            <iframe title="Reproductor de SoundCloud con los beats de Perpetuo Beats" loading="lazy" allow="autoplay"
+                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/perpetuobeats/tracks&amp;color=%23ffa046&amp;sharing=false&amp;show_comments=false&amp;visual=false"></iframe>
+        </div>
+    </div>
+</section>
+
+<section class="lab" aria-labelledby="lab-t">
+    <div class="wrap lab-in">
+        <div>
+            <span class="mono">Perpetuo Lab · herramienta</span>
+            <h2 id="lab-t">YouList</h2>
+            <p class="lead">Descarga listas y videos de YouTube en tu computador, en audio o en video, con un solo clic. La hice para mi propio flujo de trabajo y ahora puedes usarla tú.</p>
+            <div class="lab-cta">
+                <a class="btn btn-dark" href="/new/youlist">Ver YouList <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn" style="border-color:var(--ink);color:var(--ink)" href="/new/youlist#precios">Precios</a>
+            </div>
+        </div>
+        <dl class="spec">
+            <div><dt>SISTEMA</dt><dd>Windows 10 y 11</dd></div>
+            <div><dt>PRUEBA</dt><dd>10 canciones · 3 días</dd></div>
+            <div><dt>MENSUAL</dt><dd>COP $3.000 · USD $2</dd></div>
+            <div><dt>ANUAL</dt><dd>COP $20.000 · USD $15</dd></div>
+        </dl>
+    </div>
+</section>
+
+<%- include('_news', {src:'new-inicio'}) %>
+</main>
+<%- include('_foot', {scripts:['newsletter']}) %>

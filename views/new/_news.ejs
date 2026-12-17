@@ -1,0 +1,15 @@
+<section class="news" aria-labelledby="news-t">
+    <div class="wrap news-in">
+        <div><h2 id="news-t">Entérate primero</h2><p class="mute">Beats nuevos y novedades de YouList en tu correo. Pocos correos, sin spam.</p></div>
+        <form id="news-form" novalidate data-source="<%= typeof src !== 'undefined' ? src : 'new' %>">
+            <label class="sr-only" for="news-email">Tu correo</label>
+            <div class="news-row">
+                <input class="field-in" type="email" id="news-email" name="email" autocomplete="email" required placeholder="nombre@correo.com" aria-describedby="news-status">
+                <button class="btn btn-signal" type="submit">Suscribirme</button>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="news-web">No llenar</label><input type="text" id="news-web" name="website" tabindex="-1" autocomplete="off"></div>
+            <label class="consent"><input type="checkbox" id="news-consent" name="consent"><span>Acepto que guarden mi correo para enviarme novedades. <a href="/privacidad">Política de privacidad</a>.</span></label>
+            <p class="news-status" id="news-status" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</section>

@@ -171,6 +171,13 @@ app.get('/spotify/57AW2Xl73JztY2BsJAUg9o', async (req, res) => {
   }
 });
 
+// ---- Diseño nuevo (vista previa en /new): páginas aparte, no reemplazan las actuales. noindex.
+app.get('/new', (req, res) => res.render('new/index'));
+app.get('/new/youlist', async (req, res, next) => {
+  try { const yl = await youlist.resolve(); res.render('new/youlist', { download: yl.download, sha256: yl.sha256, version: yl.version, wa, pay: PAY }); } catch (e) { next(e); }
+});
+app.get('/new/contact', (req, res) => res.render('new/contact'));
+
 // Ruta para manejar errores 404 - Página no encontrada
 app.use((req, res, next) => {
   res.status(404).render('404', {
