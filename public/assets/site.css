@@ -326,3 +326,11 @@ p { text-wrap: pretty; }
 @media (max-width: 900px) { .contact-page { grid-template-columns: 1fr; min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .wa, .hero-logo { animation: none; } .contact-cards a { transition: none; } .contact-cards a:hover { transform: none; } }
 .plans + .small-note { margin-top: 1.5rem; }
+
+/* contacto: las tarjetas entran de derecha a izquierda, una tras otra (escalera) */
+@keyframes card-in { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
+.contact-cards > li { animation: card-in .75s var(--ease) backwards; }
+.contact-cards > li:nth-child(1) { animation-delay: .25s; }
+.contact-cards > li:nth-child(2) { animation-delay: .5s; }
+.contact-cards > li:nth-child(3) { animation-delay: .75s; }
+.contact-cards > li:nth-child(4) { animation-delay: 1s; }
