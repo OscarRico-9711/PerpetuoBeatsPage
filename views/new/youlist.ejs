@@ -1,22 +1,23 @@
 <%- include('_head', {titulo:'YouList — Perpetuo Lab', active:'youlist', desc:'YouList: descarga listas y videos de YouTube en tu computador. Prueba gratis, plan mensual y anual. Solo para Windows.'}) %>
 <main id="contenido">
 
-<section class="page-head wrap">
-    <nav class="crumbs mono" aria-label="Ruta"><a href="/new">Inicio</a> / Perpetuo Lab / <span aria-current="page">YouList</span></nav>
+<section class="page-head photo"><div class="wrap">
+    <nav class="crumbs" aria-label="Ruta"><a href="/new">Inicio</a> / Perpetuo Lab / <span aria-current="page">YouList</span></nav>
+    <span class="eyebrow">Perpetuo Lab</span>
     <h1>YouList</h1>
     <p class="lead">Descarga listas y videos de YouTube en tu computador, en audio o en video, con un solo clic.</p>
-    <div class="hero-cta">
-        <% if (download) { %><a class="btn btn-signal" href="/descargar/youlist">Descargar para Windows <span class="arrow" aria-hidden="true">↓</span></a>
+    <div class="cta">
+        <% if (download) { %><a class="btn" href="/descargar/youlist">Descargar para Windows <span class="arrow" aria-hidden="true">↓</span></a>
         <% } else { %><span class="btn btn-off">Disponible muy pronto</span><% } %>
-        <a class="btn" href="#precios">Ver precios</a>
+        <a class="btn btn-ghost" href="#precios">Ver precios</a>
     </div>
-    <div class="meta mono">
+    <div class="meta">
         <% if (version) { %><span>Versión <b>YouList <%= version %></b></span><% } %>
         <span><b>Windows 10 y 11</b></span>
         <span>Prueba gratis: <b>10 canciones · 3 días</b>, desde la misma app</span>
     </div>
-    <% if (sha256) { %><p class="sha mono">SHA256 del instalador: <code><%= sha256 %></code></p><% } %>
-</section>
+    <% if (sha256) { %><p class="sha">SHA256 del instalador: <code><%= sha256 %></code></p><% } %>
+</div></section>
 
 <section class="sec"><div class="wrap sec-grid">
     <header><h2>Cómo funciona</h2><p>Tres pasos, sin configurar nada.</p></header>
@@ -32,16 +33,16 @@
     <div class="plans">
         <article class="plan">
             <h3>Mensual</h3>
-            <p class="price">COP $3.000</p><p class="usd mono">o USD $2</p>
+            <p class="price">COP $3.000</p><p class="usd">o USD $2</p>
             <ul><li>30 días de acceso</li><li>Descargas sin límite de canciones</li><li>Listas y videos</li></ul>
-            <a class="btn" href="<%= wa('Hola, quiero comprar YouList (1 mes).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
+            <a class="btn btn-ghost" href="<%= wa('Hola, quiero comprar YouList (1 mes).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
         </article>
         <article class="plan best">
             <span class="badge">MEJOR PRECIO</span>
             <h3>Anual</h3>
-            <p class="price">COP $20.000</p><p class="usd mono">o USD $15</p>
+            <p class="price">COP $20.000</p><p class="usd">o USD $15</p>
             <ul><li>365 días de acceso</li><li>Descargas sin límite de canciones</li><li>Equivale a menos de COP $1.700 al mes</li></ul>
-            <a class="btn" href="<%= wa('Hola, quiero comprar YouList (1 año).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
+            <a class="btn btn-light" href="<%= wa('Hola, quiero comprar YouList (1 año).') %>" target="_blank" rel="noopener">Comprar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
         </article>
     </div>
     <p class="small-note">Los días empiezan a contar cuando activas tu código, no cuando pagas.</p>
@@ -51,13 +52,13 @@
     <header style="margin-bottom:2rem"><h2>Cómo pagar</h2></header>
     <div class="pay">
         <div class="pay-box" id="pesos">
-            <span class="mono mute">Pesos colombianos</span>
+            <span class="cap">Pesos colombianos</span>
             <h3>Bre-B o Nequi</h3>
             <div class="pay-line"><img src="/img/pagos/bre-b.png" alt="Bre-B"><div><b>Llave Bre-B</b><% if (pay.breb) { %><span class="k"><%= pay.breb %></span><% } else { %><span class="mute">Te la enviamos por WhatsApp.</span><% } %></div></div>
             <div class="pay-line"><img src="/img/pagos/nequi.svg" alt="Nequi"><div><b>Nequi</b><% if (pay.nequi) { %><span class="k"><%= pay.nequi %></span><% } else { %><span class="mute">Te enviamos el número por WhatsApp.</span><% } %></div></div>
         </div>
         <div class="pay-box" id="cuenta">
-            <span class="mono mute">Dólares</span>
+            <span class="cap">Dólares</span>
             <h3>Western Union</h3>
             <p class="mute">Envía por Western Union a nombre del titular con estos datos.</p>
             <dl class="bank" id="bank-data" aria-live="polite">
@@ -72,7 +73,7 @@
         <li><div><h3>Pagas con Bre-B, Nequi o Western Union</h3><p>Bre-B y Nequi son en pesos colombianos. Western Union es para pagar en dólares.</p></div></li>
         <li><div><h3>Recibes tu código</h3><p>En cuanto confirmemos el pago, llega a tu correo. Lo pegas en la app y listo.</p></div></li>
     </ol>
-    <p style="margin-top:2rem"><a class="btn btn-signal" href="<%= wa('Hola, quiero comprar YouList.') %>" target="_blank" rel="noopener">Escribir por WhatsApp <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (pestaña nueva)</span></a></p>
+    <p style="margin-top:2rem"><a class="btn" href="<%= wa('Hola, quiero comprar YouList.') %>" target="_blank" rel="noopener">Escribir por WhatsApp <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (pestaña nueva)</span></a></p>
 </div></section>
 
 <section class="sec" id="preguntas"><div class="wrap sec-grid">
