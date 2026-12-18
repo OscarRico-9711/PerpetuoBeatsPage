@@ -166,7 +166,7 @@ app.post('/api/oferta', async (req, res) => {
   try { beat = await catalog.find(String(b.beatId || '')); } catch (e) { /* sin catálogo */ }
   if (!beat) return res.status(400).json({ ok: false, error: 'beat' });
   // Título y BPM salen del catálogo del servidor, no de lo que mande el navegador
-  reenviar(res, { action: 'oferta', beatId: beat.id, beatTitle: beat.title, bpm: beat.bpm, email, amount, currency, message, source: 'web' });
+  reenviar(res, { action: 'oferta', beatId: beat.id, beatTitle: beat.title, bpm: beat.bpm, email, amount, currency, message, consent: true, source: 'web' });   // el consentimiento ya se comprobó arriba; el servicio de Google también lo exige
 });
 app.use('/api', (err, req, res, next) => res.status(400).json({ ok: false, error: 'datos' }));   // JSON mal formado
 
