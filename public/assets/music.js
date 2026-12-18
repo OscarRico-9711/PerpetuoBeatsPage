@@ -30,7 +30,7 @@
                 frame = document.createElement('iframe');
                 frame.className = 'vid-peekframe'; frame.setAttribute('aria-hidden', 'true'); frame.tabIndex = -1; frame.setAttribute('loading', 'lazy');
                 frame.allow = 'autoplay; encrypted-media';
-                frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&loop=1&playlist=' + id;
+                frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1';
                 frame.addEventListener('load', function () { if (frame) a.classList.add('vid-peek'); });
                 a.appendChild(frame);
             }, 500);
