@@ -15,7 +15,7 @@
     });
 })();
 
-// Vista previa al pasar el mouse (como en YouTube): si el cursor se queda más de ~0,8 s sobre la portada, se reproduce el video sin sonido y sin controles.
+// Vista previa al pasar el mouse (como en YouTube): si el cursor se queda más de ~0,5 s sobre la portada, se reproduce el video sin sonido y sin controles.
 // Solo con mouse (no en pantallas táctiles), sin ahorro de datos y respetando «reducir movimiento». Al sacar el mouse se quita; el clic abre el reproductor normal.
 (function () {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -33,7 +33,7 @@
                 frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&loop=1&playlist=' + id;
                 frame.addEventListener('load', function () { if (frame) a.classList.add('vid-peek'); });
                 a.appendChild(frame);
-            }, 800);
+            }, 500);
         });
         a.addEventListener('mouseleave', stop); a.addEventListener('blur', stop); a.addEventListener('click', stop);
     });
