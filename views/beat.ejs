@@ -17,11 +17,8 @@ const eh = '<meta property="og:type" content="music.song"><meta property="og:sit
 <%- include('partials/_head', {titulo: b.title + ' | Beat de hip hop | Perpetuo Beats', active:'beats', beatsCss:true, desc: desc, extraHead: eh}) %>
 <main id="contenido" class="bp wrap">
     <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/beats">Beats</a> / <span aria-current="page"><%= b.title %></span></nav>
-    <div class="bp-grid">
-        <div class="bp-art">
-            <% if (b.cover) { %><div class="tile tile-xl tile-img"><img src="<%= b.cover %>" alt="" loading="lazy" decoding="async"></div>
-            <% } else { %><div class="tile tile-xl" style="--h:<%= tone.h %>;--s:<%= tone.s %>%" aria-hidden="true"><span><%= c.initials(b.title) %></span></div><% } %>
-        </div>
+    <div class="bp-grid<%= b.cover ? '' : ' bp-noart' %>">
+        <% if (b.cover) { %><div class="bp-art"><div class="tile tile-xl tile-img"><img src="<%= b.cover %>" alt="" loading="lazy" decoding="async"></div></div><% } %>
         <div class="bp-info">
             <h1><%= b.title %></h1>
             <p class="bp-badges"><% if (b.nuevo) { %><span class="b-new">Nuevo</span> <% } %><%= meta %></p>

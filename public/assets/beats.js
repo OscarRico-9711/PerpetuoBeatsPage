@@ -40,14 +40,13 @@
     function rowHTML(b) {
         var id = esc(b.id), ti = esc(b.title), m = C.meta(b);
         var tags = (b.tags || []).slice(0, 4).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-        return '<li class="beat" data-id="' + id + '">' +
+        return '<li class="beat' + (b.cover ? '' : ' no-art') + '" data-id="' + id + '">' +
             '<div class="b-art">' +
             '<button type="button" class="ib ib-play b-play" data-act="play" data-id="' + id + '" aria-label="Reproducir ' + ti + '" aria-pressed="false">' + PLAYSVG + '</button>' +
-            '<a class="b-tile" href="/beats/' + encodeURIComponent(b.id) + '" tabindex="-1" aria-hidden="true">' + tileHTML(b, 'tile-m') + '</a>' +
+            (b.cover ? '<a class="b-tile" href="/beats/' + encodeURIComponent(b.id) + '" tabindex="-1" aria-hidden="true">' + tileHTML(b, 'tile-m') + '</a>' : '') +
             '</div>' +
             '<div class="b-main"><div class="b-line"><a class="b-title" href="/beats/' + encodeURIComponent(b.id) + '">' + ti + '</a>' + (C.isNew(b) ? '<span class="b-new">Nuevo</span>' : '') + '</div>' +
             '<div class="b-meta">' + esc(m) + (b.price ? (m ? ' · ' : '') + '<span class="b-price">' + esc(b.price) + '*</span>' : '') + '</div></div>' +
-            '<div class="b-wave wave-box" data-wave="' + id + '" aria-hidden="true"><canvas data-id="' + id + '"></canvas></div>' +
             '<ul class="b-tags" aria-label="Etiquetas">' + tags + '</ul>' +
             '<button type="button" class="ib ib-fav b-fav" data-act="fav" data-id="' + id + '" aria-label="Favorito: ' + ti + '" aria-pressed="false">' + HEART + '</button>' +
             '<div class="b-acts">' +
@@ -140,10 +139,8 @@
 
     function showBeat(b) {
         pl.hidden = false; document.body.classList.add('has-pl'); syncH();
-        var t = C.tileColor(b.id);
-        el.tile.className = 'tile tile-s' + (b.cover ? ' tile-img' : '');
-        if (b.cover) { el.tile.removeAttribute('style'); el.tile.innerHTML = '<img src="' + esc(b.cover) + '" alt="" decoding="async">'; }
-        else { el.tile.setAttribute('style', '--h:' + t.h + ';--s:' + t.s + '%'); el.tile.innerHTML = '<span>' + esc(C.initials(b.title)) + '</span>'; }
+        el.tile.hidden = !b.cover; el.tile.className = 'tile tile-s tile-img';
+        el.tile.innerHTML = b.cover ? '<img src="' + esc(b.cover) + '" alt="" decoding="async">' : '';
         el.title.textContent = b.title; el.title.href = '/beats/' + encodeURIComponent(b.id);
         el.meta.textContent = C.meta(b);
         el.ask.href = C.waUrl(C.inquiryText(b));
@@ -193,11 +190,25 @@
         setTimeUI(true);
     });
     audio.addEventListener('timeupdate', function () { if (!raf) setTimeUI(false); });
-    audio.addEventListener('error', function () {
-        var b = byId[cur]; setPlayUI();
+    var retried = {};
+    function audioFail(id) {
+        var b = byId[id]; setPlayUI();
         say('No se pudo cargar el audio' + (b ? ' de ' + b.title : '') + '. Inténtalo de nuevo.');
         el.meta.textContent = 'No se pudo cargar el audio';
+    }
+    audio.addEventListener('error', function () {
+        var id = cur, b = byId[id];
+        if (!id || !b || retried[id]) { audioFail(id); return; }
+        retried[id] = true;                                   // el catálogo cambió (p. ej. se volvió a marcar): pide la dirección nueva y reintenta una vez
+        fetch('/api/beats?r=' + Date.now(), { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+            .then(function (d) {
+                var nb = (d.beats || []).filter(function (x) { return x.id === id; })[0];
+                if (cur !== id) return;
+                if (nb && nb.src && nb.src !== b.src) { b.src = nb.src; audio.src = nb.src; var p = audio.play(); if (p && p.catch) p.catch(function () { }); }
+                else audioFail(id);
+            }).catch(function () { audioFail(id); });
     });
+    audio.addEventListener('playing', function () { if (cur) retried[cur] = false; });
 
     el.play.addEventListener('click', toggle);
     el.prev.addEventListener('click', function () { step(-1); });
@@ -324,6 +335,9 @@
         form.reset(); ofMsg('', ''); $('of-alt').hidden = true; $('of-count').textContent = '0 / 300';
         [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); });
         $('of-name').textContent = '«' + b.title + '»'; $('of-bpm').textContent = typeof b.bpm === 'number' ? '· ' + b.bpm + ' BPM' : '';
+        var ref = b.price && /\d/.test(b.price) ? ' Precio de referencia: ' + b.price + '.' : '';
+        $('of-msg').value = ('Hola, me interesa el beat «' + b.title + '»' + (typeof b.bpm === 'number' ? ' (' + b.bpm + ' BPM)' : '') + '.' + ref).slice(0, 300);
+        $('of-count').textContent = $('of-msg').value.length + ' / 300';
         $('of-send').disabled = false; $('of-send').textContent = 'Enviar oferta'; $('of-cancel').textContent = 'Cancelar';
         form.classList.remove('is-done');
         dlg.showModal(); $('of-email').focus();
@@ -398,7 +412,8 @@
 
     function initCatalog() {
         var cat = $('cat'), state = C.fromQuery(location.search), beats = [], view = [], shown = PAGE, tagsOpen = false;
-        var q = $('f-q'), sortSel = $('f-sort'), keySel = $('f-key'), bpmBox = $('f-bpm'), tagBox = $('f-tags'), moreTags = $('f-tags-more');
+        var q = $('f-q'), sortBox = $('f-sort'), keySel = $('f-key'), bpmBox = $('f-bpm'), tagBox = $('f-tags'), moreTags = $('f-tags-more');
+        var panel = $('f-panel'), tog = $('f-toggle'), badge = $('f-badge'), actBox = $('f-active');
         var cnt = $('f-count'), clr = $('f-clear'), more = $('bl-more'), empty = $('bl-empty');
         var vq = /(?:^|[?&])vista=(grid|list)(?:&|$)/.exec(location.search);   // ?vista=grid|list fuerza la vista al abrir el enlace
         var viewMode = (vq ? vq[1] : lsGet('pb_view')) === 'grid' ? 'grid' : 'list';
@@ -413,14 +428,16 @@
             return '<button type="button" class="chip" ' + attrs + ' aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
         }
         function buildFilters() {
-            sortSel.innerHTML = C.SORTS.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join('');
             var keys = C.allKeys(beats);
             keySel.innerHTML = '<option value="">Todos</option>' + keys.map(function (k) { return '<option value="' + esc(k.v) + '">' + esc(k.v) + ' (' + k.n + ')</option>'; }).join('');
             if (state.key && !keys.some(function (k) { return k.v === state.key; })) state.key = '';
             keySel.disabled = !keys.length;
+            keySel.closest('.tb-sec').hidden = !keys.length;
         }
         function paintControls() {
-            q.value = state.q; sortSel.value = state.sort; keySel.value = state.key;
+            if (document.activeElement !== q) q.value = state.q;
+            keySel.value = state.key;
+            sortBox.innerHTML = C.SORTS.map(function (s) { return chip(esc(s[1]), 'data-sort="' + s[0] + '"', state.sort === s[0]); }).join('');
             bpmBox.innerHTML = chip('Todos', 'data-bpm=""', !state.bpm) + C.BPM_RANGES.map(function (r) { return chip(esc(r.label), 'data-bpm="' + r.id + '"', state.bpm === r.id); }).join('');
             var tags = C.allTags(beats), LIM = 12;
             var list = tagsOpen ? tags : tags.filter(function (t, i) { return i < LIM || state.tags.indexOf(t.v) >= 0; });
@@ -428,9 +445,24 @@
             moreTags.hidden = tags.length <= LIM; moreTags.setAttribute('aria-expanded', tagsOpen ? 'true' : 'false'); moreTags.textContent = tagsOpen ? 'Ver menos' : 'Ver todas';
             $('f-new').setAttribute('aria-pressed', state.nw ? 'true' : 'false'); $('f-fav').setAttribute('aria-pressed', state.fav ? 'true' : 'false');
         }
+        function activeList() {
+            var a = [];
+            if (state.bpm) { var r = C.BPM_RANGES.filter(function (x) { return x.id === state.bpm; })[0]; a.push({ k: 'bpm', t: (r ? r.label : state.bpm) + ' BPM' }); }
+            if (state.key) a.push({ k: 'key', t: 'Tono ' + state.key });
+            state.tags.forEach(function (t) { a.push({ k: 'tag', v: t, t: t }); });
+            if (state.nw) a.push({ k: 'nw', t: 'Nuevos' });
+            if (state.fav) a.push({ k: 'fav', t: 'Favoritos' });
+            if (state.sort !== 'recent') { var s = C.SORTS.filter(function (x) { return x[0] === state.sort; })[0]; a.push({ k: 'sort', t: 'Orden: ' + (s ? s[1] : state.sort) }); }
+            return a;
+        }
+        function renderActive() {
+            var a = activeList();
+            actBox.innerHTML = a.map(function (x) { return '<button type="button" class="chip chip-x" data-rm="' + x.k + '"' + (x.v ? ' data-v="' + esc(x.v) + '"' : '') + ' aria-label="Quitar filtro: ' + esc(x.t) + '">' + esc(x.t) + ' <span aria-hidden="true">×</span></button>'; }).join('');
+            badge.hidden = !a.length; badge.textContent = a.length;
+        }
         function pushURL() { var s = C.toQuery(state); history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); }
         function apply(keepShown) {
-            view = C.filterBeats(beats, state, favs);
+            view = C.filterBeats(beats, state, favs); renderActive();
             if (!keepShown) shown = PAGE;
             mountRows(ul, view.slice(0, shown));
             counts(); pushURL(); clr.hidden = C.isDefault(state);
@@ -449,8 +481,14 @@
         function setState(patch, rebuild) { for (var k in patch) state[k] = patch[k]; if (rebuild) paintControls(); apply(); }
 
         var qt; q.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { setState({ q: q.value.trim() }); }, 160); });
-        sortSel.addEventListener('change', function () { setState({ sort: sortSel.value }); });
-        keySel.addEventListener('change', function () { setState({ key: keySel.value }); });
+        sortBox.addEventListener('click', function (e) { var b = e.target.closest('[data-sort]'); if (b) setState({ sort: b.dataset.sort }, true); });
+        tog.addEventListener('click', function () { var open = panel.hidden; panel.hidden = !open; tog.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+        actBox.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-rm]'); if (!b) return; var k = b.dataset.rm;
+            if (k === 'bpm') setState({ bpm: '' }, true); else if (k === 'key') setState({ key: '' }, true);
+            else if (k === 'nw') setState({ nw: false }, true); else if (k === 'fav') setState({ fav: false }, true); else if (k === 'sort') setState({ sort: 'recent' }, true);
+            else if (k === 'tag') { var i = state.tags.indexOf(b.dataset.v); if (i >= 0) state.tags.splice(i, 1); paintControls(); apply(); }
+        });        keySel.addEventListener('change', function () { setState({ key: keySel.value }); });
         bpmBox.addEventListener('click', function (e) { var b = e.target.closest('[data-bpm]'); if (b) setState({ bpm: b.dataset.bpm }, true); });
         tagBox.addEventListener('click', function (e) {
             var b = e.target.closest('[data-tag]'); if (!b) return;

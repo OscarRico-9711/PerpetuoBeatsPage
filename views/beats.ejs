@@ -23,26 +23,27 @@
         <div class="tb" role="search" aria-label="Buscar y filtrar beats">
             <div class="tb-top">
                 <div class="tb-search">
+                    <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                     <label class="sr-only" for="f-q">Buscar por nombre o etiqueta</label>
-                    <input class="field-in" type="search" id="f-q" placeholder="Buscar por nombre o etiqueta" autocomplete="off" maxlength="60">
+                    <input class="tb-q" type="search" id="f-q" placeholder="Buscar por nombre o etiqueta" autocomplete="off" maxlength="60">
                 </div>
-                <div class="tb-sort">
-                    <label class="cap" for="f-sort">Orden</label>
-                    <select class="field-in" id="f-sort"></select>
-                </div>
+                <button type="button" class="tb-btn" id="f-toggle" aria-expanded="false" aria-controls="f-panel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                    Filtros <span class="tb-badge" id="f-badge" hidden></span>
+                </button>
                 <div class="seg" role="group" aria-label="Vista">
                     <button type="button" class="seg-b" data-view="list" aria-pressed="true" aria-label="Vista de lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
                     <button type="button" class="seg-b" data-view="grid" aria-pressed="false" aria-label="Vista de cuadrícula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="currentColor"/></svg></button>
                 </div>
             </div>
-            <div class="tb-row" role="group" aria-label="Rango de BPM"><span class="cap">BPM</span><div class="chips" id="f-bpm"></div></div>
-            <div class="tb-row tb-row-2">
-                <div class="tb-key"><label class="cap" for="f-key">Tono</label><select class="field-in" id="f-key"></select></div>
-                <button type="button" class="chip" id="f-new" aria-pressed="false">Nuevos</button>
-                <button type="button" class="chip" id="f-fav" aria-pressed="false">Favoritos ♥</button>
+            <div class="tb-panel" id="f-panel" hidden>
+                <div class="tb-sec" role="group" aria-label="Rango de BPM"><span class="cap">BPM</span><div class="chips" id="f-bpm"></div></div>
+                <div class="tb-sec"><label class="cap" for="f-key">Tono</label><div><select class="tb-sel" id="f-key"></select></div></div>
+                <div class="tb-sec" role="group" aria-label="Etiquetas"><span class="cap">Estilo</span><div class="chips-wrap"><div class="chips" id="f-tags"></div><button type="button" class="link-b" id="f-tags-more" hidden aria-expanded="false">Ver todas</button></div></div>
+                <div class="tb-sec" role="group" aria-label="Mostrar"><span class="cap">Mostrar</span><div class="chips"><button type="button" class="chip" id="f-new" aria-pressed="false">Nuevos</button><button type="button" class="chip" id="f-fav" aria-pressed="false">Favoritos ♥</button></div></div>
+                <div class="tb-sec" role="group" aria-label="Ordenar"><span class="cap">Ordenar</span><div class="chips" id="f-sort"></div></div>
             </div>
-            <div class="tb-row" role="group" aria-label="Etiquetas"><span class="cap">Estilo</span><div class="chips" id="f-tags"></div><button type="button" class="link-b" id="f-tags-more" hidden aria-expanded="false">Ver todas</button></div>
-            <div class="tb-foot"><p id="f-count" class="f-count" role="status" aria-live="polite"></p><button type="button" class="link-b" id="f-clear" hidden>Limpiar filtros</button></div>
+            <div class="tb-foot"><p id="f-count" class="f-count" role="status" aria-live="polite"></p><div class="chips tb-active" id="f-active"></div><button type="button" class="link-b" id="f-clear" hidden>Limpiar filtros</button></div>
         </div>
         <ul class="blist" id="bl" aria-label="Lista de beats"></ul>
         <div class="empty" id="bl-empty" hidden><p></p><button type="button" class="btn btn-ghost btn-sm" data-clear>Limpiar filtros</button></div>
