@@ -16,7 +16,13 @@
         { id: '100-110', label: '100–110', min: 100, max: 110 },
         { id: '110+', label: '110+', min: 110, max: Infinity }
     ];
-    var SORTS = [['recent', 'Recientes'], ['bpm-asc', 'BPM ↑'], ['bpm-desc', 'BPM ↓'], ['name', 'Nombre']];
+    var SORTS = [['recent', 'Más recientes'], ['name', 'Nombre A–Z'], ['price-asc', 'Precio: menor a mayor'], ['price-desc', 'Precio: mayor a menor'], ['bpm-asc', 'BPM ↑'], ['bpm-desc', 'BPM ↓']];
+    // Número del precio escrito a mano: «desde COP 80.000» → 80000; «$24,99» → 24.99; sin número → null
+    function priceNum(b) {
+        var m = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?/.exec(String((b && b.price) || '')); if (!m) return null;
+        var t = m[0]; t = /^\d{1,3}(\.\d{3})+/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t.replace(',', '.');
+        var n = parseFloat(t); return isFinite(n) ? n : null;
+    }
 
     function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -62,7 +68,10 @@
         var recent = function (a, b) { return (b.added || '').localeCompare(a.added || '') || byName(a, b); };
         var bpmKey = function (x, dir) { return typeof x.bpm === 'number' ? x.bpm : (dir > 0 ? Infinity : -Infinity); };   // sin BPM, al final
         var out = list.slice();
+        var pk = function (x, dir) { var n = priceNum(x); return n === null ? (dir > 0 ? Infinity : -Infinity) : n; };    // sin precio, al final
         out.sort(sort === 'name' ? byName
+            : sort === 'price-asc' ? function (a, b) { return (pk(a, 1) - pk(b, 1)) || recent(a, b); }
+            : sort === 'price-desc' ? function (a, b) { return (pk(b, -1) - pk(a, -1)) || recent(a, b); }
             : sort === 'bpm-asc' ? function (a, b) { return (bpmKey(a, 1) - bpmKey(b, 1)) || recent(a, b); }
             : sort === 'bpm-desc' ? function (a, b) { return (bpmKey(b, -1) - bpmKey(a, -1)) || recent(a, b); }
             : recent);
@@ -131,7 +140,8 @@
     // Enlaces de contacto
     function waUrl(text) { return 'https://api.whatsapp.com/send?phone=' + WA_PHONE + '&text=' + encodeURIComponent(text); }
     function bpmText(b) { return typeof b.bpm === 'number' ? ' (' + b.bpm + ' bpm)' : ''; }
-    function inquiryText(b) { return 'Hola, me interesa el beat «' + b.title + '»' + bpmText(b) + '. ¿Está disponible?'; }
+    function priceText(b) { return b.price && /\d/.test(b.price) ? ' Precio publicado: ' + b.price + '.' : ''; }
+    function inquiryText(b) { return 'Hola, me interesa el beat «' + b.title + '»' + bpmText(b) + '.' + priceText(b) + ' ¿Está disponible?'; }
     function exclusiveText(b) { return 'Hola, me interesa tener en exclusiva el beat «' + b.title + '»' + bpmText(b) + '. ¿Cómo sería?'; }
     function mailUrl(b) {
         return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Beat ' + b.title) + '&body=' + encodeURIComponent('Hola, me interesa el beat «' + b.title + '»' + bpmText(b) + '. ¿Está disponible?');
@@ -158,7 +168,7 @@
     }
 
     return {
-        BPM_RANGES: BPM_RANGES, SORTS: SORTS, NEW_DAYS: NEW_DAYS,
+        BPM_RANGES: BPM_RANGES, SORTS: SORTS, priceNum: priceNum, NEW_DAYS: NEW_DAYS,
         esc: esc, norm: norm, isNew: isNew, inBpmRange: inBpmRange, defaultState: defaultState, isDefault: isDefault,
         matches: matches, sortBeats: sortBeats, filterBeats: filterBeats, allTags: allTags, allKeys: allKeys,
         toQuery: toQuery, fromQuery: fromQuery, hash: hash, tileColor: tileColor, initials: initials,

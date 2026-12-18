@@ -105,7 +105,6 @@
 .soon-t { font: 700 clamp(1.5rem, 3vw, 2rem)/1.2 var(--f-head); margin-bottom: .6rem; }
 .soon-act { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 .sc-embed { max-width: 48rem; }
-.sc-embed iframe { min-height: 0; height: 20rem; }
 
 .tb { display: grid; gap: .75rem; margin-bottom: 1.25rem; }
 .tb-top { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
@@ -150,7 +149,6 @@
 .sc-block { margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.14); }
 .sc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1rem; margin-bottom: 1rem; }
 .sc-head h3 { color: #dfe4ec; }
-.player-sm iframe { min-height: 0; height: 17rem; }
 
 /* ---------- página de un beat ---------- */
 .bp { padding-top: calc(var(--nav-h) + 1.5rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
@@ -245,3 +243,35 @@ body.has-pl .wa { bottom: calc(var(--pl-h, 5.5rem) + 1rem); }
 
 /* página de un beat sin portada: la información ocupa todo el ancho */
 .bp-grid.bp-noart { grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
+
+/* precio: siempre se informa; sin precio, un aviso discreto */
+.b-noprice, .bp-noprice { color: var(--muted); }
+.bp-noprice { margin-top: 1.1rem; font-size: 1.1rem; font-weight: 600; }
+.wa-i { width: 1.05rem; height: 1.05rem; fill: currentColor; flex: none; }
+.b-ask { gap: .4rem; }
+
+/* ---------- barra: favoritos y orden a la mano, filtros en columna lateral (como BeatStars) ---------- */
+.tb-heart { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; }
+.tb-heart svg { width: 1.3rem; height: 1.3rem; }
+.tb-heart:hover { color: var(--text); border-color: #46464f; }
+.tb-heart[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.tb-heart[aria-pressed="true"] svg path { fill: currentColor; }
+.tb-sort { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 .35rem 0 .9rem; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .88rem; }
+.tb-sort select { min-height: 2.5rem; border: 0; background: transparent; color: var(--text); font: 600 .9rem var(--f-body); cursor: pointer; color-scheme: dark; padding-right: .3rem; }
+.tb-sort:focus-within { border-color: var(--accent-text); box-shadow: 0 0 0 3px rgba(229,138,138,.22); }
+.tb-sort select:focus-visible { outline: none; }
+.tb-ph { display: none; }
+@media (max-width: 700px) { .tb-sort { flex: 1; } .tb-sort select { flex: 1; } }
+@media (min-width: 1000px) {
+  .cat-body { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: 2rem; align-items: start; }
+  .cat-body > .tb { display: contents; }
+  .cat-body > :not(.tb-panel):not(.tb) , .cat-body > .tb > :not(.tb-panel) { grid-column: 2; min-width: 0; }
+  .tb-panel, .tb-panel[hidden] { display: grid; grid-column: 1; grid-row: 1 / span 8; position: sticky; top: calc(var(--nav-h) + 1rem); align-content: start; gap: 1.1rem; padding: 1.2rem 1.1rem; }
+  .tb-btn { display: none; }
+  .tb-ph { display: block; font: 700 1.05rem var(--f-head); margin: 0 0 .1rem; }
+  .tb-sec { grid-template-columns: 1fr; gap: .45rem; }
+  .tb-sec .cap { padding-top: 0; }
+  .tb { margin-bottom: 0; }
+  .tb-top { margin-bottom: .75rem; }
+  .tb-foot { margin-bottom: 1rem; }
+}

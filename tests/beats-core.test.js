@@ -67,6 +67,11 @@ assert.strictEqual(C.inquiryText(bt), 'Hola, me interesa el beat «Villain & Co�
 assert.ok(C.waUrl(C.inquiryText(bt)).startsWith('https://api.whatsapp.com/send?phone=573219145165&text=Hola%2C%20me%20interesa%20el%20beat%20%C2%ABVillain%20%26%20Co%C2%BB'));
 assert.ok(C.mailUrl(bt).startsWith('mailto:perpetuobeats@gmail.com?subject=Beat%20Villain%20%26%20Co&body='));
 assert.notStrictEqual(C.exclusiveText(bt), C.inquiryText(bt));
+assert.strictEqual(C.priceNum({ price: 'desde COP 80.000' }), 80000); assert.strictEqual(C.priceNum({ price: '$24,99' }), 24.99); assert.strictEqual(C.priceNum({ price: 'Consultar' }), null); assert.strictEqual(C.priceNum({}), null);
+assert.deepStrictEqual(C.sortBeats([{ title: 'a', price: 'Consultar' }, { title: 'b', price: 'COP 150.000' }, { title: 'c', price: 'COP 80.000' }], 'price-asc').map((x) => x.title), ['c', 'b', 'a']);
+assert.deepStrictEqual(C.sortBeats([{ title: 'a', price: 'Consultar' }, { title: 'b', price: 'COP 150.000' }, { title: 'c', price: 'COP 80.000' }], 'price-desc').map((x) => x.title), ['b', 'c', 'a']);
+assert.strictEqual(C.inquiryText({ title: 'X', bpm: 90, price: 'desde COP 80.000' }), 'Hola, me interesa el beat «X» (90 bpm). Precio publicado: desde COP 80.000. ¿Está disponible?');
+assert.strictEqual(C.inquiryText({ title: 'X', price: 'Consultar' }), 'Hola, me interesa el beat «X». ¿Está disponible?');
 assert.strictEqual(C.fmtTime(75.9), '1:15'); assert.strictEqual(C.fmtTime(NaN), '0:00');
 // validación de la oferta
 const ok = { email: 'a@b.co', amount: '150.000', currency: 'COP', message: '', consent: true };

@@ -32,6 +32,7 @@
     function say(t) { if (live) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); } }
 
     // ---------- piezas de HTML ----------
+    var WAI = '<svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm4.7 12.6c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-3.2-.8-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.900 1.200 2.200 1.300.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.1.1.6-.1 1.200z"/></svg>';
     function tileHTML(b, cls) {
         if (b.cover) return '<div class="tile ' + cls + ' tile-img"><img src="' + esc(b.cover) + '" alt="" loading="lazy" decoding="async"></div>';
         var t = C.tileColor(b.id);
@@ -46,11 +47,11 @@
             (b.cover ? '<a class="b-tile" href="/beats/' + encodeURIComponent(b.id) + '" tabindex="-1" aria-hidden="true">' + tileHTML(b, 'tile-m') + '</a>' : '') +
             '</div>' +
             '<div class="b-main"><div class="b-line"><a class="b-title" href="/beats/' + encodeURIComponent(b.id) + '">' + ti + '</a>' + (C.isNew(b) ? '<span class="b-new">Nuevo</span>' : '') + '</div>' +
-            '<div class="b-meta">' + esc(m) + (b.price ? (m ? ' · ' : '') + '<span class="b-price">' + esc(b.price) + '*</span>' : '') + '</div></div>' +
+            '<div class="b-meta">' + esc(m) + (m ? ' · ' : '') + (b.price ? '<span class="b-price">' + esc(b.price) + '</span>' : '<span class="b-noprice">Precio por confirmar</span>') + '</div></div>' +
             '<ul class="b-tags" aria-label="Etiquetas">' + tags + '</ul>' +
             '<button type="button" class="ib ib-fav b-fav" data-act="fav" data-id="' + id + '" aria-label="Favorito: ' + ti + '" aria-pressed="false">' + HEART + '</button>' +
             '<div class="b-acts">' +
-            '<a class="btn btn-sm b-ask" href="' + esc(C.waUrl(C.inquiryText(b))) + '" target="_blank" rel="noopener">Consultar<span class="sr-only"> por ' + ti + ' (pestaña nueva)</span></a>' +
+            '<a class="btn btn-sm b-ask" href="' + esc(C.waUrl(C.inquiryText(b))) + '" target="_blank" rel="noopener">' + WAI + ' Consultar<span class="sr-only"> por ' + ti + ' por WhatsApp (pestaña nueva)</span></a>' +
             '<button type="button" class="btn btn-ghost btn-sm b-offer" data-act="offer" data-id="' + id + '">Hacer oferta<span class="sr-only"> por ' + ti + '</span></button>' +
             '<button type="button" class="ib b-menu" data-act="menu" data-id="' + id + '" aria-label="Más opciones de ' + ti + '" aria-haspopup="menu" aria-expanded="false">' + DOTS + '</button>' +
             '</div></li>';
@@ -370,7 +371,8 @@
                 ofMsg('Listo: te enviamos un correo de confirmación. Te respondo pronto.', 'ok');
                 form.classList.add('is-done'); btn.textContent = 'Cerrar'; $('of-cancel').textContent = 'Cerrar';
             } else if (d.error === 'limite') ofFail('Has intentado muchas veces. Prueba de nuevo en unos minutos o escríbeme por WhatsApp.');
-            else if (d.error === 'datos' || d.error === 'beat') ofFail('Revisa tu correo y el monto, e inténtalo de nuevo.');
+            else if (d.error === 'beat') ofFail('Este beat ya no está disponible. Recarga la página para ver el catálogo actualizado.');
+            else if (d.error === 'datos') ofFail('No pude validar tu oferta. Revisa que el correo esté completo (nombre@correo.com) y que el monto esté escrito con números.');
             else ofFail('No pude enviar tu oferta ahora mismo. Inténtalo más tarde o escríbeme por WhatsApp.');
         }).catch(function () { btn.disabled = false; btn.textContent = 'Enviar oferta'; ofFail('No hay conexión. Inténtalo de nuevo o escríbeme por WhatsApp.'); });
     });
@@ -412,7 +414,7 @@
 
     function initCatalog() {
         var cat = $('cat'), state = C.fromQuery(location.search), beats = [], view = [], shown = PAGE, tagsOpen = false;
-        var q = $('f-q'), sortBox = $('f-sort'), keySel = $('f-key'), bpmBox = $('f-bpm'), tagBox = $('f-tags'), moreTags = $('f-tags-more');
+        var q = $('f-q'), sortSel = $('f-sort'), keySel = $('f-key'), bpmBox = $('f-bpm'), tagBox = $('f-tags'), moreTags = $('f-tags-more');
         var panel = $('f-panel'), tog = $('f-toggle'), badge = $('f-badge'), actBox = $('f-active');
         var cnt = $('f-count'), clr = $('f-clear'), more = $('bl-more'), empty = $('bl-empty');
         var vq = /(?:^|[?&])vista=(grid|list)(?:&|$)/.exec(location.search);   // ?vista=grid|list fuerza la vista al abrir el enlace
@@ -437,7 +439,9 @@
         function paintControls() {
             if (document.activeElement !== q) q.value = state.q;
             keySel.value = state.key;
-            sortBox.innerHTML = C.SORTS.map(function (s) { return chip(esc(s[1]), 'data-sort="' + s[0] + '"', state.sort === s[0]); }).join('');
+            var priced = beats.some(function (b) { return C.priceNum(b) !== null; });
+            var opts = C.SORTS.filter(function (s) { return s[0] === 'recent' || s[0] === 'name' || (priced && /^price/.test(s[0])) || s[0] === state.sort; });
+            sortSel.innerHTML = opts.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join(''); sortSel.value = state.sort;
             bpmBox.innerHTML = chip('Todos', 'data-bpm=""', !state.bpm) + C.BPM_RANGES.map(function (r) { return chip(esc(r.label), 'data-bpm="' + r.id + '"', state.bpm === r.id); }).join('');
             var tags = C.allTags(beats), LIM = 12;
             var list = tagsOpen ? tags : tags.filter(function (t, i) { return i < LIM || state.tags.indexOf(t.v) >= 0; });
@@ -481,7 +485,7 @@
         function setState(patch, rebuild) { for (var k in patch) state[k] = patch[k]; if (rebuild) paintControls(); apply(); }
 
         var qt; q.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { setState({ q: q.value.trim() }); }, 160); });
-        sortBox.addEventListener('click', function (e) { var b = e.target.closest('[data-sort]'); if (b) setState({ sort: b.dataset.sort }, true); });
+        sortSel.addEventListener('change', function () { setState({ sort: sortSel.value }); });
         tog.addEventListener('click', function () { var open = panel.hidden; panel.hidden = !open; tog.setAttribute('aria-expanded', open ? 'true' : 'false'); });
         actBox.addEventListener('click', function (e) {
             var b = e.target.closest('[data-rm]'); if (!b) return; var k = b.dataset.rm;
