@@ -349,3 +349,34 @@ p { text-wrap: pretty; }
 /* enlaces sueltos de contacto dentro de párrafos/listas: zona táctil cómoda */
 .contact-lines { display: grid; }
 .contact-lines a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---- pulido: botones, texto y entrada por scroll ---- */
+.btn { transition: background-color .2s, border-color .2s, transform .2s var(--ease), box-shadow .25s; }
+.btn:hover { box-shadow: 0 10px 24px -12px rgba(157,52,52,.9); }
+.btn-ghost:hover, .btn-light:hover { box-shadow: none; }
+.btn:active { transform: translateY(0) scale(.98); box-shadow: none; transition-duration: .08s; }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn:focus-visible, .nav-links a:focus-visible, .foot a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
+.lead, .mute, p { text-wrap: pretty; }
+
+/* franja de suscripción en vino tinto: el color de la marca pesa en una sección */
+.news { background: var(--accent); border-top: 0; color: #fff; }
+.news h2 { color: #fff; }
+.news .mute { color: rgba(255,255,255,.88); }
+.news .field-in { background: #0b0b0e; border-color: #0b0b0e; }
+.news .field-in:focus-visible { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+.news .btn { background: var(--text); border-color: var(--text); color: #1a0a0a; }
+.news .btn:hover { background: #fff; border-color: #fff; color: #1a0a0a; box-shadow: none; }
+.news .btn:focus-visible { outline-color: #fff; }
+.news .consent, .news .consent a { color: rgba(255,255,255,.92); }
+.news .consent input { accent-color: #0b0b0e; }
+.news-status.is-ok, .news-status.is-error { color: #fff; font-weight: 600; }
+
+/* las secciones entran al hacer scroll (solo donde el navegador lo soporta; siempre quedan visibles por defecto) */
+@keyframes sec-rise { from { opacity: .3; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .beats .wrap, .musica-grid, .vid-head, .carousel, .news-in { animation: sec-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    }
+}
