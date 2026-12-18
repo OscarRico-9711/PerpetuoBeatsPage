@@ -23,9 +23,34 @@
             </div>
         </div>
     </div>
-    <div class="wrap foot-legal"><span>© <%= new Date().getFullYear() %> Perpetuo Beats</span><span><a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a></span></div>
+    <div class="wrap foot-legal"><span>© <%= new Date().getFullYear() %> Perpetuo Beats</span><span><button type="button" class="foot-fb" data-fb-open>¿Algo para mejorar?</button> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a></span></div>
 </footer>
 <a class="wa" href="https://wa.me/573219145165?text=Hola%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp (pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.04 2a9.9 9.9 0 0 0-8.47 15.04L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.13 15.07l-.3-.17-3.03.8.81-2.95-.19-.31A8.1 8.1 0 0 1 12.04 3.8zm-3.2 4.2c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.06 3.3 5.08 4.5 2.5.99 3.02.8 3.56.75.54-.05 1.75-.71 2-1.4.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.75-.87-2.02-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.58-.49-.5-.67-.51h-.57z"/></svg><span>WhatsApp</span></a>
+<aside class="fb-pop" id="fb-pop" aria-label="Pedir tu opinión" hidden>
+    <p class="fb-pop-t">¿Cómo ves los beats y los precios?</p>
+    <p class="fb-pop-s">Tu opinión me ayuda a mejorar. Es anónima y toma un minuto.</p>
+    <div class="fb-pop-b"><button type="button" class="btn btn-sm" data-fb-open>Dar mi opinión</button><button type="button" class="btn btn-ghost btn-sm" id="fb-later">Ahora no</button></div>
+</aside>
+<dialog class="fb" id="fb" aria-labelledby="fb-t">
+    <form id="fb-form" novalidate>
+        <h2 id="fb-t">¿Qué puedo mejorar?</h2>
+        <p class="mute">Es anónimo: no pido tu correo. Si quieres respuesta, escríbeme por WhatsApp.</p>
+        <fieldset class="fb-topics"><legend class="sr-only">Tema</legend>
+            <label><input type="radio" name="topic" value="Precios"><span>Los precios</span></label>
+            <label><input type="radio" name="topic" value="Sonido"><span>El sonido de los beats</span></label>
+            <label><input type="radio" name="topic" value="Estilos"><span>Falta un estilo</span></label>
+            <label><input type="radio" name="topic" value="Página"><span>La página</span></label>
+            <label><input type="radio" name="topic" value="Otro"><span>Otra cosa</span></label>
+        </fieldset>
+        <label class="t" for="fb-msg">Cuéntame <span class="mute">(opcional)</span></label>
+        <textarea class="field-in" id="fb-msg" rows="3" maxlength="400" placeholder="Por ejemplo: «los precios me parecen altos», «busco algo más oscuro»…"></textarea>
+        <div class="hp" aria-hidden="true"><label for="fb-web">No llenar</label><input type="text" id="fb-web" tabindex="-1" autocomplete="off"></div>
+        <p class="news-status" id="fb-err" role="status" aria-live="polite"></p>
+        <div class="of-btns"><button type="submit" class="btn" id="fb-send">Enviar</button><button type="button" class="btn btn-ghost" id="fb-cancel">Cancelar</button></div>
+        <p class="of-alt" id="fb-alt" hidden>¿Prefieres decirlo directo? <a href="https://wa.me/573219145165" target="_blank" rel="noopener">Escríbeme por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>.</p>
+    </form>
+</dialog>
+<script src="/assets/feedback.js" defer></script>
 <% if (typeof extra !== 'undefined') { extra.forEach(function (x) { %><script src="<%= x %>" defer></script>
 <% }); } %>
 <% if (typeof scripts !== 'undefined') { scripts.forEach(function (s) { %><script src="/js/<%= s %>.js" defer></script>

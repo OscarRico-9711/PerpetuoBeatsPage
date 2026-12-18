@@ -446,6 +446,7 @@
             var tags = C.allTags(beats), LIM = 12;
             var list = tagsOpen ? tags : tags.filter(function (t, i) { return i < LIM || state.tags.indexOf(t.v) >= 0; });
             tagBox.innerHTML = list.map(function (t) { return chip(esc(t.v), 'data-tag="' + esc(t.v) + '"', state.tags.indexOf(t.v) >= 0); }).join('');
+            tagBox.closest('.tb-sec').hidden = !tags.length;
             moreTags.hidden = tags.length <= LIM; moreTags.setAttribute('aria-expanded', tagsOpen ? 'true' : 'false'); moreTags.textContent = tagsOpen ? 'Ver menos' : 'Ver todas';
             $('f-new').setAttribute('aria-pressed', state.nw ? 'true' : 'false'); $('f-fav').setAttribute('aria-pressed', state.fav ? 'true' : 'false');
         }

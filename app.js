@@ -142,6 +142,16 @@ app.post('/api/suscribir', (req, res) => {
   reenviar(res, { action: 'suscribir', email, consent: true, source: String(b.source || 'web').slice(0, 30) });
 });
 // Oferta por un beat: mismo patrón que /api/suscribir (trampa, límite, validación, reenvío al servicio de Google).
+// Sugerencias anónimas (panel «¿Algo para mejorar?»): solo tema y un texto corto; sin correo ni datos personales.
+app.post('/api/sugerencia', (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true, status: 'sugerencia' });         // campo trampa
+  if (limited(req)) return res.status(429).json({ ok: false, error: 'limite' });
+  const topic = ['Precios', 'Sonido', 'Estilos', 'Página', 'Otro'].includes(b.topic) ? b.topic : '';
+  const message = String(b.message == null ? '' : b.message).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 401);
+  if (!topic || message.length > 400) return res.status(400).json({ ok: false, error: 'datos' });
+  reenviar(res, { action: 'sugerencia', topic, message, page: String(b.page || '').slice(0, 60), source: 'web' });
+});
 app.post('/api/oferta', async (req, res) => {
   const b = req.body || {};
   if (b.website) return res.json({ ok: true, status: 'oferta' });             // campo trampa
