@@ -1,0 +1,58 @@
+<%# Reproductor fijo, menú ⋮, diálogo de oferta y región de estado: los usan /, /beats y /beats/:id (los maneja public/assets/beats.js). %>
+<p class="sr-only" id="pl-live" role="status" aria-live="polite"></p>
+<div class="pl" id="pl" role="region" aria-label="Reproductor de beats" hidden>
+    <audio id="pl-audio" preload="none" controlsList="nodownload noplaybackrate"></audio>
+    <div class="pl-info">
+        <div class="tile tile-s" id="pl-tile" aria-hidden="true"></div>
+        <div class="pl-txt"><a class="pl-title" id="pl-title" href="/beats"></a><span class="pl-meta" id="pl-meta"></span></div>
+    </div>
+    <div class="pl-ctrl">
+        <button type="button" class="ib" id="pl-prev" aria-label="Beat anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button>
+        <button type="button" class="ib ib-play" id="pl-play" aria-label="Reproducir" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button type="button" class="ib" id="pl-next" aria-label="Beat siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button>
+    </div>
+    <div class="pl-seek">
+        <span class="pl-time" id="pl-cur">0:00</span>
+        <div class="wave-box" id="pl-wave" role="slider" tabindex="0" aria-label="Posición del beat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00"><canvas></canvas></div>
+        <span class="pl-time" id="pl-dur">0:00</span>
+    </div>
+    <div class="pl-act">
+        <button type="button" class="ib ib-fav" id="pl-fav" aria-label="Añadir a favoritos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+        <a class="btn btn-sm" id="pl-ask" href="#" target="_blank" rel="noopener">Consultar<span class="sr-only"> (pestaña nueva)</span></a>
+        <button type="button" class="btn btn-ghost btn-sm" id="pl-offer">Hacer oferta</button>
+        <button type="button" class="ib ib-x" id="pl-close" aria-label="Cerrar reproductor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+</div>
+
+<div class="bm" id="bm" role="menu" aria-label="Más opciones del beat" hidden></div>
+
+<dialog class="of" id="of" aria-labelledby="of-t">
+    <form id="of-form" novalidate>
+        <h2 id="of-t">Hacer una oferta</h2>
+        <p class="of-beat">Beat: <strong id="of-name"></strong> <span class="mute" id="of-bpm"></span></p>
+        <div class="of-f">
+            <label class="t" for="of-email">Tu correo</label>
+            <input class="field-in" type="email" id="of-email" name="email" autocomplete="email" required maxlength="120" placeholder="nombre@correo.com" aria-describedby="of-err">
+        </div>
+        <div class="of-f">
+            <label class="t" for="of-amount">Monto que ofreces</label>
+            <div class="of-money">
+                <select class="field-in" id="of-cur" name="currency" aria-label="Moneda"><option value="COP">COP</option><option value="USD">USD</option></select>
+                <input class="field-in" type="text" id="of-amount" name="amount" inputmode="decimal" required maxlength="30" placeholder="Ej.: 150.000" autocomplete="off" aria-describedby="of-err">
+            </div>
+        </div>
+        <div class="of-f">
+            <label class="t" for="of-msg">Mensaje <span class="mute">(opcional)</span></label>
+            <textarea class="field-in" id="of-msg" name="message" rows="3" maxlength="300" aria-describedby="of-count"></textarea>
+            <span class="of-count mute" id="of-count">0 / 300</span>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="of-web">No llenar</label><input type="text" id="of-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" id="of-consent" name="consent"><span>Acepto que guarden mi correo y mi oferta para responderme · <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad<span class="sr-only"> (pestaña nueva)</span></a></span></label>
+        <p class="news-status" id="of-err" role="status" aria-live="polite"></p>
+        <div class="of-btns">
+            <button type="submit" class="btn" id="of-send">Enviar oferta</button>
+            <button type="button" class="btn btn-ghost" id="of-cancel">Cancelar</button>
+        </div>
+        <p class="of-alt" id="of-alt" hidden>¿Prefieres hablarlo directo? <a id="of-wa" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>.</p>
+    </form>
+</dialog>

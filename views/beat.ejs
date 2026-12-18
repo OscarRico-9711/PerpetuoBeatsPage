@@ -1,0 +1,60 @@
+<%
+const b = beat, c = core;
+const meta = c.meta(b);
+const url = origin + '/beats/' + encodeURIComponent(b.id);
+const desc = ('Beat de hip hop «' + b.title + '»' + (meta ? ' · ' + meta : '') + (b.tags.length ? ' · ' + b.tags.join(', ') : '') + '. Escucha el avance y consúltame en Perpetuo Beats.').slice(0, 200);
+const secs = b.full_dur || b.dur;
+const iso = secs ? 'PT' + Math.floor(secs / 60) + 'M' + Math.round(secs % 60) + 'S' : null;
+const ld = { '@context': 'https://schema.org', '@type': 'MusicRecording', name: b.title, url, genre: b.tags.length ? b.tags : undefined,
+  byArtist: { '@type': 'MusicGroup', name: 'Perpetuo Beats', url: origin + '/' }, datePublished: b.added || undefined, duration: iso || undefined, description: b.note || undefined };
+const tone = c.tileColor(b.id);
+const eh = '<meta property="og:type" content="music.song"><meta property="og:site_name" content="Perpetuo Beats"><meta property="og:locale" content="es_CO">'
+  + '<meta property="og:title" content="' + c.esc(b.title + ' | Perpetuo Beats') + '"><meta property="og:description" content="' + c.esc(desc) + '">'
+  + '<meta property="og:url" content="' + c.esc(url) + '"><meta property="og:image" content="' + c.esc(origin + '/img/logoTexto.png') + '">'
+  + '<meta name="twitter:card" content="summary"><link rel="canonical" href="' + c.esc(url) + '">'
+  + '<script type="application/ld+json">' + jsonInline(ld) + '</script>';
+%>
+<%- include('partials/_head', {titulo: b.title + ' | Beat de hip hop | Perpetuo Beats', active:'beats', beatsCss:true, desc: desc, extraHead: eh}) %>
+<main id="contenido" class="bp wrap">
+    <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/beats">Beats</a> / <span aria-current="page"><%= b.title %></span></nav>
+    <div class="bp-grid">
+        <div class="bp-art">
+            <% if (b.cover) { %><div class="tile tile-xl tile-img"><img src="<%= b.cover %>" alt="" loading="lazy" decoding="async"></div>
+            <% } else { %><div class="tile tile-xl" style="--h:<%= tone.h %>;--s:<%= tone.s %>%" aria-hidden="true"><span><%= c.initials(b.title) %></span></div><% } %>
+        </div>
+        <div class="bp-info">
+            <h1><%= b.title %></h1>
+            <p class="bp-badges"><% if (b.nuevo) { %><span class="b-new">Nuevo</span> <% } %><%= meta %></p>
+            <% if (b.note) { %><p class="lead bp-note"><%= b.note %></p><% } %>
+            <div class="bp-play">
+                <button type="button" class="ib ib-play ib-lg" data-act="play" data-id="<%= b.id %>" aria-label="Reproducir <%= b.title %>" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+                <div class="wave-box wave-lg" data-wave="<%= b.id %>" aria-hidden="true"><canvas></canvas></div>
+            </div>
+            <dl class="facts bp-facts">
+                <% if (typeof b.bpm === 'number') { %><div><dt>BPM</dt><dd><%= b.bpm %></dd></div><% } %>
+                <% if (b.key) { %><div><dt>Tono</dt><dd><%= b.key %></dd></div><% } %>
+                <% if (b.full_dur) { %><div><dt>Duración</dt><dd><%= c.fmtTime(b.full_dur) %></dd></div><% } %>
+                <% if (b.dur) { %><div><dt>Avance</dt><dd><%= c.fmtTime(b.dur) %></dd></div><% } %>
+                <% if (b.added) { %><div><dt>Añadido</dt><dd><%= b.added %></dd></div><% } %>
+            </dl>
+            <% if (b.tags.length) { %><ul class="b-tags bp-tags" aria-label="Etiquetas"><% b.tags.forEach(function (t) { %><li><a href="/beats?tag=<%= encodeURIComponent(t) %>"><%= t %></a></li><% }); %></ul><% } %>
+            <% if (b.price) { %><p class="bp-price"><%= b.price %>*</p><% } %>
+            <div class="bp-act">
+                <a class="btn" href="<%= c.waUrl(c.inquiryText(b)) %>" target="_blank" rel="noopener">Consultar<span class="sr-only"> (pestaña nueva)</span></a>
+                <button type="button" class="btn btn-ghost" data-act="offer" data-id="<%= b.id %>">Hacer oferta</button>
+                <button type="button" class="chip chip-fav" data-act="fav" data-id="<%= b.id %>" aria-pressed="false">♥ Favorito</button>
+                <button type="button" class="ib" data-act="menu" data-id="<%= b.id %>" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+            </div>
+            <% if (b.price) { %><p class="price-note">* Precios de referencia: no siempre aplican, consúltame.</p><% } %>
+        </div>
+    </div>
+    <% if (related.length) { %>
+    <section class="bp-more" aria-labelledby="rel-t">
+        <div class="bp-more-h"><h2 id="rel-t">Más beats</h2><a class="btn btn-ghost btn-sm" href="/beats">Ver más beats <span class="arrow" aria-hidden="true">→</span></a></div>
+        <ul class="blist" id="bl" aria-label="Otros beats"></ul>
+    </section>
+    <% } else { %><p class="bp-more-h"><a class="btn btn-ghost" href="/beats">Ver más beats <span class="arrow" aria-hidden="true">→</span></a></p><% } %>
+</main>
+<%- include('partials/_beats-ui') %>
+<script type="application/json" id="pb-data"><%- jsonInline({ ctx: 'beat', main: b.id, beats: [b].concat(related) }) %></script>
+<%- include('partials/_foot', {extra:['/assets/beats-core.js','/assets/beats.js']}) %>

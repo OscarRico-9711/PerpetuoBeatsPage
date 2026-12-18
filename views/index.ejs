@@ -1,4 +1,5 @@
-<%- include('partials/_head', {titulo:'Perpetuo Beats | Productor de hip hop', active:'home', desc:'Perpetuo Beats: beats de hip hop. Escucha los beats disponibles, mi música y escríbenos por WhatsApp.'}) %>
+<% const has = beats && beats.length > 0; %>
+<%- include('partials/_head', {titulo:'Perpetuo Beats | Productor de hip hop', active:'home', beatsCss: has, desc:'Perpetuo Beats: beats de hip hop. Escucha los beats disponibles, mi música y escríbenos por WhatsApp.'}) %>
 <main id="contenido">
 
 <section class="hero" aria-labelledby="h1">
@@ -12,9 +13,30 @@
 
 <section class="beats" id="beats" aria-labelledby="beats-t">
     <div class="bg-photo"><%- pic('grupo', '', '100vw') %></div>
+<% if (has) { %>
+    <div class="wrap">
+        <div class="beats-head">
+            <div>
+                <h2 id="beats-t">Mis beats</h2>
+                <p class="lead">Los más recientes. Dale play y, si uno te suena, consúltame o haz tu oferta.</p>
+            </div>
+            <a class="btn" href="/beats">Ver catálogo completo <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="blist blist-home" id="bl" aria-label="Beats más recientes"></ul>
+        <noscript><p class="mute">Para escuchar los beats aquí necesitas JavaScript. También puedes verlos en el <a href="/beats">catálogo</a> o en SoundCloud.</p></noscript>
+        <p class="price-note" id="price-note" hidden>* Precios de referencia: no siempre aplican, consúltame.</p>
+        <div class="sc-block">
+            <div class="sc-head"><h3>También en SoundCloud</h3><a class="btn btn-ghost btn-sm" href="https://soundcloud.com/perpetuobeats" target="_blank" rel="noopener">Abrir SoundCloud <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (pestaña nueva)</span></a></div>
+            <div class="player player-sm">
+                <iframe title="Reproductor de SoundCloud con los beats de Perpetuo Beats" loading="lazy" allow="autoplay"
+                    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/perpetuobeats/tracks&amp;color=%239d3434&amp;sharing=false&amp;show_comments=false&amp;visual=false"></iframe>
+            </div>
+        </div>
+    </div>
+<% } else { %>
     <div class="wrap beats-grid">
         <div>
-            <span class="eyebrow">Beats</span>
+            <span class="eyebrow">Pronto: catálogo de beats</span>
             <h2 id="beats-t">Escucha antes de decidir</h2>
             <p class="lead">Algunos de mis beats en SoundCloud. Si uno te suena, me escribes y lo hablamos.</p>
             <ol class="steps">
@@ -29,6 +51,7 @@
                 src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/perpetuobeats/tracks&amp;color=%239d3434&amp;sharing=false&amp;show_comments=false&amp;visual=false"></iframe>
         </div>
     </div>
+<% } %>
 </section>
 
 <section class="musica wrap" id="musica" aria-labelledby="mus-t">
@@ -73,4 +96,7 @@
 <%- include('partials/_news', {src:'inicio'}) %>
 </main>
 <%- include('partials/_lightbox') %>
-<%- include('partials/_foot', {scripts:['newsletter'], extra:['/assets/gallery.js','/assets/music.js']}) %>
+<% if (has) { %><%- include('partials/_beats-ui') %>
+<script type="application/json" id="pb-data"><%- jsonInline({ ctx: 'home', beats: beats }) %></script>
+<% } %>
+<%- include('partials/_foot', {scripts:['newsletter'], extra: (has ? ['/assets/beats-core.js','/assets/beats.js'] : []).concat(['/assets/gallery.js','/assets/music.js'])}) %>

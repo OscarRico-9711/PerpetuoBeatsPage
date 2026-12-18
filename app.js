@@ -1,6 +1,9 @@
 require('dotenv').config();
 const express = require('express'); 
 const { createResolver } = require('./youlist-release');
+const { createCatalog, isNew } = require('./catalog');
+const core = require('./public/assets/beats-core');   // funciones puras compartidas con el navegador
+const catalog = createCatalog();   // fuente: CATALOG_FILE (desarrollo) o CATALOG_URL; ver catalog.js
 
 // Fotos optimizadas (AVIF + WebP en varios tamaños; ver tools/optimizar-fotos.py). pic() arma el <picture> con el tamaño adecuado.
 const FOTOS = require('./fotos.json');
@@ -40,8 +43,42 @@ app.set('views', __dirname + '/views');
 app.use(express.static(__dirname + '/public', { setHeaders: (res, f) => { if (f.endsWith('.avif')) res.type('image/avif'); if (f.includes('/img/fotos/')) res.set('Cache-Control', 'public, max-age=604800'); } }));
 
 // Ruta principal - Renderizar la página de inicio
-app.get('/', (req, res) => {
-  res.render('index');
+// JSON seguro para incrustarlo en un <script type="application/json"> (evita cerrar la etiqueta)
+const jsonInline = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+app.locals.jsonInline = jsonInline;
+app.locals.core = core;
+const noPeaks = ({ w, ...rest }) => ({ ...rest, nuevo: isNew(rest) });
+app.get('/', async (req, res, next) => {
+  try {
+    const c = await catalog.get();
+    res.render('index', { beats: c.beats.slice(0, 6).map(noPeaks), total: c.beats.length });
+  } catch (e) { next(e); }
+});
+
+// Catálogo de beats (se filtra y ordena en el navegador sobre /api/beats)
+app.get('/beats', async (req, res, next) => {
+  try { const c = await catalog.get(); res.render('beats', { total: c.beats.length, hasPrice: c.beats.some((b) => b.price) }); } catch (e) { next(e); }
+});
+app.get('/beats/:id', async (req, res, next) => {
+  try {
+    const c = await catalog.get();
+    const b = c.beats.find((x) => x.id === req.params.id);
+    if (!b) return next();                                   // cae en la plantilla 404 de abajo
+    const score = (x) => x.tags.filter((t) => b.tags.includes(t)).length;
+    const related = c.beats.filter((x) => x.id !== b.id).sort((x, y) => score(y) - score(x)).slice(0, 4).map(noPeaks);
+    res.render('beat', { beat: { ...b, nuevo: isNew(b) }, related, origin: `${String(req.get('x-forwarded-proto') || req.protocol).split(',')[0]}://${req.get('host')}` });
+  } catch (e) { next(e); }
+});
+// API pública del catálogo: la lista va sin las ondas (pesan); cada onda se pide aparte
+const apiCache = { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' };
+app.get('/api/beats', async (req, res) => {
+  const c = await catalog.get();
+  res.set(apiCache).json({ version: 1, updated: c.updated, beats: c.beats.map(noPeaks) });
+});
+app.get('/api/beats/:id/peaks', async (req, res) => {
+  const b = await catalog.find(req.params.id);
+  if (!b) return res.status(404).json({ ok: false, error: 'no_existe' });
+  res.set(apiCache).json({ id: b.id, w: b.w || [] });
 });
 
 // YouList: página de la app de descargas (precios, preguntas y descarga)
@@ -75,6 +112,8 @@ app.get('/descargas/youlist/cuenta', (req, res) => {
 // ---- Formularios (suscripción y contacto): se reenvían al servicio de Google del dueño.
 // La dirección del servicio NO está en el código (el repositorio es público): se guarda en la variable de entorno FORMS_ENDPOINT de Vercel.
 app.use('/api', express.json({ limit: '4kb' }));
+// DEV_AUDIO_DIR: solo en desarrollo, sirve audio local en /_dev-audio (si la variable no está, la ruta no existe)
+if (process.env.DEV_AUDIO_DIR) app.use('/_dev-audio', express.static(process.env.DEV_AUDIO_DIR, { fallthrough: false }));
 const hits = new Map();
 function limited(req) {                       // máximo 6 envíos por IP cada 10 minutos (por instancia; frena el spam simple)
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
@@ -101,6 +140,23 @@ app.post('/api/suscribir', (req, res) => {
   const email = String(b.email || '').trim().slice(0, 120);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || b.consent !== true) return res.status(400).json({ ok: false, error: 'datos' });
   reenviar(res, { action: 'suscribir', email, consent: true, source: String(b.source || 'web').slice(0, 30) });
+});
+// Oferta por un beat: mismo patrón que /api/suscribir (trampa, límite, validación, reenvío al servicio de Google).
+app.post('/api/oferta', async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true, status: 'oferta' });             // campo trampa
+  if (limited(req)) return res.status(429).json({ ok: false, error: 'limite' });
+  const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n + 1);
+  const email = clean(b.email, 120), amount = clean(b.amount, 30), message = String(b.message == null ? '' : b.message).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ').trim();
+  const currency = b.currency === 'USD' ? 'USD' : b.currency === 'COP' ? 'COP' : '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 120 || !amount || amount.length > 30 || !currency || message.length > 300 || b.consent !== true) {
+    return res.status(400).json({ ok: false, error: 'datos' });
+  }
+  let beat = null;
+  try { beat = await catalog.find(String(b.beatId || '')); } catch (e) { /* sin catálogo */ }
+  if (!beat) return res.status(400).json({ ok: false, error: 'beat' });
+  // Título y BPM salen del catálogo del servidor, no de lo que mande el navegador
+  reenviar(res, { action: 'oferta', beatId: beat.id, beatTitle: beat.title, bpm: beat.bpm, email, amount, currency, message, source: 'web' });
 });
 app.use('/api', (err, req, res, next) => res.status(400).json({ ok: false, error: 'datos' }));   // JSON mal formado
 
