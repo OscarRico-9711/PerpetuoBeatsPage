@@ -1,0 +1,43 @@
+<%# Cómo comprar + métodos de pago. Los datos de la cuenta en dólares NO están aquí: se piden solo al pulsar «Ver datos» (variable BANK_INFO de Vercel). %>
+<section class="buy" id="como-comprar" aria-labelledby="buy-t">
+    <header class="buy-h"><h2 id="buy-t">Cómo comprar</h2><p class="mute">Sin pagos por adelantado: primero confirmamos que el beat siga disponible y el precio final.</p></header>
+    <ol class="buy-steps">
+        <li><b>Elige el beat y la entrega.</b><span>Regular (MP3 o WAV) o con canales (pistas separadas).</span></li>
+        <li><b>Consulta u ofrece.</b><span>Por WhatsApp o con una oferta; yo respondo con la disponibilidad y el precio final.</span></li>
+        <li><b>Pagas.</b><span>Con Bre-B o Nequi en pesos, o Western Union en dólares y euros.</span></li>
+        <li><b>Recibes tus archivos.</b><span>Por correo o por un enlace de descarga, cuando confirmo tu pago.</span></li>
+    </ol>
+    <div class="pay pay-beats">
+        <div class="pay-box">
+            <span class="cap">Pesos colombianos</span>
+            <h3>Bre-B o Nequi</h3>
+            <div class="pay-line"><img src="/img/pagos/bre-b.png" alt="Bre-B" width="auto" height="35" loading="lazy"><div><b>Llave Bre-B</b><% if (pay && pay.breb) { %><span class="k"><%= pay.breb %></span><% } else { %><span class="mute">Te la enviamos por WhatsApp.</span><% } %></div></div>
+            <div class="pay-line"><img class="nequi" src="/img/pagos/nequi.svg" alt="Nequi" loading="lazy"><div><b>Nequi</b><% if (pay && pay.nequi) { %><span class="k"><%= pay.nequi %></span><% } else { %><span class="mute">Te enviamos el número por WhatsApp.</span><% } %></div></div>
+        </div>
+        <div class="pay-box" id="cuenta">
+            <span class="cap">Dólares y euros</span>
+            <h3>Western Union</h3>
+            <p class="mute">Envía a nombre del titular con estos datos y mándame el comprobante por WhatsApp.</p>
+            <dl class="bank" id="bank-data" aria-live="polite"><dt>Titular</dt><dd>••••••••••</dd><dt>Banco</dt><dd>••••••••</dd><dt>Cuenta</dt><dd>••••••••••</dd><dt>Ciudad</dt><dd>••••••••</dd></dl>
+            <button type="button" class="btn btn-sm" id="bank-btn">Ver datos</button>
+        </div>
+    </div>
+    <p class="small-note">Los precios se publican en pesos. En dólares y euros ves un valor de referencia con la tasa del día (<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Exchange Rate API<span class="sr-only"> (pestaña nueva)</span></a>); el precio final lo confirmo antes de que pagues.</p>
+</section>
+<script>
+(function () {
+    var btn = document.getElementById('bank-btn'), box = document.getElementById('bank-data'); if (!btn || !box) return;
+    var hidden = box.innerHTML, shown = false;
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+    btn.addEventListener('click', function () {
+        if (shown) { box.innerHTML = hidden; btn.textContent = 'Ver datos'; shown = false; return; }
+        btn.disabled = true; btn.textContent = 'Cargando…';
+        fetch('/descargas/youlist/cuenta', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+            btn.disabled = false;
+            if (!d.ok) { box.innerHTML = '<dd class="yl-wide">Escríbeme por WhatsApp y te envío los datos.</dd>'; btn.textContent = 'Ocultar'; shown = true; return; }
+            box.innerHTML = d.rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="yl-acct"' : '') + '>' + esc(r[1]) + '</dd>'; }).join('');
+            btn.textContent = 'Ocultar'; shown = true;
+        }).catch(function () { btn.disabled = false; btn.textContent = 'Ver datos'; box.innerHTML = hidden; });
+    });
+})();
+</script>

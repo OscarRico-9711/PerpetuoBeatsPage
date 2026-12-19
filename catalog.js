@@ -44,6 +44,8 @@ function cleanBeat(raw, base) {
     w,
     note: str(raw.note, 200) || null,
     price: str(raw.price, 40) || null,
+    priceRegular: num(raw.priceRegular, 1, 1e9) === null ? null : Math.round(num(raw.priceRegular, 1, 1e9)),    // en pesos colombianos; en dólares y euros se calcula en la página
+    priceStems: num(raw.priceStems, 1, 1e9) === null ? null : Math.round(num(raw.priceStems, 1, 1e9)),
     featured: raw.featured === true,
     hidden: raw.hidden === true
   };

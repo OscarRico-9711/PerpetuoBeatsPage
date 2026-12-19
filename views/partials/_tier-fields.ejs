@@ -1,0 +1,14 @@
+<%# Tipo de entrega y país: los usan el diálogo de consulta (p = 'pk') y el de oferta (p = 'of'). Las opciones de país las llena beats.js. %>
+<fieldset class="tiers" id="<%= p %>-tiers">
+    <legend class="t">¿Qué entrega quieres?</legend>
+    <label class="tier"><input type="radio" name="<%= p %>-tier" value="regular" checked>
+        <span class="tier-b"><b>Regular</b><small>MP3 o WAV · mezcla estéreo · sin límite de duración</small></span><span class="tier-p" id="<%= p %>-tp-regular"></span></label>
+    <label class="tier"><input type="radio" name="<%= p %>-tier" value="stems">
+        <span class="tier-b"><b>Con canales</b><small>Todas las pistas separadas, listas para mezclar · mezcla a -6 dB</small></span><span class="tier-p" id="<%= p %>-tp-stems"></span></label>
+</fieldset>
+<div class="of-f">
+    <label class="t" for="<%= p %>-country">País desde el que escribes</label>
+    <select class="field-in" id="<%= p %>-country" required aria-describedby="<%= p %>-err"><option value="">Elige tu país…</option></select>
+    <input class="field-in tier-other" type="text" id="<%= p %>-other" maxlength="40" placeholder="Escribe tu país" aria-label="Escribe tu país" autocomplete="country-name" hidden>
+    <span class="mute tier-cur" id="<%= p %>-curnote"></span>
+</div>

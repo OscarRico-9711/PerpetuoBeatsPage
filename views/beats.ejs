@@ -53,6 +53,7 @@
         <noscript><p class="empty">Para ver el catálogo necesitas activar JavaScript. Mientras tanto, escucha mis beats en <a href="https://soundcloud.com/perpetuobeats" target="_blank" rel="noopener">SoundCloud</a>.</p></noscript>
     </section>
 <% } %>
+<% if (total) { %><div class="wrap"><%- include('partials/_pagos', { pay: pay }) %></div><% } %>
 </main>
 <%- include('partials/_news', {src:'beats'}) %>
 <% if (total) { %><%- include('partials/_beats-ui') %>

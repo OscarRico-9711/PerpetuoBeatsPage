@@ -38,6 +38,30 @@
         var t = C.tileColor(b.id);
         return '<div class="tile ' + cls + '" style="--h:' + t.h + ';--s:' + t.s + '%" aria-hidden="true"><span>' + esc(C.initials(b.title)) + '</span></div>';
     }
+    // ---------- precios según el país (se guardan en pesos; en dólares y euros son de referencia) ----------
+    var FX = { rates: null, geo: '' };
+    function savedCountry() { return lsGet('pb_country') || ''; }
+    function viewCountry() { return savedCountry() || C.countryFromIso(FX.geo) || ''; }
+    function viewCur() { return C.currencyFor(viewCountry()); }
+    function priceLabel(b) { return C.priceLabel(b, viewCur(), FX.rates); }
+    function priceSpan(b) {
+        var l = priceLabel(b);
+        return l ? '<span class="b-price" data-pid="' + esc(b.id) + '">' + esc(l) + '</span>' : '<span class="b-noprice">Precio por confirmar</span>';
+    }
+    function tierLines(b, cur) {      // «Regular ≈ US$ 20 · Con canales ≈ US$ 38»
+        var t = C.tierPrices(b), out = [];
+        if (t.regular !== null) out.push('Regular ' + C.fmtMoney(C.convert(t.regular, cur, FX.rates)));
+        if (t.stems !== null) out.push('Con canales ' + C.fmtMoney(C.convert(t.stems, cur, FX.rates)));
+        return out.join(' · ');
+    }
+    function refreshPrices() {
+        [].forEach.call(document.querySelectorAll('.b-price[data-pid]'), function (n) { var b = byId[n.dataset.pid]; if (b) { var l = priceLabel(b); if (l) n.textContent = l; } });
+        [].forEach.call(document.querySelectorAll('[data-bp-price]'), function (n) { var b = byId[n.dataset.bpPrice]; if (b && C.hasTierPrices(b)) n.textContent = tierLines(b, viewCur()); });
+    }
+    fetch('/api/moneda', { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d && d.ok && d.rates) { FX.rates = d.rates; FX.geo = d.country || ''; refreshPrices(); }
+    }).catch(function () { /* sin tasas: se ven los precios en pesos */ });
+
     function rowHTML(b) {
         var id = esc(b.id), ti = esc(b.title), m = C.meta(b);
         var tags = (b.tags || []).slice(0, 4).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
@@ -47,11 +71,11 @@
             (b.cover ? '<a class="b-tile" href="/beats/' + encodeURIComponent(b.id) + '" tabindex="-1" aria-hidden="true">' + tileHTML(b, 'tile-m') + '</a>' : '') +
             '</div>' +
             '<div class="b-main"><div class="b-line"><a class="b-title" href="/beats/' + encodeURIComponent(b.id) + '">' + ti + '</a>' + (C.isNew(b) ? '<span class="b-new">Nuevo</span>' : '') + '</div>' +
-            '<div class="b-meta">' + esc(m) + (m ? ' · ' : '') + (b.price ? '<span class="b-price">' + esc(b.price) + '</span>' : '<span class="b-noprice">Precio por confirmar</span>') + '</div></div>' +
+            '<div class="b-meta">' + esc(m) + (m ? ' · ' : '') + priceSpan(b) + '</div></div>' +
             '<ul class="b-tags" aria-label="Etiquetas">' + tags + '</ul>' +
             '<button type="button" class="ib ib-fav b-fav" data-act="fav" data-id="' + id + '" aria-label="Favorito: ' + ti + '" aria-pressed="false">' + HEART + '</button>' +
             '<div class="b-acts">' +
-            '<a class="btn btn-sm b-ask" href="' + esc(C.waUrl(C.inquiryText(b))) + '" target="_blank" rel="noopener">' + WAI + ' Consultar<span class="sr-only"> por ' + ti + ' por WhatsApp (pestaña nueva)</span></a>' +
+            '<a class="btn btn-sm b-ask" data-act="ask" data-id="' + id + '" href="' + esc(C.waUrl(C.inquiryText(b))) + '" target="_blank" rel="noopener">' + WAI + ' Consultar<span class="sr-only"> por ' + ti + ' por WhatsApp (pestaña nueva)</span></a>' +
             '<button type="button" class="btn btn-ghost btn-sm b-offer" data-act="offer" data-id="' + id + '">Hacer oferta<span class="sr-only"> por ' + ti + '</span></button>' +
             '<button type="button" class="ib b-menu" data-act="menu" data-id="' + id + '" aria-label="Más opciones de ' + ti + '" aria-haspopup="menu" aria-expanded="false">' + DOTS + '</button>' +
             '</div></li>';
@@ -216,6 +240,7 @@
     el.next.addEventListener('click', function () { step(1); });
     el.fav.addEventListener('click', function () { if (cur) toggleFav(cur); });
     el.offer.addEventListener('click', function (e) { if (cur) openOffer(cur, e.currentTarget); });
+    el.ask.addEventListener('click', function (e) { if (cur && pk && pk.showModal) { e.preventDefault(); openPick(cur, e.currentTarget); } });
     el.close.addEventListener('click', function () {
         audio.pause(); audio.removeAttribute('src'); audio.load(); cur = null; pl.hidden = true; document.body.classList.remove('has-pl'); syncH(); setPlayUI(); say('Reproductor cerrado');
     });
@@ -328,6 +353,59 @@
     window.addEventListener('resize', function () { closeMenu(false); });
 
     // ---------- oferta ----------
+    // Tipo de entrega + país (los mismos campos en la consulta «pk» y en la oferta «of»)
+    var TIERPFX = ['pk', 'of'];
+    function chosen(p) {
+        var r = document.querySelector('input[name="' + p + '-tier"]:checked'), sel = $(p + '-country');
+        return { tier: r ? r.value : 'regular', country: sel.value === '__otro' ? $(p + '-other').value.trim() : sel.value };
+    }
+    var chosenBeat = { pk: null, of: null };
+    function paintChoice(p) {
+        var b = chosenBeat[p], c = chosen(p), cur = c.country ? C.currencyFor(c.country) : viewCur(), t = b ? C.tierPrices(b) : { regular: null, stems: null };
+        ['regular', 'stems'].forEach(function (k) { var m = t[k] !== null ? C.convert(t[k], cur, FX.rates) : null; $(p + '-tp-' + k).textContent = m ? C.fmtMoney(m) : ''; });
+        if (p === 'pk' && pkErr) { pkErr.textContent = ''; } else if (p === 'of' && ofErr && /pa[ií]s/.test(ofErr.textContent)) { ofErr.textContent = ''; ofErr.className = 'news-status'; }
+        $(p + '-curnote').textContent = c.country ? (cur === 'COP' ? 'Precios en pesos colombianos.' : 'Precios en ' + (cur === 'EUR' ? 'euros' : 'dólares') + ' de referencia; el final se confirma.') : '';
+        if (p === 'of') { $('of-cur').value = cur; var m2 = b && t[c.tier] !== null ? C.convert(t[c.tier], cur, FX.rates) : null; $('of-amount').placeholder = m2 ? 'Ej.: ' + (cur === 'COP' ? String(m2.n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : m2.n) : 'Ej.: 150.000'; }
+    }
+    function fillChoice(p, b) {
+        chosenBeat[p] = b;
+        var sel = $(p + '-country'), oth = $(p + '-other'), want = viewCountry(), inList = C.COUNTRIES.some(function (x) { return x[0] === want; });
+        document.querySelector('input[name="' + p + '-tier"][value="regular"]').checked = true;
+        sel.value = inList ? want : (want ? '__otro' : ''); oth.hidden = sel.value !== '__otro'; oth.value = sel.value === '__otro' ? want : '';
+        paintChoice(p);
+    }
+    TIERPFX.forEach(function (p) {
+        var sel = $(p + '-country'); if (!sel) return;
+        C.COUNTRIES.forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[0]; sel.appendChild(o); });
+        var oo = document.createElement('option'); oo.value = '__otro'; oo.textContent = 'Otro país…'; sel.appendChild(oo);
+        sel.addEventListener('change', function () { var o = $(p + '-other'); o.hidden = sel.value !== '__otro'; if (!o.hidden) o.focus(); paintChoice(p); });
+        $(p + '-other').addEventListener('input', function () { paintChoice(p); });
+        [].forEach.call(document.querySelectorAll('input[name="' + p + '-tier"]'), function (r) { r.addEventListener('change', function () { paintChoice(p); }); });
+    });
+
+    // Consulta por WhatsApp: primero elige entrega y país, y el mensaje sale con eso
+    var pk = $('pk'), pkForm = $('pk-form'), pkErr = $('pk-err'), pkBeat = null, pkOpener = null;
+    function openPick(id, opener) {
+        var b = byId[id]; if (!b || !pk || !pk.showModal) return;
+        pkBeat = b; pkOpener = opener || null; pkErr.textContent = ''; pkErr.className = 'news-status';
+        $('pk-name').textContent = '«' + b.title + '»'; $('pk-bpm').textContent = typeof b.bpm === 'number' ? '· ' + b.bpm + ' BPM' : '';
+        $('pk-tiers').hidden = false; fillChoice('pk', b); pk.showModal();
+    }
+    if (pk) {
+        $('pk-cancel').addEventListener('click', function () { pk.close(); });
+        pk.addEventListener('click', function (e) { if (e.target === pk) pk.close(); });
+        pk.addEventListener('close', function () { var o = pkOpener; pkOpener = null; if (o && document.contains(o)) o.focus(); });
+        pkForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var c = chosen('pk');
+            if (!c.country) { pkErr.textContent = 'Elige el país desde el que escribes.'; pkErr.className = 'news-status is-error'; (c.country === '' && $('pk-country').value === '__otro' ? $('pk-other') : $('pk-country')).focus(); return; }
+            var cur = C.currencyFor(c.country), t = C.tierPrices(pkBeat)[c.tier], m = t !== null ? C.convert(t, cur, FX.rates) : null;
+            lsSet('pb_country', c.country); refreshPrices();
+            var url = C.waUrl(C.inquiryText(pkBeat, { tier: c.tier, country: c.country, priceText: m ? C.fmtMoney(m) : '' }));
+            pk.close(); window.open(url, '_blank', 'noopener');
+        });
+    }
+
     var dlg = $('of'), form = $('of-form'), ofErr = $('of-err'), ofOpener = null, ofBeat = null;
     function ofMsg(t, kind) { ofErr.textContent = t; ofErr.className = 'news-status' + (kind ? ' is-' + kind : ''); }
     function openOffer(id, opener) {
@@ -336,7 +414,8 @@
         form.reset(); ofMsg('', ''); $('of-alt').hidden = true; $('of-count').textContent = '0 / 300';
         [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); });
         $('of-name').textContent = '«' + b.title + '»'; $('of-bpm').textContent = typeof b.bpm === 'number' ? '· ' + b.bpm + ' BPM' : '';
-        var ref = b.price && /\d/.test(b.price) ? ' Precio de referencia: ' + b.price + '.' : '';
+        fillChoice('of', b);
+        var ref = '';                                  // el precio de referencia ya se ve arriba, según la entrega elegida
         $('of-msg').value = ('Hola, me interesa el beat «' + b.title + '»' + (typeof b.bpm === 'number' ? ' (' + b.bpm + ' BPM)' : '') + '.' + ref).slice(0, 300);
         $('of-count').textContent = $('of-msg').value.length + ' / 300';
         $('of-send').disabled = false; $('of-send').textContent = 'Enviar oferta'; $('of-cancel').textContent = 'Cancelar';
@@ -344,7 +423,7 @@
         dlg.showModal(); $('of-email').focus();
     }
     function ofFail(extra) {
-        $('of-alt').hidden = false; $('of-wa').href = C.waUrl(C.inquiryText(ofBeat) + ' Quiero hacer una oferta.');
+        var ch = chosen('of'); $('of-alt').hidden = false; $('of-wa').href = C.waUrl(C.inquiryText(ofBeat, { tier: ch.tier, country: ch.country }) + ' Quiero hacer una oferta.');
         ofMsg(extra, 'error');
     }
     $('of-msg').addEventListener('input', function () { $('of-count').textContent = this.value.length + ' / 300'; });
@@ -354,20 +433,22 @@
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (form.classList.contains('is-done')) { dlg.close(); return; }
-        var o = { email: $('of-email').value, amount: $('of-amount').value, currency: $('of-cur').value, message: $('of-msg').value, consent: $('of-consent').checked };
+        var o = { email: $('of-email').value, amount: $('of-amount').value, currency: $('of-cur').value, message: $('of-msg').value, consent: $('of-consent').checked, tier: chosen('of').tier, country: chosen('of').country };
         [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); });
         var bad = C.validateOffer(o);
         if (bad) {
-            var f = { email: 'of-email', amount: 'of-amount', currency: 'of-cur', message: 'of-msg', consent: 'of-consent' }[bad.field];
+            var f = { email: 'of-email', amount: 'of-amount', currency: 'of-cur', message: 'of-msg', consent: 'of-consent', tier: 'of-tiers', country: ($('of-country').value === '__otro' ? 'of-other' : 'of-country') }[bad.field];
+            if (bad.field === 'tier') { f = null; ofMsg(bad.msg, 'error'); return; }
             $(f).setAttribute('aria-invalid', 'true'); ofMsg(bad.msg, 'error'); $(f).focus(); return;
         }
         var btn = $('of-send'); btn.disabled = true; btn.textContent = 'Enviando…'; ofMsg('Enviando…', '');
         fetch('/api/oferta', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ beatId: ofBeat.id, beatTitle: ofBeat.title, bpm: ofBeat.bpm, email: o.email.trim(), amount: o.amount.trim(), currency: o.currency, message: o.message.trim(), consent: true, website: $('of-web').value })
+            body: JSON.stringify({ beatId: ofBeat.id, beatTitle: ofBeat.title, bpm: ofBeat.bpm, email: o.email.trim(), amount: o.amount.trim(), currency: o.currency, message: o.message.trim(), tier: o.tier, country: o.country, consent: true, website: $('of-web').value })
         }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); }).then(function (d) {
             btn.disabled = false; btn.textContent = 'Enviar oferta';
             if (d.ok) {
+                lsSet('pb_country', o.country); refreshPrices();
                 ofMsg('Listo: te enviamos un correo de confirmación. Te respondo pronto.', 'ok');
                 form.classList.add('is-done'); btn.textContent = 'Cerrar'; $('of-cancel').textContent = 'Cerrar';
             } else if (d.error === 'limite') ofFail('Has intentado muchas veces. Prueba de nuevo en unos minutos o escríbeme por WhatsApp.');
@@ -385,6 +466,7 @@
         if (act === 'play') playId(id, listIds());
         else if (act === 'fav') toggleFav(id);
         else if (act === 'offer') openOffer(id, b);
+        else if (act === 'ask') { if (pk && pk.showModal && byId[id]) { e.preventDefault(); openPick(id, b); } }
         else if (act === 'menu') openMenu(id, b);
     });
 
@@ -394,7 +476,7 @@
         if (append) ul.insertAdjacentHTML('beforeend', html); else ul.innerHTML = html;
         watchWaves(ul); setFavUI(); setPlayUI();
     }
-    function priceNote(beats) { var n = $('price-note'); if (n) n.hidden = !beats.some(function (b) { return b.price; }); }
+    function priceNote(beats) { var n = $('price-note'); if (n) n.hidden = !beats.some(function (b) { return b.price || C.hasTierPrices(b); }); }
 
     var ctx = DATA.ctx;
     var ul = $('bl');

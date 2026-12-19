@@ -283,3 +283,39 @@ body.has-pl .wa { bottom: calc(var(--pl-h, 5.5rem) + 1rem); }
   .tb-foot { margin-bottom: 1rem; }
 }
 @media (max-width: 700px) { .blist.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .7rem; } .is-grid .beat { padding: .4rem .4rem .7rem; } .is-grid .b-acts .btn { font-size: .8rem; padding-inline: .4rem; } }
+
+/* ---------- entrega (regular / con canales) + país, en la consulta y en la oferta ---------- */
+.tiers { border: 0; margin: 0; padding: 0; display: grid; gap: .55rem; min-width: 0; }
+.tiers legend { padding: 0; margin-bottom: .4rem; }
+.tier { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); cursor: pointer; }
+.tier:hover { border-color: #3a3a46; }
+.tier:has(input:checked) { border-color: var(--accent-text); background: rgba(157,52,52,.14); }
+.tier:has(input:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.tier input { accent-color: var(--accent); width: 1.15rem; height: 1.15rem; margin: 0; }
+.tier-b { display: grid; gap: .1rem; min-width: 0; }
+.tier-b b { font-weight: 600; }
+.tier-b small { color: var(--muted); font-size: .82rem; line-height: 1.35; }
+.tier-p { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tier-p:empty { display: none; }
+.tier-other { margin-top: .5rem; }
+.tier-cur { display: block; margin-top: .35rem; font-size: .82rem; }
+.tier-cur:empty { display: none; }
+.pk .of-alt a, .of .of-alt a { text-decoration: underline; }
+
+/* ---------- Cómo comprar ---------- */
+.buy { margin: clamp(3rem, 7vw, 5rem) 0 1rem; padding-top: clamp(2rem, 5vw, 3rem); border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.buy-h { max-width: 40rem; margin-bottom: 1.5rem; }
+.buy-h h2 { margin-bottom: .5rem; }
+.buy-steps { list-style: none; margin: 0 0 2rem; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.buy-steps li { counter-increment: s; display: grid; align-content: start; gap: .35rem; padding: 0 1.25rem 0 0; position: relative; }
+.buy-steps li::before { content: counter(s); font: 700 2.4rem/1 var(--f-head); color: var(--accent-text); margin-bottom: .35rem; }
+.buy-steps li b { font-weight: 600; }
+.buy-steps li span { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.pay-beats { margin-bottom: 1.25rem; }
+.buy .small-note { color: var(--muted); font-size: .85rem; max-width: 46rem; }
+.buy .small-note a { text-decoration: underline; }
+@media (max-width: 900px) { .buy-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; } }
+@media (max-width: 520px) { .buy-steps { grid-template-columns: 1fr; } .tier { grid-template-columns: auto 1fr; } .tier-p { grid-column: 2; } }
+
+.of .of-f > .field-in, .of .of-f > select.field-in { width: 100%; box-sizing: border-box; }
+.of .of-f > select.field-in { max-width: none; }

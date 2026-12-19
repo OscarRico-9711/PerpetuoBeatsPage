@@ -1,4 +1,4 @@
-/* Panel «¿Algo para mejorar?»: formulario anónimo + tarjeta que aparece una sola vez. */
+/* Panel «Propón una mejora»: formulario anónimo + tarjeta que aparece una sola vez. */
 (function () {
     'use strict';
     var dlg = document.getElementById('fb'); if (!dlg || !dlg.showModal) return;
@@ -23,15 +23,15 @@
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (form.classList.contains('is-done')) { dlg.close(); return; }
-        var t = form.querySelector('input[name="topic"]:checked'), m = document.getElementById('fb-msg').value.trim();
-        if (!t) { msg('Elige de qué quieres hablar.', 'error'); form.querySelector('input[name="topic"]').focus(); return; }
+        var m = document.getElementById('fb-msg').value.trim();
+        if (m.length < 3) { msg('Escribe tu comentario.', 'error'); document.getElementById('fb-msg').focus(); return; }
         if (m.length > 400) { msg('El mensaje pasa de 400 caracteres.', 'error'); return; }
         send.disabled = true; send.textContent = 'Enviando…'; msg('Enviando…', '');
-        fetch('/api/sugerencia', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: t.value, message: m, page: location.pathname, website: document.getElementById('fb-web').value }) })
+        fetch('/api/sugerencia', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: m, page: location.pathname, website: document.getElementById('fb-web').value }) })
             .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
             .then(function (d) {
                 send.disabled = false; send.textContent = 'Enviar';
-                if (d.ok) { msg('Gracias: recibí tu opinión.', 'ok'); form.classList.add('is-done'); send.textContent = 'Cerrar'; document.getElementById('fb-cancel').textContent = 'Cerrar'; }
+                if (d.ok) { msg('Gracias: recibí tu comentario.', 'ok'); form.classList.add('is-done'); send.textContent = 'Cerrar'; document.getElementById('fb-cancel').textContent = 'Cerrar'; }
                 else if (d.error === 'limite') { msg('Has enviado varias seguidas. Prueba en unos minutos.', 'error'); }
                 else { msg('No pude enviarla ahora mismo. Inténtalo más tarde o escríbeme por WhatsApp.', 'error'); document.getElementById('fb-alt').hidden = false; }
             }).catch(function () { send.disabled = false; send.textContent = 'Enviar'; msg('No hay conexión. Inténtalo de nuevo.', 'error'); document.getElementById('fb-alt').hidden = false; });

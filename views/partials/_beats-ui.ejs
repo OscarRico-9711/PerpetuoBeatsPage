@@ -30,6 +30,7 @@
     <form id="of-form" novalidate>
         <h2 id="of-t">Hacer una oferta</h2>
         <p class="of-beat">Beat: <strong id="of-name"></strong> <span class="mute" id="of-bpm"></span></p>
+        <%- include('_tier-fields', { p: 'of' }) %>
         <div class="of-f">
             <label class="t" for="of-email">Tu correo</label>
             <input class="field-in" type="email" id="of-email" name="email" autocomplete="email" required maxlength="120" placeholder="nombre@correo.com" aria-describedby="of-err">
@@ -37,7 +38,7 @@
         <div class="of-f">
             <label class="t" for="of-amount">Monto que ofreces</label>
             <div class="of-money">
-                <select class="field-in" id="of-cur" name="currency" aria-label="Moneda"><option value="COP">COP</option><option value="USD">USD</option></select>
+                <select class="field-in" id="of-cur" name="currency" aria-label="Moneda"><option value="COP">COP</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
                 <input class="field-in" type="text" id="of-amount" name="amount" inputmode="decimal" required maxlength="30" placeholder="Ej.: 150.000" autocomplete="off" aria-describedby="of-err">
             </div>
         </div>
@@ -54,5 +55,19 @@
             <button type="button" class="btn btn-ghost" id="of-cancel">Cancelar</button>
         </div>
         <p class="of-alt" id="of-alt" hidden>¿Prefieres hablarlo directo? <a id="of-wa" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>.</p>
+    </form>
+</dialog>
+
+<dialog class="of pk" id="pk" aria-labelledby="pk-t">
+    <form id="pk-form" novalidate>
+        <h2 id="pk-t">Consultar por WhatsApp</h2>
+        <p class="of-beat">Beat: <strong id="pk-name"></strong> <span class="mute" id="pk-bpm"></span></p>
+        <%- include('_tier-fields', { p: 'pk' }) %>
+        <p class="news-status" id="pk-err" role="status" aria-live="polite"></p>
+        <div class="of-btns">
+            <button type="submit" class="btn" id="pk-go">Abrir WhatsApp</button>
+            <button type="button" class="btn btn-ghost" id="pk-cancel">Cancelar</button>
+        </div>
+        <p class="of-alt">¿Cómo se paga? <a href="/beats#como-comprar">Mira los pasos y los métodos de pago</a>.</p>
     </form>
 </dialog>

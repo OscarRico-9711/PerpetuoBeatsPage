@@ -74,12 +74,18 @@ assert.strictEqual(C.inquiryText({ title: 'X', bpm: 90, price: 'desde COP 80.000
 assert.strictEqual(C.inquiryText({ title: 'X', price: 'Consultar' }), 'Hola, me interesa el beat «X». ¿Está disponible?');
 assert.strictEqual(C.fmtTime(75.9), '1:15'); assert.strictEqual(C.fmtTime(NaN), '0:00');
 // validación de la oferta
-const ok = { email: 'a@b.co', amount: '150.000', currency: 'COP', message: '', consent: true };
+const ok = { email: 'a@b.co', amount: '150.000', currency: 'COP', message: '', consent: true, tier: 'regular', country: 'Colombia' };
 assert.strictEqual(C.validateOffer(ok), null);
 assert.strictEqual(C.validateOffer({ ...ok, email: 'malo' }).field, 'email');
 assert.strictEqual(C.validateOffer({ ...ok, amount: ' ' }).field, 'amount');
 assert.strictEqual(C.validateOffer({ ...ok, amount: '1'.repeat(31) }).field, 'amount');
-assert.strictEqual(C.validateOffer({ ...ok, currency: 'EUR' }).field, 'currency');
+assert.strictEqual(C.validateOffer({ ...ok, currency: 'EUR' }), null);                 // euros también valen
+assert.strictEqual(C.validateOffer({ ...ok, currency: 'GBP' }).field, 'currency');
+assert.strictEqual(C.validateOffer({ ...ok, country: '' }).field, 'country');          // el país es obligatorio
+assert.strictEqual(C.validateOffer({ ...ok, country: ' '.repeat(3) }).field, 'country');
+assert.strictEqual(C.validateOffer({ ...ok, country: 'x'.repeat(41) }).field, 'country');
+assert.strictEqual(C.validateOffer({ ...ok, tier: 'otro' }).field, 'tier');
+assert.strictEqual(C.validateOffer({ ...ok, tier: 'stems' }), null);
 assert.strictEqual(C.validateOffer({ ...ok, message: 'x'.repeat(301) }).field, 'message');
 assert.strictEqual(C.validateOffer({ ...ok, consent: false }).field, 'consent');
 
@@ -101,3 +107,26 @@ assert.strictEqual(l.title.length, 80); assert.strictEqual(l.bpm, null); assert.
 assert.strictEqual(normalize({ beats: 'no' }), null); assert.strictEqual(normalize(null), null);
 assert.strictEqual(normalize({ beats: [{ id: 'a', title: 'A', audio: 'a.mp3' }] }).beats.length, 0);   // sin base ni store: no se puede reproducir
 console.log('beats-core: todo bien');
+
+// precios por tipo de entrega, países y monedas
+const rt = { USD: 0.000288, EUR: 0.00027 };
+const bp = { priceRegular: 80000, priceStems: 150000 };
+assert.deepStrictEqual(C.tierPrices(bp), { regular: 80000, stems: 150000 });
+assert.deepStrictEqual(C.tierPrices({ priceRegular: 0, priceStems: 'x' }), { regular: null, stems: null });
+assert.strictEqual(C.fromPrice(bp), 80000); assert.strictEqual(C.fromPrice({ priceStems: 150000 }), 150000); assert.strictEqual(C.fromPrice({}), null);
+assert.strictEqual(C.priceNum(bp), 80000); assert.strictEqual(C.priceNum({ price: 'desde COP 80.000' }), 80000);   // los beats antiguos siguen valiendo
+assert.strictEqual(C.priceLabel(bp, 'COP'), 'Desde COP 80.000');
+assert.strictEqual(C.priceLabel({ priceRegular: 80000 }, 'COP'), 'COP 80.000');
+assert.strictEqual(C.priceLabel({ priceRegular: 80000, priceStems: 80000 }, 'COP'), 'COP 80.000');                 // iguales: sin «Desde»
+assert.strictEqual(C.priceLabel(bp, 'USD', rt), 'Desde ≈ US$ 23');
+assert.strictEqual(C.priceLabel({ priceRegular: 80000 }, 'EUR', rt), '≈ € 22');
+assert.strictEqual(C.priceLabel(bp, 'USD', null), 'Desde COP 80.000');                                              // sin tasas se ve en pesos
+assert.strictEqual(C.priceLabel({ price: 'Consultar' }, 'USD', rt), 'Consultar'); assert.strictEqual(C.priceLabel({}, 'COP'), null);
+assert.strictEqual(C.roundTo(19.9, 'USD'), 20); assert.strictEqual(C.roundTo(212, 'USD'), 210); assert.strictEqual(C.roundTo(84300, 'COP'), 84000);
+assert.strictEqual(C.currencyFor('Colombia'), 'COP'); assert.strictEqual(C.currencyFor('  colombia '), 'COP'); assert.strictEqual(C.currencyFor('España'), 'EUR'); assert.strictEqual(C.currencyFor('Alemania'), 'EUR');
+assert.strictEqual(C.currencyFor('México'), 'USD'); assert.strictEqual(C.currencyFor('Japón'), 'USD'); assert.strictEqual(C.currencyFor(''), 'COP');
+assert.strictEqual(C.countryFromIso('co'), 'Colombia'); assert.strictEqual(C.countryFromIso('ES'), 'España'); assert.strictEqual(C.countryFromIso('ZZ'), '');
+const tq = C.inquiryText({ title: 'X', bpm: 90 }, { tier: 'stems', country: 'Chile', priceText: '≈ US$ 43' });
+assert.ok(tq.includes('Con canales') && tq.includes('mezcla a -6 dB') && tq.includes('Precio de referencia: ≈ US$ 43') && tq.includes('desde Chile'));
+assert.ok(C.inquiryText({ title: 'X' }, { tier: 'regular', country: 'Colombia' }).includes('MP3 o WAV'));
+console.log('ok: precios por tipo y país');

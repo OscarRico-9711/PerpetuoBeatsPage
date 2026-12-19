@@ -35,14 +35,16 @@ const eh = '<meta property="og:type" content="music.song"><meta property="og:sit
                 <% if (b.added) { %><div><dt>Añadido</dt><dd><%= b.added %></dd></div><% } %>
             </dl>
             <% if (b.tags.length) { %><ul class="b-tags bp-tags" aria-label="Etiquetas"><% b.tags.forEach(function (t) { %><li><a href="/beats?tag=<%= encodeURIComponent(t) %>"><%= t %></a></li><% }); %></ul><% } %>
-            <p class="<%= b.price ? 'bp-price' : 'bp-noprice' %>"><%= b.price ? b.price : 'Precio por confirmar' %></p>
+            <% const tp = c.tierPrices(b); %>
+            <% if (c.hasTierPrices(b)) { %><p class="bp-price" data-bp-price="<%= b.id %>"><%= [tp.regular !== null ? 'Regular ' + c.fmtMoney(c.convert(tp.regular, 'COP')) : '', tp.stems !== null ? 'Con canales ' + c.fmtMoney(c.convert(tp.stems, 'COP')) : ''].filter(Boolean).join(' · ') %></p>
+            <% } else { %><p class="<%= b.price ? 'bp-price' : 'bp-noprice' %>"><%= b.price ? b.price : 'Precio por confirmar' %></p><% } %>
             <div class="bp-act">
-                <a class="btn" href="<%= c.waUrl(c.inquiryText(b)) %>" target="_blank" rel="noopener">Consultar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
+                <a class="btn" data-act="ask" data-id="<%= b.id %>" href="<%= c.waUrl(c.inquiryText(b)) %>" target="_blank" rel="noopener">Consultar por WhatsApp<span class="sr-only"> (pestaña nueva)</span></a>
                 <button type="button" class="btn btn-ghost" data-act="offer" data-id="<%= b.id %>">Hacer oferta</button>
                 <button type="button" class="chip chip-fav" data-act="fav" data-id="<%= b.id %>" aria-pressed="false">♥ Favorito</button>
                 <button type="button" class="ib" data-act="menu" data-id="<%= b.id %>" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
             </div>
-            <p class="price-note">No realices ningún pago hasta confirmar disponibilidad y precio.</p>
+            <p class="price-note">No realices ningún pago hasta confirmar disponibilidad y precio. <a href="/beats#como-comprar">Cómo comprar</a></p>
         </div>
     </div>
     <% if (related.length) { %>
