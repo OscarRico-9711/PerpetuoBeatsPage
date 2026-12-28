@@ -433,3 +433,8 @@ button, .btn, .chip, .ib, .nav-links a, .wa, summary { -webkit-user-select: none
   .btn:active, .chip:active, .ib:active, .seg-b:active, .tb-btn:active, .tb-heart:active { transform: scale(.96); transition-duration: .06s; }
   .nav-links a:active, .foot a:active, .b-title:active, .b-tile:active, .contact-cards a:active { opacity: .6; transition-duration: .06s; }
 }
+
+/* ---------- v2: icono de WhatsApp entero y un poco más grande; logo del menú +8 % ---------- */
+.wa svg { width: 1.58rem; height: 1.58rem; flex: none; overflow: visible; }
+@media (max-width: 640px) { .wa { width: 3.5rem; height: 3.5rem; min-height: 3.5rem; border-radius: 50%; } }
+.mark img { width: 35px; height: 35px; min-width: 35px; }
