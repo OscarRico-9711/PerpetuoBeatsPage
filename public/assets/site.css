@@ -410,4 +410,4 @@ h1, h2, h3 { text-wrap: balance; }
 .cap, .facts dt, .foot h2 { font-size: .875rem; letter-spacing: .1em; }
 .mark { font-size: 1rem; letter-spacing: .12em; }
 .nav-links a { font-size: .9375rem; letter-spacing: .08em; }
-@media (max-width: 700px) { .nav-links a { font-size: .875rem; letter-spacing: .05em; } }
+@media (max-width: 720px) { .nav-links a { font-size: .75rem; letter-spacing: .02em; } }
