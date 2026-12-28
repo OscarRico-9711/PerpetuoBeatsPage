@@ -70,7 +70,7 @@
             '<button type="button" class="ib ib-play b-play" data-act="play" data-id="' + id + '" aria-label="Reproducir ' + ti + '" aria-pressed="false">' + PLAYSVG + '</button>' +
             (b.cover ? '<a class="b-tile" href="/beats/' + encodeURIComponent(b.id) + '" tabindex="-1" aria-hidden="true">' + tileHTML(b, 'tile-m') + '</a>' : '') +
             '</div>' +
-            '<div class="b-main"><div class="b-line"><a class="b-title" href="/beats/' + encodeURIComponent(b.id) + '">' + ti + '</a>' + '</div>' +
+            '<div class="b-main"><div class="b-line"><a class="b-title" href="/beats/' + encodeURIComponent(b.id) + '">' + ti + '</a>' + (C.isNew(b) ? '<span class="b-new">Nuevo</span>' : '') + '</div>' +
             '<div class="b-meta">' + esc(m) + (m ? ' · ' : '') + priceSpan(b) + '</div></div>' +
             '<ul class="b-tags" aria-label="Etiquetas">' + tags + '</ul>' +
             '<button type="button" class="ib ib-fav b-fav" data-act="fav" data-id="' + id + '" aria-label="Favorito: ' + ti + '" aria-pressed="false">' + HEART + '</button>' +

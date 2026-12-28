@@ -21,7 +21,7 @@ const eh = '<meta property="og:type" content="music.song"><meta property="og:sit
         <div class="bp-info">
             <% if (when) { %><p class="bp-date"><time datetime="<%= b.added %>"><%= when %></time></p><% } %>
             <h1><%= b.title %></h1>
-            <% if (meta) { %><p class="bp-meta"><%= meta %></p><% } %>
+            <% if (b.nuevo || meta) { %><p class="bp-meta"><% if (b.nuevo) { %><span class="b-new">Nuevo</span> <% } %><%= meta %></p><% } %>
             <% if (b.note) { %><p class="lead bp-note"><%= b.note %></p><% } %>
             <div class="bp-play">
                 <button type="button" class="ib ib-play ib-lg" data-act="play" data-id="<%= b.id %>" aria-label="Reproducir <%= b.title %>" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
