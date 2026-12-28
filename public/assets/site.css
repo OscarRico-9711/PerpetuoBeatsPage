@@ -421,3 +421,15 @@ h1, h2, h3 { text-wrap: balance; }
 .wa { animation: wa-bob 2.8s ease-in-out infinite, wa-ring 2s ease-out infinite; }
 .wa svg { animation: wa-shake 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .wa, .wa svg { animation: none; } }
+
+/* ---------- v2: toque en celular (sin el cuadro gris; en su lugar, una respuesta suave) ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, select, input, [role="button"], .wave-box { touch-action: manipulation; }
+.wave-box { touch-action: pan-y; }
+button, .btn, .chip, .ib, .nav-links a, .wa, summary { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (hover: none) {
+  .btn:hover, .wa:hover { transform: none; box-shadow: none; }
+  a, button, summary { transition: opacity .25s ease, transform .25s cubic-bezier(.22,1,.36,1), background-color .25s, border-color .25s, color .25s; }
+  .btn:active, .chip:active, .ib:active, .seg-b:active, .tb-btn:active, .tb-heart:active { transform: scale(.96); transition-duration: .06s; }
+  .nav-links a:active, .foot a:active, .b-title:active, .b-tile:active, .contact-cards a:active { opacity: .6; transition-duration: .06s; }
+}
