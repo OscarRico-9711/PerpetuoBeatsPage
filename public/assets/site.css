@@ -412,3 +412,4 @@ h1, h2, h3 { text-wrap: balance; }
 .nav-links a { font-size: .9375rem; letter-spacing: .08em; }
 @media (max-width: 720px) { .nav-links a { font-size: .75rem; letter-spacing: .02em; } }
 @media (max-width: 480px) { .nav-links li:first-child { display: none; } .nav-links a { letter-spacing: 0; } }
+@media (max-width: 380px) { .nav-links { margin-left: 0; gap: .1rem; } .nav-links a { font-size: .6875rem; padding-inline: 0; } }
