@@ -328,3 +328,4 @@ body.has-pl .wa { bottom: calc(var(--pl-h, 5.5rem) + 1rem); }
 .bp ~ .wa { display: none; }
 .beat .b-meta { white-space: normal; }
 @media (min-width: 1101px) { .blist:not(.is-grid) .beat:not(.no-art):not(:has(.b-tags li)) { grid-template-areas: "play tile main main fav acts"; } }
+.blist:not(.is-grid) .b-tags:not(:has(li)) { display: none; }
