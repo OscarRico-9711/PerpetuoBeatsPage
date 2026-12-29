@@ -444,3 +444,8 @@ button, .btn, .chip, .ib, .nav-links a, .wa, summary { -webkit-user-select: none
 
 /* En pantallas táctiles, los enlaces legales del pie tienen sitio para el dedo */
 @media (pointer: coarse), (max-width: 480px) { .foot-legal a { display: inline-block; padding: .55rem .1rem; min-height: 2.5rem; } }
+
+/* Título del inicio, estilo «cine»: capitales clásicas y espaciadas. Solo aquí; el resto de la web no cambia */
+.hero h1, .hero-sub { font-family: 'Cinzel', var(--f-head); font-weight: 600; }
+.hero h1 { font-size: clamp(1.75rem, 6vw, 3rem); letter-spacing: .14em; padding-left: .14em; }
+.hero-sub { font-size: clamp(.875rem, 2vw, .95rem); letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; }
