@@ -21,8 +21,6 @@ assert.strictEqual(ids({ bpm: '80-90' }), 'b');
 assert.strictEqual(ids({ bpm: '90-100' }), 'c');
 assert.strictEqual(ids({ bpm: '100-110' }), 'd');
 assert.strictEqual(ids({ bpm: '110+' }), 'e');
-// "Nuevos": ≤ 30 días (17 dic - 17 nov = 30 días exactos → sí; 16 nov = 31 → no)
-assert.strictEqual(ids({ nw: true }), 'abc');
 assert.strictEqual(isNew({ added: '2026-11-16' }, NOW), false);
 assert.strictEqual(isNew({ added: null }, NOW), false);
 assert.strictEqual(isNew({ added: 'basura' }, NOW), false);
@@ -46,7 +44,7 @@ assert.strictEqual(ord('bpm-asc'), 'abcdef');           // sin BPM al final
 assert.strictEqual(ord('bpm-desc'), 'edcba' + 'f');
 assert.deepStrictEqual(C.sortBeats(beats, 'name').map((b) => b.title), ['Eclipse', 'Neblina', 'Óscar & Co', 'Sin bpm', 'Villain', 'Zeta']);
 // querystring ida y vuelta
-const st = S({ q: 'a b', bpm: '90-100', key: 'A minor', tags: ['trap', 'lo-fi'], nw: true, fav: true, sort: 'bpm-desc' });
+const st = S({ q: 'a b', bpm: '90-100', key: 'A minor', tags: ['trap', 'lo-fi'], fav: true, sort: 'bpm-desc' });
 assert.deepStrictEqual(C.fromQuery(C.toQuery(st)), st);
 assert.deepStrictEqual(C.fromQuery('?bpm=malo&orden=x&tag=,,'), C.defaultState());
 assert.deepStrictEqual(C.fromQuery('?q=%E0%A4%A'), C.defaultState());            // % mal formado no rompe

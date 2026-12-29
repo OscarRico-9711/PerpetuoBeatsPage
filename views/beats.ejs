@@ -40,10 +40,11 @@
             </div>
             <div class="tb-panel" id="f-panel" hidden>
                 <p class="tb-ph" aria-hidden="true">Filtros</p>
-                <div class="tb-sec" role="group" aria-label="Rango de BPM"><span class="cap">BPM</span><div class="chips" id="f-bpm"></div></div>
-                <div class="tb-sec"><label class="cap" for="f-key">Tono</label><div><select class="tb-sel" id="f-key"></select></div></div>
+                <div class="tb-row">
+                    <div class="tb-sec"><label class="cap" for="f-bpm">BPM</label><select class="tb-sel" id="f-bpm"></select></div>
+                    <div class="tb-sec"><label class="cap" for="f-key">Tono</label><select class="tb-sel" id="f-key"></select></div>
+                </div>
                 <div class="tb-sec" role="group" aria-label="Etiquetas"><span class="cap">Estilo</span><div class="chips-wrap"><div class="chips" id="f-tags"></div><button type="button" class="link-b" id="f-tags-more" hidden aria-expanded="false">Ver todas</button></div></div>
-                <div class="tb-sec" role="group" aria-label="Mostrar"><span class="cap">Mostrar</span><div class="chips"><button type="button" class="chip" id="f-new" aria-pressed="false">Solo nuevos</button></div></div>
             </div>
             <div class="tb-foot"><p id="f-count" class="f-count" role="status" aria-live="polite"></p><div class="chips tb-active" id="f-active"></div><button type="button" class="link-b" id="f-clear" hidden>Limpiar filtros</button></div>
         </div>

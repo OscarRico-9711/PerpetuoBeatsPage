@@ -524,20 +524,19 @@
             var priced = beats.some(function (b) { return C.priceNum(b) !== null; });
             var opts = C.SORTS.filter(function (s) { return s[0] === 'recent' || s[0] === 'name' || (priced && /^price/.test(s[0])) || s[0] === state.sort; });
             sortSel.innerHTML = opts.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join(''); sortSel.value = state.sort;
-            bpmBox.innerHTML = chip('Todos', 'data-bpm=""', !state.bpm) + C.BPM_RANGES.map(function (r) { return chip(esc(r.label), 'data-bpm="' + r.id + '"', state.bpm === r.id); }).join('');
+            bpmBox.innerHTML = '<option value="">Todos</option>' + C.BPM_RANGES.map(function (r) { return '<option value="' + r.id + '">' + esc(r.label) + '</option>'; }).join(''); bpmBox.value = state.bpm;
             var tags = C.allTags(beats), LIM = 12;
             var list = tagsOpen ? tags : tags.filter(function (t, i) { return i < LIM || state.tags.indexOf(t.v) >= 0; });
             tagBox.innerHTML = list.map(function (t) { return chip(esc(t.v), 'data-tag="' + esc(t.v) + '"', state.tags.indexOf(t.v) >= 0); }).join('');
             tagBox.closest('.tb-sec').hidden = !tags.length;
             moreTags.hidden = tags.length <= LIM; moreTags.setAttribute('aria-expanded', tagsOpen ? 'true' : 'false'); moreTags.textContent = tagsOpen ? 'Ver menos' : 'Ver todas';
-            $('f-new').setAttribute('aria-pressed', state.nw ? 'true' : 'false'); $('f-fav').setAttribute('aria-pressed', state.fav ? 'true' : 'false');
+            $('f-fav').setAttribute('aria-pressed', state.fav ? 'true' : 'false');
         }
         function activeList() {
             var a = [];
             if (state.bpm) { var r = C.BPM_RANGES.filter(function (x) { return x.id === state.bpm; })[0]; a.push({ k: 'bpm', t: (r ? r.label : state.bpm) + ' BPM' }); }
             if (state.key) a.push({ k: 'key', t: 'Tono ' + state.key });
             state.tags.forEach(function (t) { a.push({ k: 'tag', v: t, t: t }); });
-            if (state.nw) a.push({ k: 'nw', t: 'Nuevos' });
             if (state.fav) a.push({ k: 'fav', t: 'Favoritos' });
             if (state.sort !== 'recent') { var s = C.SORTS.filter(function (x) { return x[0] === state.sort; })[0]; a.push({ k: 'sort', t: 'Orden: ' + (s ? s[1] : state.sort) }); }
             return a;
@@ -573,10 +572,10 @@
         actBox.addEventListener('click', function (e) {
             var b = e.target.closest('[data-rm]'); if (!b) return; var k = b.dataset.rm;
             if (k === 'bpm') setState({ bpm: '' }, true); else if (k === 'key') setState({ key: '' }, true);
-            else if (k === 'nw') setState({ nw: false }, true); else if (k === 'fav') setState({ fav: false }, true); else if (k === 'sort') setState({ sort: 'recent' }, true);
+            else if (k === 'fav') setState({ fav: false }, true); else if (k === 'sort') setState({ sort: 'recent' }, true);
             else if (k === 'tag') { var i = state.tags.indexOf(b.dataset.v); if (i >= 0) state.tags.splice(i, 1); paintControls(); apply(); }
         });        keySel.addEventListener('change', function () { setState({ key: keySel.value }); });
-        bpmBox.addEventListener('click', function (e) { var b = e.target.closest('[data-bpm]'); if (b) setState({ bpm: b.dataset.bpm }, true); });
+        bpmBox.addEventListener('change', function () { setState({ bpm: bpmBox.value }, true); });
         tagBox.addEventListener('click', function (e) {
             var b = e.target.closest('[data-tag]'); if (!b) return;
             var t = b.dataset.tag, i = state.tags.indexOf(t); if (i >= 0) state.tags.splice(i, 1); else state.tags.push(t);
@@ -584,7 +583,6 @@
             var again = tagBox.querySelector('[data-tag="' + t.replace(/"/g, '') + '"]'); if (again) again.focus();
         });
         moreTags.addEventListener('click', function () { tagsOpen = !tagsOpen; paintControls(); });
-        $('f-new').addEventListener('click', function () { setState({ nw: !state.nw }, true); });
         $('f-fav').addEventListener('click', function () { setState({ fav: !state.fav }, true); });
         function clearAll() { state = C.defaultState(); paintControls(); apply(); q.focus(); }
         clr.addEventListener('click', clearAll);

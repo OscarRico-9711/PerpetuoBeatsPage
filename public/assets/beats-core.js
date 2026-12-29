@@ -94,8 +94,8 @@
         return bpm >= r.min && bpm < r.max;
     }
 
-    function defaultState() { return { q: '', bpm: '', key: '', tags: [], nw: false, fav: false, sort: 'recent' }; }
-    function isDefault(s) { return !s.q && !s.bpm && !s.key && !s.tags.length && !s.nw && !s.fav && s.sort === 'recent'; }
+    function defaultState() { return { q: '', bpm: '', key: '', tags: [], fav: false, sort: 'recent' }; }
+    function isDefault(s) { return !s.q && !s.bpm && !s.key && !s.tags.length && !s.fav && s.sort === 'recent'; }
 
     // Búsqueda: todas las palabras deben aparecer en el nombre o en alguna etiqueta. Etiquetas elegidas: basta con una (cualquiera).
     function matches(b, s, favs, now) {
@@ -107,7 +107,6 @@
         if (!inBpmRange(b.bpm, s.bpm)) return false;
         if (s.key && b.key !== s.key) return false;
         if (s.tags.length && !s.tags.some(function (t) { return (b.tags || []).indexOf(t) >= 0; })) return false;
-        if (s.nw && !isNew(b, now)) return false;
         if (s.fav && !(favs && favs.indexOf(b.id) >= 0)) return false;
         return true;
     }
@@ -147,7 +146,6 @@
         if (s.bpm) add('bpm', s.bpm);
         if (s.key) add('tono', s.key);
         if (s.tags.length) add('tag', s.tags.join(','));
-        if (s.nw) add('nuevos', '1');
         if (s.fav) add('fav', '1');
         if (s.sort !== 'recent') add('orden', s.sort);
         return p.join('&');
@@ -164,7 +162,6 @@
         if (BPM_RANGES.some(function (r) { return r.id === g.bpm; })) s.bpm = g.bpm;
         s.key = (g.tono || '').slice(0, 20);
         s.tags = (g.tag || '').split(',').map(function (t) { return t.trim().toLowerCase(); }).filter(Boolean).slice(0, 8);
-        s.nw = g.nuevos === '1';
         s.fav = g.fav === '1';
         if (SORTS.some(function (x) { return x[0] === g.orden; })) s.sort = g.orden;
         return s;

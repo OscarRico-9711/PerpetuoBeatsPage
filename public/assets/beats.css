@@ -331,3 +331,10 @@ body.has-pl .wa { bottom: calc(var(--pl-h, 5.5rem) + 1rem); }
 .blist:not(.is-grid) .b-tags:not(:has(li)) { display: none; }
 .b-new { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; font-size: .625rem; padding: .05rem .4rem; }
 .tb-sec .cap { text-transform: uppercase; letter-spacing: .1em; }
+
+/* BPM y tono en una sola fila */
+.tb-row { display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
+.tb-row .tb-sec { grid-template-columns: 5rem 10rem; align-items: center; }
+.tb-row .cap { padding-top: 0; }
+.tb-row .tb-sel { width: 100%; }
+@media (max-width: 560px) { .tb-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; } .tb-row .tb-sec { grid-template-columns: minmax(0, 1fr); gap: .3rem; } }
