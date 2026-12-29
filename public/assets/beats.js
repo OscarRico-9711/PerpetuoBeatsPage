@@ -320,7 +320,6 @@
         bm.innerHTML =
             '<button type="button" role="menuitem" data-m="copy">Copiar enlace</button>' +
             '<a role="menuitem" href="' + esc(C.mailUrl(b)) + '">Escribir por correo<span class="sr-only"> sobre ' + ti + '</span></a>' +
-            '<a role="menuitem" href="' + esc(C.waUrl(C.exclusiveText(b))) + '" target="_blank" rel="noopener">Preguntar por exclusividad<span class="sr-only"> (pestaña nueva)</span></a>' +
             '<button type="button" role="menuitem" data-m="offer">Hacer oferta</button>' +
             '<a role="menuitem" href="/beats/' + encodeURIComponent(b.id) + '">Ver página del beat</a>';
         bm.dataset.id = id; bm.hidden = false; bmOpener = opener; opener.setAttribute('aria-expanded', 'true');

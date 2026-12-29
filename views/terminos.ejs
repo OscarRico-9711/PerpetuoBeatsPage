@@ -3,15 +3,27 @@
     <article>
         <p class="eyebrow">Legal</p>
         <h1>Términos de uso</h1>
-        <p class="legal-date">Última actualización: 16 de diciembre de 2026</p>
+        <p class="legal-date">Última actualización: 28 de diciembre de 2026</p>
 
         <p>Al usar este sitio o la aplicación YouList aceptas estas condiciones. Si no estás de acuerdo, no los uses.</p>
 
         <h2>Este sitio</h2>
         <p>Perpetuo Beats es el sitio de Oscar Rico, productor de hip hop en Bogotá, Colombia. Aquí puedes escuchar beats, pedir información y conocer las aplicaciones de Perpetuo Lab. Hacemos lo posible para que la información sea correcta, pero puede cambiar sin aviso.</p>
 
-        <h2>Beats</h2>
-        <p>Escuchar un beat en este sitio no te da derecho a usarlo. Las condiciones de uso, la licencia y el precio de cada beat se acuerdan por WhatsApp o por correo antes de pagar, y se confirman por escrito.</p>
+        <h2>Quién vende</h2>
+        <p><%= legal.name %>, bajo la marca Perpetuo Beats<% if (legal.nit) { %>, NIT <%= legal.nit %><% } %>. <% if (legal.address) { %>Dirección de notificación: <%= legal.address %>, Bogotá, Colombia.<% } else { %>Bogotá, Colombia.<% } %> Correo perpetuobeats@gmail.com · teléfono y WhatsApp +57 321 914 5165.</p>
+
+        <h2>Beats: licencia exclusiva</h2>
+        <p>Escuchar un beat en este sitio no te da derecho a usarlo. Cada beat se vende con <strong>licencia exclusiva</strong>: se entrega a un solo comprador y, una vez confirmado el pago, se retira del catálogo y no se vuelve a vender.</p>
+        <ul>
+            <li><strong>Puedes:</strong> grabar tu canción sobre el beat y publicarla, presentarla en vivo y ganar dinero con ella.</li>
+            <li><strong>No puedes:</strong> revender, regalar, prestar ni compartir el beat; subirlo o publicarlo solo (sin tu voz o tu obra); ni registrarlo como música tuya.</li>
+            <li><strong>Autoría y crédito:</strong> la música sigue siendo obra de <%= legal.name %>. Al publicar, incluye el crédito «prod. by Perpetuo Beats».</li>
+        </ul>
+        <p>El precio, la entrega (regular o con canales) y las condiciones se confirman por escrito, por WhatsApp o por correo, antes de pagar.</p>
+
+        <h2>Devoluciones y retracto</h2>
+        <p>Antes de comprar puedes escuchar el beat: tú lo escoges. Como se entrega un archivo digital exclusivo, <strong>una vez entregado no hay devoluciones ni retracto</strong>. Si no te lo entregamos, el archivo llega dañado o no es el que escogiste, lo corregimos o te devolvemos el dinero. Nada de esto limita los derechos que te da la ley colombiana como consumidor.</p>
 
         <h2>YouList</h2>
         <ul>

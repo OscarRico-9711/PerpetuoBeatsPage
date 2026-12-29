@@ -47,6 +47,8 @@ app.use(express.static(__dirname + '/public', { setHeaders: (res, f) => { if (f.
 const jsonInline = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 app.locals.jsonInline = jsonInline;
 app.locals.core = core;
+// Identificación del vendedor (Ley 1480, art. 50). El NIT y la dirección son datos personales: van en Vercel (LEGAL_NIT, LEGAL_ADDRESS), no en este código público.
+app.locals.legal = { name: process.env.LEGAL_NAME || 'Oscar Rico', nit: process.env.LEGAL_NIT || '', address: process.env.LEGAL_ADDRESS || '' };
 const noPeaks = ({ w, ...rest }) => ({ ...rest, nuevo: isNew(rest) });
 app.get('/', async (req, res, next) => {
   try {
