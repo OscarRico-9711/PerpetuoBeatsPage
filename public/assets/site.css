@@ -438,3 +438,9 @@ button, .btn, .chip, .ib, .nav-links a, .wa, summary { -webkit-user-select: none
 .wa svg { width: 1.58rem; height: 1.58rem; flex: none; overflow: visible; }
 @media (max-width: 640px) { .wa { width: 3.5rem; height: 3.5rem; min-height: 3.5rem; border-radius: 50%; } }
 .mark img { width: 35px; height: 35px; min-width: 35px; }
+
+/* Celulares muy angostos (≤380px): el menú y el pie caben enteros */
+@media (max-width: 380px) { .foot-cols { grid-template-columns: minmax(0, 1fr); } .nav-links { min-width: 0; } .nav-links a { font-size: .625rem; } .nav .mark img, .mark img { max-width: 2.5rem; height: auto; } }
+
+/* En pantallas táctiles, los enlaces legales del pie tienen sitio para el dedo */
+@media (pointer: coarse), (max-width: 480px) { .foot-legal a { display: inline-block; padding: .55rem .1rem; min-height: 2.5rem; } }
