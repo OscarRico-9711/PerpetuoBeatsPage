@@ -338,3 +338,11 @@ body.has-pl .wa { bottom: calc(var(--pl-h, 5.5rem) + 1rem); }
 .tb-row .cap { padding-top: 0; }
 .tb-row .tb-sel { width: 100%; }
 @media (max-width: 560px) { .tb-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; } .tb-row .tb-sec { grid-template-columns: minmax(0, 1fr); gap: .3rem; } }
+
+/* Fila estrecha (p. ej. en computador con los filtros al lado): el nombre manda y los botones bajan */
+.blist:not(.is-grid) { container-type: inline-size; }
+@container (max-width: 759px) {
+    .blist:not(.is-grid) .beat { grid-template-columns: 2.75rem 3.5rem minmax(0, 1fr) 2.75rem; grid-template-areas: "play tile main fav" ". . acts acts"; row-gap: .5rem; }
+    .blist:not(.is-grid) .beat.no-art { grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; grid-template-areas: "play main fav" ". acts acts"; }
+}
+@media (max-width: 760px) { .blist:not(.is-grid) .beat { grid-template-areas: "play tile main fav" "acts acts acts acts"; } .blist:not(.is-grid) .beat.no-art { grid-template-areas: "play main fav" "acts acts acts"; } }
